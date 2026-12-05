@@ -1,0 +1,2774 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ISOC // PERSONAL TACTICAL NOTEBOOK &amp; LOG ARCHIVE</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Gowun+Batang:wght@400;700&family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Serif+KR:wght@400;600;700&display=swap');
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+      background-color: #070b11;
+      background-image:
+        linear-gradient(to right, rgba(136, 192, 208, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(136, 192, 208, 0.035) 1px, transparent 1px),
+        radial-gradient(circle at 50% 20%, #101b29 0%, #06090f 100%);
+      background-size: 22px 22px, 22px 22px, 100% 100%;
+      color: #d8e1ea;
+    }
+
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', 'Courier New', monospace;
+    }
+
+    .font-hand {
+      font-family: 'Cormorant Garamond', 'Gowun Batang', 'Noto Serif KR', Georgia, serif;
+    }
+
+    /* Leather Cover Color Themes */
+    .cover-obsidian {
+      background-color: #11161d;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+        linear-gradient(145deg, #171f29 0%, #0c1016 60%, #131922 100%);
+      background-size: 6px 6px, 100% 100%;
+    }
+    .cover-navy {
+      background-color: #0d1b2a;
+      background-image:
+        radial-gradient(rgba(136, 192, 208, 0.04) 1px, transparent 0),
+        linear-gradient(145deg, #13283d 0%, #09131f 60%, #0f2033 100%);
+      background-size: 6px 6px, 100% 100%;
+    }
+    .cover-olive {
+      background-color: #161d14;
+      background-image:
+        radial-gradient(rgba(143, 168, 118, 0.04) 1px, transparent 0),
+        linear-gradient(145deg, #202b1d 0%, #0f140d 60%, #1a2417 100%);
+      background-size: 6px 6px, 100% 100%;
+    }
+    .cover-crimson {
+      background-color: #211115;
+      background-image:
+        radial-gradient(rgba(224, 108, 117, 0.04) 1px, transparent 0),
+        linear-gradient(145deg, #2e171d 0%, #14090c 60%, #241217 100%);
+      background-size: 6px 6px, 100% 100%;
+    }
+    .cover-white {
+      background-color: #e9edf2;
+      background-image:
+        radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 0),
+        linear-gradient(145deg, #f8fafc 0%, #dce3ec 65%, #eef2f6 100%);
+      background-size: 6px 6px, 100% 100%;
+    }
+
+    .leather-shell {
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.9),
+        inset 0 1px 1px rgba(255, 255, 255, 0.09),
+        inset 0 -2px 8px rgba(0, 0, 0, 0.85);
+    }
+
+    .cover-white.leather-shell {
+      box-shadow:
+        0 25px 50px -12px rgba(0, 0, 0, 0.78),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -2px 8px rgba(100, 116, 139, 0.35);
+    }
+
+    .leather-stitch {
+      border: 1.5px dashed rgba(136, 192, 208, 0.25);
+    }
+    .cover-white .leather-stitch {
+      border: 1.5px dashed rgba(51, 65, 85, 0.32);
+    }
+
+    .elastic-band {
+      background: linear-gradient(90deg, #070a0e 0%, #1f2936 40%, #0d1219 75%, #06080b 100%);
+      box-shadow: -3px 0 8px rgba(0, 0, 0, 0.75), 3px 0 8px rgba(0, 0, 0, 0.75);
+    }
+
+    /* Field Waterproof Paper */
+    .field-paper {
+      background-color: #d9cfb4;
+      background-image:
+        linear-gradient(rgba(107, 93, 63, 0.09) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(107, 93, 63, 0.09) 1px, transparent 1px),
+        radial-gradient(circle at 85% 15%, rgba(133, 106, 66, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 12% 88%, rgba(122, 96, 58, 0.18) 0%, transparent 40%);
+      background-size: 22px 22px, 22px 22px, 100% 100%, 100% 100%;
+      color: #1f1b15;
+      box-shadow: inset 0 0 32px rgba(74, 59, 36, 0.36);
+    }
+
+    .dark-terminal-paper {
+      background-color: #0b121b;
+      background-image:
+        linear-gradient(rgba(136, 192, 208, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(136, 192, 208, 0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: #d8e1ea;
+      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.75);
+    }
+
+    .spine-gutter {
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.02) 0%, rgba(0, 0, 0, 0.35) 48%, rgba(0, 0, 0, 0.55) 50%, rgba(0, 0, 0, 0.3) 52%, rgba(0, 0, 0, 0.02) 100%);
+    }
+
+    /* Diary Leather ID Card Pocket & Slide Motion */
+    .diary-leather-pocket {
+      background:
+        radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0),
+        linear-gradient(180deg, #17212e 0%, #0d141d 100%);
+      background-size: 5px 5px, 100% 100%;
+      border: 1.5px solid #354c66;
+      box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      clip-path: polygon(0 0, 34% 0, 39% 16px, 61% 16px, 66% 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    .cover-white .diary-leather-pocket {
+      background:
+        radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 0),
+        linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+      background-size: 5px 5px, 100% 100%;
+      border: 1.5px solid #94a3b8;
+      box-shadow: 0 -6px 16px rgba(15, 23, 42, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .diary-pocket-stitch {
+      border: 1.5px dashed rgba(136, 192, 208, 0.35);
+      border-top: none;
+    }
+    .cover-white .diary-pocket-stitch {
+      border: 1.5px dashed rgba(71, 85, 105, 0.45);
+      border-top: none;
+    }
+
+    .id-card-slide {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s ease;
+      transform: translateY(34px);
+    }
+    .id-card-slide:hover {
+      transform: translateY(20px);
+    }
+    .id-card-pulled {
+      transform: translateY(-28px) scale(1.03) !important;
+      z-index: 35 !important;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.88), 0 0 0 1.5px rgba(136, 192, 208, 0.65) !important;
+    }
+    .id-card-slide.portrait-card {
+      transform: translateY(82px);
+    }
+    .id-card-slide.portrait-card:hover {
+      transform: translateY(64px);
+    }
+    .id-card-pulled-portrait {
+      transform: translateY(-22px) scale(1.02) !important;
+      z-index: 35 !important;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.88), 0 0 0 1.5px rgba(136, 192, 208, 0.65) !important;
+    }
+
+    /* Ink Colors */
+    .ink-fountain {
+      color: #13315c !important;
+      font-weight: 700;
+    }
+    .ink-crimson {
+      color: #821810 !important;
+      font-weight: 700;
+    }
+    .ink-olive {
+      color: #2f4a24 !important;
+      font-weight: 700;
+    }
+    .ink-amber {
+      color: #7c4a03 !important;
+      font-weight: 700;
+    }
+    .ink-strike {
+      text-decoration: line-through;
+      text-decoration-thickness: 1.8px;
+      color: #5e5443;
+    }
+
+    .page-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .page-scroll::-webkit-scrollbar-track {
+      background: rgba(107, 93, 63, 0.1);
+    }
+    .page-scroll::-webkit-scrollbar-thumb {
+      background: rgba(89, 77, 54, 0.45);
+      border-radius: 3px;
+    }
+
+    @keyframes pageFlipAnim {
+      0% { opacity: 0.45; transform: scale(0.992); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .animate-page-turn {
+      animation: pageFlipAnim 0.22s ease-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-[#88c0d0] selection:text-[#071019]">
+
+  <!-- Top Command Header -->
+  <header class="w-full border-b border-[#253647] bg-[#0a111a]/95 backdrop-blur-md sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-[#88c0d0] animate-ping"></span>
+        <div class="font-mono-tech text-xs sm:text-sm tracking-wider">
+          <span class="text-[#88c0d0] font-bold">ISOC // FIELD TERMINAL</span>
+          <span class="mx-1.5 text-[#3b5268]">|</span>
+          <strong id="headerCallsignDisplay" class="text-white">CADET // {{user}}</strong>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+        <button type="button" onclick="openSetupWizard()" class="px-2.5 py-1.5 rounded-lg bg-[#132233] hover:bg-[#1c324a] border border-[#365573] text-xs font-mono-tech text-[#88c0d0] transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-sliders"></i>
+          <span>수첩 꾸미기</span>
+        </button>
+
+        <button type="button" onclick="toggleBookState()" class="px-2.5 py-1.5 rounded-lg bg-[#182635] hover:bg-[#23374d] border border-[#3d5b78] text-xs font-mono-tech text-white transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-book-open text-[#ebcb8b]"></i>
+          <span id="toggleBookLabel">수첩 펼치기</span>
+        </button>
+
+        <button type="button" onclick="openIngestModal('journal')" class="px-2.5 py-1.5 rounded-lg bg-[#1d354d] hover:bg-[#274766] border border-[#4c79a6] text-xs font-mono-tech text-white font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-wand-magic-sparkles text-[#88c0d0]"></i>
+          <span>로그·HTML 자동요약</span>
+        </button>
+
+        <button type="button" onclick="exportBackupJSON()" class="px-2.5 py-1.5 rounded-lg bg-[#132620] hover:bg-[#1b362d] border border-[#366353] text-xs font-mono-tech text-[#a3d9c5] transition flex items-center gap-1.5 cursor-pointer" title="개인 단말기 로컬 JSON 파일 백업">
+          <i class="fa-solid fa-download"></i>
+          <span>백업</span>
+        </button>
+
+        <label class="px-2.5 py-1.5 rounded-lg bg-[#151e29] hover:bg-[#202d3d] border border-[#364b61] text-xs font-mono-tech text-[#b8c7d6] transition flex items-center gap-1.5 cursor-pointer" title="백업된 JSON 파일 복원">
+          <i class="fa-solid fa-upload"></i>
+          <span>복원</span>
+          <input type="file" id="importFileInput" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4 sm:py-6">
+
+    <!-- =====================================================================
+         VIEW 0: INITIAL CUSTOMIZATION WIZARD (첫 접속 커스터마이징)
+    ====================================================================== -->
+    <section id="setupWizardView" class="hidden w-full max-w-3xl bg-[#0c141f] border border-[#2c4257] rounded-2xl p-5 sm:p-8 shadow-2xl space-y-6 my-auto">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#223447] pb-4">
+        <div>
+          <div class="font-mono-tech text-[11px] text-[#88c0d0] tracking-widest font-bold">INITIALIZATION // PERSONAL FIELD NOTEBOOK</div>
+          <h1 class="text-lg sm:text-2xl font-black text-white mt-0.5">ISOC 개인 작전수첩 커스터마이징</h1>
+        </div>
+        <span class="font-mono-tech text-[10px] px-2.5 py-1 rounded bg-[#132233] border border-[#3d6080] text-[#ebcb8b]">
+          LOCAL DEVICE SYNC
+        </span>
+      </div>
+
+      <!-- ID Card Auto-OCR Quick Import Box -->
+      <div class="bg-[#09111a] border border-[#355270] rounded-xl p-4 space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-mono-tech text-xs font-bold text-[#88c0d0]">⚡ ID 카드 등록 및 정보 자동 인식 (OCR)</div>
+            <p class="text-[11px] text-[#9fb2c4] mt-0.5">발급받은 ID 카드 앞면·뒷면 PNG를 올리면 콜사인, 군번, 부서, 좌우명을 자동으로 읽어 채워줍니다.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="px-3 py-1.5 rounded-lg bg-[#182c40] hover:bg-[#223d59] border border-[#4c79a6] text-xs font-mono-tech font-bold text-white cursor-pointer">
+              <i class="fa-solid fa-id-card mr-1 text-[#88c0d0]"></i>앞면 업로드
+              <input type="file" accept="image/*" class="hidden" onchange="handleIdCardUpload(event, 'front', true)" />
+            </label>
+            <label class="px-3 py-1.5 rounded-lg bg-[#14202e] hover:bg-[#1e3045] border border-[#365270] text-xs font-mono-tech font-bold text-[#c5d3e0] cursor-pointer">
+              <i class="fa-solid fa-rotate mr-1 text-[#ebcb8b]"></i>뒷면 업로드
+              <input type="file" accept="image/*" class="hidden" onchange="handleIdCardUpload(event, 'back', true)" />
+            </label>
+          </div>
+        </div>
+        <div id="setupCardOcrStatus" class="font-mono-tech text-[10.5px] text-[#ebcb8b]">
+          // 등록된 ID 카드 없음 (직접 입력하거나 카드를 업로드하세요)
+        </div>
+      </div>
+
+      <!-- Cover Leather & Elastic Band Selection -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+        <div>
+          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">01. 가죽 커버 외피 색상 (COVER LEATHER)</label>
+          <div class="grid grid-cols-5 gap-1.5">
+            <button type="button" onclick="selectWizardCover('obsidian')" data-cov="obsidian" class="cov-btn p-2 rounded-lg border border-[#88c0d0] bg-[#11161d] text-center cursor-pointer">
+              <span class="block w-4 h-4 rounded-full bg-[#11161d] border border-white/30 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9.5px] text-white font-bold">블랙</span>
+            </button>
+            <button type="button" onclick="selectWizardCover('navy')" data-cov="navy" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#0d1b2a] text-center cursor-pointer">
+              <span class="block w-4 h-4 rounded-full bg-[#13283d] border border-[#88c0d0]/50 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9.5px] text-[#c5d3e0]">네이비</span>
+            </button>
+            <button type="button" onclick="selectWizardCover('olive')" data-cov="olive" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#161d14] text-center cursor-pointer">
+              <span class="block w-4 h-4 rounded-full bg-[#202b1d] border border-[#8fa876]/50 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9.5px] text-[#c5d3e0]">올리브</span>
+            </button>
+            <button type="button" onclick="selectWizardCover('crimson')" data-cov="crimson" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#211115] text-center cursor-pointer">
+              <span class="block w-4 h-4 rounded-full bg-[#2e171d] border border-[#e06c75]/50 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9.5px] text-[#c5d3e0]">크림슨</span>
+            </button>
+            <button type="button" onclick="selectWizardCover('white')" data-cov="white" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#e9edf2] text-center cursor-pointer">
+              <span class="block w-4 h-4 rounded-full bg-white border border-slate-400 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9.5px] text-slate-900 font-bold">화이트</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">02. 고정 고무밴드 색상 (ELASTIC BAND)</label>
+          <div class="grid grid-cols-6 gap-1.5">
+            <button type="button" onclick="selectWizardBand('black')" data-band="black" class="band-btn p-2 rounded-lg border border-[#88c0d0] bg-[#091018] text-center cursor-pointer" title="전술 블랙">
+              <span class="block w-4 h-4 rounded-full bg-[#11161d] border border-white/30 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-white">흑색</span>
+            </button>
+            <button type="button" onclick="selectWizardBand('ice')" data-band="ice" class="band-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="해무 아이스">
+              <span class="block w-4 h-4 rounded-full bg-[#88c0d0] mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">빙청</span>
+            </button>
+            <button type="button" onclick="selectWizardBand('olive')" data-band="olive" class="band-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="전술 올리브">
+              <span class="block w-4 h-4 rounded-full bg-[#6d8556] mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">녹색</span>
+            </button>
+            <button type="button" onclick="selectWizardBand('crimson')" data-band="crimson" class="band-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="야간 크림슨">
+              <span class="block w-4 h-4 rounded-full bg-[#b84a54] mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">적색</span>
+            </button>
+            <button type="button" onclick="selectWizardBand('gold')" data-band="gold" class="band-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="엠버 골드">
+              <span class="block w-4 h-4 rounded-full bg-[#d9b873] mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">금색</span>
+            </button>
+            <button type="button" onclick="selectWizardBand('white')" data-band="white" class="band-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="아크틱 화이트">
+              <span class="block w-4 h-4 rounded-full bg-[#f1f5f9] border border-slate-400 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">백색</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Profile & Engraving Inputs -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 text-xs">
+        <div>
+          <label class="block font-mono-tech text-[10.5px] text-[#8fa4b8] mb-1">소속 부서 (BUREAU)</label>
+          <select id="wizBureau" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white outline-none">
+            <option value="UNASSIGNED">UNASSIGNED · 미배정 후보생</option>
+            <option value="SRSD">SRSD · 특수구호·생환국</option>
+            <option value="MTSB">MTSB · 기동전술지원국</option>
+            <option value="ISOB">ISOB · 내무보안·감찰국</option>
+            <option value="SCIB">SCIB · 특수공작·첩보국</option>
+            <option value="EDB">EDB · 대외파견작전국</option>
+            <option value="UDSB">UDSB · 비정규직접타격국</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-mono-tech text-[10.5px] text-[#8fa4b8] mb-1">엠블럼 컬러 (EMBLEM PALETTE)</label>
+          <select id="wizPalette" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white outline-none">
+            <option value="ice">해무 아이스 (Sea-Mist Ice)</option>
+            <option value="olive">전술 올리브 (Tactical Olive)</option>
+            <option value="crimson">야간 크림슨 (Night Crimson)</option>
+            <option value="titanium">스텔스 모노 (Stealth Mono)</option>
+            <option value="gold">사령부 골드 (Command Gold)</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block font-mono-tech text-[10.5px] text-[#8fa4b8] mb-1">콜사인 (CALLSIGN)</label>
+          <input type="text" id="wizCallsign" value="CADET // {{user}}" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white font-bold outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-mono-tech text-[10.5px] text-[#8fa4b8] mb-1">군번 (PERSONNEL ID)</label>
+          <input type="text" id="wizSerial" value="ISOC-CDT-26-0914" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-[#88c0d0] font-mono-tech outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-mono-tech text-[10.5px] text-[#8fa4b8] mb-1">계급 · 혈액형 · 주특기</label>
+          <input type="text" id="wizRankBlood" value="CADET · O+ · STANDARD ISSUE" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white outline-none" />
+        </div>
+
+        <div>
+          <label class="block font-mono-tech text-[10.5px] text-[#8fa4b8] mb-1">표지 하단 각인 문구 (ENGRAVING)</label>
+          <input type="text" id="wizEngraving" value="ZERO-COORDINATE;" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-[#ebcb8b] font-mono-tech outline-none" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label class="block font-mono-tech text-[10.5px] text-[#8fa4b8] mb-1">좌우명 / 작전 신조 (MOTTO)</label>
+          <input type="text" id="wizMotto" value="NO FLAGS. NO NAMES. ONLY COORDINATES." class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-[#c5d3e0] outline-none" />
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-[#223447] flex justify-end gap-2">
+        <button type="button" onclick="completeSetupWizard()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#88c0d0] hover:bg-[#9fd2e0] text-[#071019] font-extrabold text-xs tracking-wide shadow-lg transition cursor-pointer">
+          설정 적용 및 작전수첩 생성 →
+        </button>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 1: CLOSED LEATHER COVER (FRONT & BACK OUTER COVER FLIP)
+    ====================================================================== -->
+    <section id="closedCoverView" class="w-full max-w-[390px] sm:max-w-[420px] my-auto transition-all duration-300">
+      <div class="flex items-center justify-between mb-2.5 px-1 font-mono-tech text-[10.5px] text-[#7c94ab]">
+        <span id="closedCoverSideLabel">OUTER COVER // FRONT (앞표지)</span>
+        <button type="button" onclick="toggleOuterCoverSide(event)" class="px-2.5 py-1 rounded bg-[#132233] hover:bg-[#1c324a] border border-[#355270] text-[#88c0d0] cursor-pointer">
+          ↻ 앞·뒷표지 전환
+        </button>
+      </div>
+
+      <!-- FRONT OUTER COVER -->
+      <div id="closedFrontCoverBox" onclick="openNotebook()" role="button" tabindex="0" aria-label="작전수첩 펼치기"
+           class="cover-obsidian leather-shell relative w-full aspect-[3/4.35] rounded-r-2xl rounded-l-md p-6 sm:p-8 flex flex-col justify-between cursor-pointer group select-none border border-[#2b3f54] hover:border-[#88c0d0]/70 transition-all">
+
+        <!-- Spine Creases -->
+        <div class="absolute top-0 bottom-0 left-3.5 w-[2px] bg-black/75 shadow-[1px_0_0_rgba(255,255,255,0.08)]"></div>
+        <div class="absolute top-0 bottom-0 left-5 w-[1px] bg-white/10"></div>
+
+        <!-- Elastic Band -->
+        <div id="closedElasticBand" class="elastic-band absolute top-0 bottom-0 right-9 sm:right-11 w-5 sm:w-6 z-10 pointer-events-none"></div>
+
+        <div class="leather-stitch w-full h-full rounded-r-xl rounded-l-sm p-5 sm:p-6 flex flex-col justify-between relative">
+          <div class="space-y-1.5 pl-2">
+            <div id="coverTopSpec" class="font-mono-tech text-[10px] sm:text-[11px] tracking-[0.25em] text-[#88c0d0] uppercase font-bold">
+              ISOC // FIELD DOSSIER
+            </div>
+            <div id="coverSubSpec" class="font-mono-tech text-[9.5px] tracking-[0.16em] text-[#6d849c]">
+              NO FLAGS. NO NAMES. ONLY COORDINATES.
+            </div>
+            <div class="w-14 h-[1px] bg-[#2e4459] mt-2"></div>
+          </div>
+
+          <div class="pl-2 my-auto space-y-3">
+            <div id="coverEmblemMount" class="w-12 h-12"></div>
+            <div>
+              <span id="coverBureauBadge" class="inline-block px-2 py-0.5 rounded bg-[#101c2a] border border-[#2f4963] font-mono-tech text-[9.5px] tracking-widest text-[#88c0d0] mb-1.5">
+                UNASSIGNED // CADET
+              </span>
+              <h2 id="coverCallsignText" class="font-mono-tech text-2xl sm:text-3xl font-black tracking-[0.08em] text-white uppercase break-all">
+                CADET // {{user}}
+              </h2>
+              <p id="coverSerialText" class="font-mono-tech text-[11px] text-[#7c94ab] mt-1 tracking-wider">
+                ISOC-CDT-26-0914
+              </p>
+            </div>
+          </div>
+
+          <div class="pl-2 pr-8 flex items-end justify-between">
+            <div>
+              <div id="coverEngravingText" class="font-mono-tech text-base sm:text-lg font-bold tracking-[0.1em] text-[#ebcb8b]">
+                ZERO-COORDINATE;
+              </div>
+              <div class="font-mono-tech text-[9px] text-[#637a91] mt-0.5">
+                ENCRYPTED TERMINAL · LOCAL ARCHIVE
+              </div>
+            </div>
+            <span class="font-mono-tech text-[10px] text-[#88c0d0] group-hover:translate-x-1 transition-transform flex items-center gap-1">
+              <span>펼치기</span>
+              <i class="fa-solid fa-chevron-right text-[9px]"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BACK OUTER COVER (뒷표지 겉면) -->
+      <div id="closedBackCoverBox" onclick="openNotebook()" role="button" tabindex="0" aria-label="뒷표지에서 수첩 펼치기"
+           class="hidden cover-obsidian leather-shell relative w-full aspect-[3/4.35] rounded-l-2xl rounded-r-md p-6 sm:p-8 flex flex-col justify-between cursor-pointer group select-none border border-[#2b3f54] hover:border-[#88c0d0]/70 transition-all">
+
+        <!-- Right Spine Creases (Reversed for Back Cover) -->
+        <div class="absolute top-0 bottom-0 right-3.5 w-[2px] bg-black/75 shadow-[-1px_0_0_rgba(255,255,255,0.08)]"></div>
+        <div class="absolute top-0 bottom-0 right-5 w-[1px] bg-white/10"></div>
+
+        <!-- Elastic Band Rear Strap & Rivets -->
+        <div id="closedBackElasticBand" class="elastic-band absolute top-0 bottom-0 left-9 sm:left-11 w-5 sm:w-6 z-10 pointer-events-none flex flex-col justify-between py-6 items-center">
+          <span class="w-2 h-2 rounded-full bg-[#334155] border border-black/60"></span>
+          <span class="w-2 h-2 rounded-full bg-[#334155] border border-black/60"></span>
+        </div>
+
+        <div class="leather-stitch w-full h-full rounded-l-xl rounded-r-sm p-5 sm:p-6 flex flex-col justify-between items-center text-center relative">
+          <div class="w-full flex justify-end">
+            <span id="backCoverTopSpec" class="font-mono-tech text-[9px] tracking-[0.22em] text-[#5e768f]">
+              ISOC // PROPERTY OF ZERO-SECTOR
+            </span>
+          </div>
+
+          <!-- Debossed Center Seal -->
+          <div class="my-auto flex flex-col items-center space-y-3 opacity-80">
+            <div id="backCoverEmblemMount" class="w-20 h-20 opacity-75"></div>
+            <div id="backCoverMotto" class="font-mono-tech text-[10px] tracking-[0.2em] text-[#6d849c] max-w-[210px] leading-relaxed">
+              NO FLAGS. NO NAMES.<br/>ONLY COORDINATES.
+            </div>
+          </div>
+
+          <!-- Bottom Debossed Serial & Barcode Stamp -->
+          <div class="w-full pl-8 flex items-end justify-between text-left">
+            <div>
+              <div id="backCoverSerialStamp" class="font-mono-tech text-[10px] font-bold tracking-[0.16em] text-[#6d849c]">
+                ISOC-CDT-26-0914
+              </div>
+              <div class="font-mono-tech text-[8.5px] text-[#4e6378] mt-0.5">
+                BONE-TRANS / DOG-TAG VERIFIED
+              </div>
+            </div>
+            <span class="font-mono-tech text-[10px] text-[#88c0d0] group-hover:translate-x-1 transition-transform">
+              펼치기 →
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <p class="text-center font-mono-tech text-[11px] text-[#6d849c] mt-3">
+        표지를 클릭하면 수첩이 펼쳐지며, 우측 상단 버튼으로 앞·뒷표지를 돌려볼 수 있습니다.
+      </p>
+    </section>
+
+    <!-- =====================================================================
+         VIEW 2: OPEN NOTEBOOK SPREAD (수첩 펼친 상태)
+    ====================================================================== -->
+    <section id="openNotebookView" class="hidden w-full max-w-6xl flex-col gap-3">
+
+      <!-- Chapter Tabs & Search Bar -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 bg-[#0c141f] border border-[#243647] rounded-xl px-3 py-2">
+        <div class="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0 font-mono-tech text-[11px] sm:text-xs">
+          <button type="button" onclick="jumpToSpread(0)" data-tab="0" class="tab-btn px-2.5 py-1.5 rounded-lg bg-[#1d3247] text-white font-bold whitespace-nowrap cursor-pointer">
+            00. 표지안쪽 · ID슬롯
+          </button>
+          <button type="button" onclick="jumpToSpread(1)" data-tab="1" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
+            01. 수칙 · 인사기록부
+          </button>
+          <button type="button" onclick="jumpToSpread(2)" data-tab="2" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
+            02. 작전일지 · 메모
+          </button>
+          <button type="button" onclick="jumpToSpread(3)" data-tab="3" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#ebcb8b] hover:text-white whitespace-nowrap cursor-pointer">
+            03. 발췌기 (ZETTEL)
+          </button>
+          <button type="button" onclick="jumpToSpread(4)" data-tab="4" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#88c0d0] hover:text-white whitespace-nowrap cursor-pointer">
+            04. OOC 별지 보관함
+          </button>
+          <button type="button" onclick="jumpToBackInside()" data-tab="5" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
+            05. 뒷표지 안쪽
+          </button>
+        </div>
+
+        <div class="relative w-full md:w-56">
+          <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[#6d849c]"></i>
+          <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="일지 · 발췌 · OOC 검색..."
+                 class="w-full bg-[#070c12] border border-[#24374a] focus:border-[#88c0d0] rounded-lg pl-7 pr-2.5 py-1.5 text-xs font-mono-tech text-white placeholder-[#596e82] outline-none" />
+        </div>
+      </div>
+
+      <!-- Leather Outer Shell + 2-Page Spread -->
+      <div id="openLeatherShell" class="cover-obsidian leather-shell rounded-2xl p-2 sm:p-4 border border-[#2c4156] relative">
+        <div id="notebookSpreadContainer" class="relative grid grid-cols-1 lg:grid-cols-2 rounded-xl overflow-hidden border border-[#3d546b] shadow-inner touch-pan-y">
+
+          <!-- Left Page Slot -->
+          <div id="leftPageSlot" class="min-h-[70vh] lg:h-[675px] relative overflow-hidden"></div>
+
+          <!-- Center Spine Shadow (Desktop) -->
+          <div class="hidden lg:block spine-gutter absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 z-20 pointer-events-none"></div>
+
+          <!-- Right Page Slot -->
+          <div id="rightPageSlot" class="hidden lg:block min-h-[70vh] lg:h-[675px] relative overflow-hidden border-t lg:border-t-0 lg:border-l border-[#3d546b]"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Navigation Controls -->
+      <div class="flex items-center justify-between bg-[#0c141f] border border-[#243647] rounded-xl px-3 py-2 font-mono-tech text-xs">
+        <button type="button" id="prevPageBtn" onclick="prevSpread()" class="px-3.5 py-2 rounded-lg bg-[#132233] hover:bg-[#1c324a] disabled:opacity-35 disabled:pointer-events-none border border-[#2d4863] text-white flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-arrow-left"></i>
+          <span>이전 장</span>
+        </button>
+
+        <div class="text-center">
+          <span id="pageIndicator" class="text-[#88c0d0] font-bold">SPREAD 1 / 6</span>
+          <span class="hidden sm:inline text-[#7c94ab] ml-2" id="pageSubtitle">앞표지 안쪽 · ID 카드 포켓</span>
+        </div>
+
+        <button type="button" id="nextPageBtn" onclick="nextSpread()" class="px-3.5 py-2 rounded-lg bg-[#132233] hover:bg-[#1c324a] disabled:opacity-35 disabled:pointer-events-none border border-[#2d4863] text-white flex items-center gap-1.5 cursor-pointer">
+          <span>다음 장</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full border-t border-[#1c2b3a] bg-[#080d14] py-2 px-4 text-center font-mono-tech text-[10.5px] text-[#667d94]">
+    <span>GITHUB PAGES READY · LOCAL STORAGE AUTO-SYNC · </span>
+    <span id="lastSavedLabel">동기화 완료</span>
+    <span class="mx-2">|</span>
+    <button type="button" onclick="resetNotebookToDefaults()" class="underline hover:text-[#e06c75] cursor-pointer">초기 샘플 데이터로 복원</button>
+  </footer>
+
+  <!-- =====================================================================
+       MODAL 1: LOG / HTML AUTO-SUMMARIZER & DIRECT ENTRY
+  ====================================================================== -->
+  <div id="ingestModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl bg-[#0c141f] border border-[#355270] rounded-2xl shadow-2xl overflow-hidden font-mono-tech my-auto">
+      <div class="px-4 py-3 bg-[#080e16] border-b border-[#223447] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-wand-magic-sparkles text-[#88c0d0]"></i>
+          <h2 id="ingestModalTitle" class="text-xs sm:text-sm font-bold text-white tracking-wider">로그 · HTML 자동 요약 및 기록 기입</h2>
+        </div>
+        <button type="button" onclick="closeIngestModal()" class="text-[#8fa4b8] hover:text-white cursor-pointer p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-4 space-y-3 text-xs max-h-[82vh] overflow-y-auto page-scroll">
+        <input type="hidden" id="ingestEditId" />
+
+        <!-- Raw Log Paste Box -->
+        <div class="bg-[#091018] border border-[#24374a] rounded-xl p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-[#88c0d0]">1단계: 케이브덕 로그 또는 HTML 소스 붙여넣기</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="pasteFromClipboardToIngest()" class="px-2.5 py-1 rounded bg-[#152436] hover:bg-[#1f344d] border border-[#365573] text-[10.5px] text-[#c5d3e0] cursor-pointer">
+                <i class="fa-regular fa-paste mr-1"></i>클립보드 붙여넣기
+              </button>
+              <button type="button" onclick="runAutoSummarize()" class="px-3 py-1 rounded bg-[#88c0d0] hover:bg-[#9fd2e0] text-[10.5px] font-extrabold text-[#071019] cursor-pointer">
+                ⚡ 자동 요약 &amp; HTML 색상 추출
+              </button>
+            </div>
+          </div>
+          <textarea id="ingestRawInput" rows="4" placeholder="대화창에서 복사한 일반 텍스트나 !요약, !무전, !사건 HTML 코드를 그대로 붙여넣으세요..."
+            class="w-full bg-[#060a0f] border border-[#1d2c3c] rounded-lg p-2.5 text-xs text-[#d8e1ea] placeholder-[#556c82] outline-none leading-relaxed"></textarea>
+        </div>
+
+        <!-- Destination, Ink Color, Photo Attachment -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div>
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">저장 위치 (탭)</label>
+            <select id="ingestTargetSection" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-2.5 py-2 text-white outline-none">
+              <option value="journal">02. 작전일지 (FELDLOG)</option>
+              <option value="memo">02. 전술메모 (MEMO)</option>
+              <option value="excerpt">03. 발췌기 · 별지 (장문 보존)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">잉크 색상 (INK COLOR)</label>
+            <select id="ingestInkColor" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-2.5 py-2 text-white outline-none">
+              <option value="default">전술 먹색 (기본 흑색)</option>
+              <option value="fountain">청흑 만년필 (Fountain Blue)</option>
+              <option value="crimson">크림슨 적잉크 (Crimson Red)</option>
+              <option value="olive">야전 올리브 (Field Olive)</option>
+              <option value="amber">엠버 골드 (Amber Gold)</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">사진 첨부 (선택)</label>
+            <div class="flex items-center gap-1.5">
+              <label class="flex-1 text-center px-2.5 py-2 rounded-lg bg-[#152436] hover:bg-[#1f344d] border border-[#365573] text-white cursor-pointer truncate">
+                <i class="fa-regular fa-image mr-1 text-[#88c0d0]"></i><span id="ingestPhotoLabel">사진 선택</span>
+                <input type="file" accept="image/*" class="hidden" onchange="handleIngestPhotoUpload(event)" />
+              </label>
+              <button type="button" id="ingestClearPhotoBtn" onclick="clearIngestPhoto()" class="hidden px-2.5 py-2 rounded-lg bg-[#361b20] text-[#e06c75] cursor-pointer" title="첨부 사진 삭제">
+                ✕
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10.5px] text-[#8fa4b8] mb-1">기록 제목 / 일시 헤더</label>
+          <input type="text" id="ingestHeaderOut" placeholder="예: 2026-04-12 // 회색지대 교신 및 합동 작전 요약"
+            class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white font-bold outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-[10.5px] text-[#8fa4b8] mb-1">본문 내용 (HTML 인라인 색상 태그 유지 가능 · 직접 수정 가능)</label>
+          <textarea id="ingestSummaryOut" rows="5" placeholder="자동 요약 결과가 채워지며, 직접 내용을 입력하거나 HTML 색상 태그를 포함할 수 있습니다..."
+            class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-[10.5px] text-[#8fa4b8] mb-1">핵심 발췌 대사 / 각주 (선택)</label>
+          <textarea id="ingestQuoteOut" rows="2" placeholder="인상 깊은 대사나 무전 교신 한 줄을 남기세요..."
+            class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-[#ebcb8b] outline-none leading-relaxed"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-[#223447] flex justify-end gap-2">
+          <button type="button" onclick="closeIngestModal()" class="px-4 py-2 rounded-lg bg-[#152232] text-[#9fb2c4] hover:text-white cursor-pointer">
+            취소
+          </button>
+          <button type="button" onclick="saveIngestedEntry()" class="px-5 py-2 rounded-lg bg-[#88c0d0] hover:bg-[#9fd2e0] text-[#071019] font-extrabold cursor-pointer">
+            수첩에 기록 저장
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 2: AI CHAT EXCERPT STUDIO (장문 발췌기 & 고해상도 PNG 저장)
+  ====================================================================== -->
+  <div id="excerptStudioModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="w-full max-w-4xl bg-[#0c141f] border border-[#355270] rounded-2xl shadow-2xl overflow-hidden font-mono-tech my-auto">
+      <div class="px-4 py-3 bg-[#080e16] border-b border-[#223447] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-quote-left text-[#ebcb8b]"></i>
+          <h2 class="text-xs sm:text-sm font-bold text-white tracking-wider">AI CHAT EXCERPT STUDIO · 장문 장면 발췌기</h2>
+        </div>
+        <button type="button" onclick="closeExcerptStudio()" class="text-[#8fa4b8] hover:text-white cursor-pointer p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 max-h-[84vh] overflow-y-auto page-scroll">
+        <!-- Left Input -->
+        <div class="lg:col-span-6 space-y-3 text-xs">
+          <div>
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">장면 제목 / 에피소드</label>
+            <input type="text" id="exStudioTitle" oninput="renderExcerptStudioPreview()" placeholder="예: 04 // 빗속의 인식표 교환"
+              class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white font-bold outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">화자 · 부제 · 날짜 표기</label>
+            <input type="text" id="exStudioSub" oninput="renderExcerptStudioPreview()" placeholder="예: SALVE &amp; CADET // NORTH-SEA SECTOR"
+              class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-[#88c0d0] outline-none" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="text-[10.5px] text-[#8fa4b8]">발췌 본문 (지문과 대사를 한 페이지 분량으로 보존)</label>
+              <button type="button" onclick="pasteToExcerptStudio()" class="text-[10px] px-2 py-0.5 rounded bg-[#182c40] text-[#88c0d0] cursor-pointer">
+                붙여넣기
+              </button>
+            </div>
+            <textarea id="exStudioBody" rows="9" oninput="renderExcerptStudioPreview()" placeholder="AI 채팅 로그의 서사와 대사("...")를 그대로 붙여넣으세요. HTML 색상 태그도 자동 반영됩니다."
+              class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-[#8fa4b8] mb-1">카드 배경 테마</label>
+              <select id="exStudioTheme" onchange="renderExcerptStudioPreview()" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-2.5 py-1.5 text-white outline-none">
+                <option value="tactical">ISOC 전술 다크</option>
+                <option value="parchment">야전 필사 양피지</option>
+                <option value="crimson">누아르 크림슨</option>
+                <option value="paper">아크틱 북페이지</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-[#8fa4b8] mb-1">서체 스타일</label>
+              <select id="exStudioFont" onchange="renderExcerptStudioPreview()" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-2.5 py-1.5 text-white outline-none">
+                <option value="serif">소설 명조체 (Serif)</option>
+                <option value="sans">모던 고딕체 (Sans)</option>
+                <option value="mono">단말 모노체 (Mono)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Live Card Preview -->
+        <div class="lg:col-span-6 flex flex-col justify-between bg-[#070b11] border border-[#223447] rounded-xl p-3.5">
+          <div class="text-[10px] text-[#7c94ab] mb-2 flex justify-between">
+            <span>LIVE EXCERPT CARD PREVIEW</span>
+            <span>FULL-LENGTH PRESERVED</span>
+          </div>
+          <div id="exStudioPreviewBox" class="my-auto overflow-y-auto max-h-[420px] rounded-xl"></div>
+          <div class="pt-3 mt-3 border-t border-[#1e2f40] flex flex-wrap justify-end gap-2">
+            <button type="button" onclick="saveExcerptFromStudio()" class="px-3.5 py-2 rounded-lg bg-[#1d354d] hover:bg-[#274766] border border-[#4c79a6] text-xs font-bold text-white cursor-pointer">
+              수첩 발췌탭에 저장
+            </button>
+            <button type="button" onclick="exportExcerptPng()" class="px-4 py-2 rounded-lg bg-[#ebcb8b] hover:bg-[#f2d69d] text-xs font-extrabold text-[#071019] cursor-pointer">
+              <i class="fa-solid fa-image mr-1"></i>PNG 이미지 저장
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 3: OOC ZETTEL ARCHIVE (제목 + OOC 지시문 + HTML/마크다운 결과물)
+  ====================================================================== -->
+  <div id="oocZettelModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl bg-[#0c141f] border border-[#355270] rounded-2xl shadow-2xl overflow-hidden font-mono-tech my-auto">
+      <div class="px-4 py-3 bg-[#080e16] border-b border-[#223447] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-folder-open text-[#ebcb8b]"></i>
+          <h2 id="oocModalHeading" class="text-xs sm:text-sm font-bold text-white tracking-wider">OOC 별지 (ZETTEL) 등록 · 수정</h2>
+        </div>
+        <button type="button" onclick="closeOocZettelModal()" class="text-[#8fa4b8] hover:text-white cursor-pointer p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveOocZettelForm(event)" class="p-4 space-y-3 text-xs max-h-[84vh] overflow-y-auto page-scroll">
+        <input type="hidden" id="oocZettelId" />
+
+        <div>
+          <label class="block text-[10.5px] text-[#8fa4b8] mb-1">별지 제목 (평소 접혀 있을 때 표시되는 이름)</label>
+          <input type="text" id="oocZettelTitle" required placeholder="예: 실존 향수 4종 매칭 분석 (아인스 &amp; 오르카)"
+            class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white font-bold outline-none" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[10.5px] text-[#88c0d0] font-bold">사용한 OOC 지시문 ([OOC: ...])</label>
+            <button type="button" onclick="pasteToOocField('oocZettelPrompt')" class="px-2 py-0.5 rounded bg-[#152436] border border-[#365573] text-[10px] text-[#88c0d0] cursor-pointer">
+              지시문 붙여넣기
+            </button>
+          </div>
+          <textarea id="oocZettelPrompt" rows="4" placeholder="[OOC: 롤플레잉을 잠시 중단한다. ...]"
+            class="w-full bg-[#070c12] border border-[#24374a] rounded-lg p-2.5 text-[#b8c7d6] outline-none leading-relaxed"></textarea>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-[10.5px] text-[#ebcb8b] font-bold">AI 응답 결과물 (HTML 코드 또는 마크다운 원문 전체)</label>
+            <button type="button" onclick="pasteToOocField('oocZettelOutput')" class="px-2 py-0.5 rounded bg-[#2b2419] border border-[#5e4d33] text-[10px] text-[#ebcb8b] cursor-pointer">
+              결과물 붙여넣기
+            </button>
+          </div>
+          <textarea id="oocZettelOutput" rows="8" required placeholder="출력된 결과물(HTML 태그 포함 가능, 마크다운 ### / **항목** / --- 지원)을 통째로 붙여넣으세요..."
+            class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
+          <p class="text-[10px] text-[#6d849c] mt-1">
+            ※ HTML 코드(`<div style="...">`, `<span style="color:...">` 등)를 붙여넣으면 실제 HTML 서식 그대로 렌더링됩니다.
+          </p>
+        </div>
+
+        <div class="pt-3 border-t border-[#223447] flex justify-end gap-2">
+          <button type="button" onclick="closeOocZettelModal()" class="px-4 py-2 rounded-lg bg-[#152232] text-[#9fb2c4] hover:text-white cursor-pointer">
+            취소
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-[#88c0d0] hover:bg-[#9fd2e0] text-[#071019] font-extrabold cursor-pointer">
+            OOC 별지 보관함에 저장
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 4: DETACHED ID CARD VIEWER (포켓에서 완전히 꺼내어 확대/전환)
+  ====================================================================== -->
+  <div id="detachedCardModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-lg bg-[#0c141f] border border-[#355270] rounded-2xl p-5 shadow-2xl space-y-4 font-mono-tech">
+      <div class="flex items-center justify-between border-b border-[#223447] pb-3">
+        <span class="text-xs font-bold text-[#88c0d0]">DETACHED ID PASS // 슬롯 분리 열람</span>
+        <button type="button" onclick="closeDetachedCardModal()" class="text-[#8fa4b8] hover:text-white cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="detachedCardStage" class="py-2 flex items-center justify-center"></div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#223447] text-xs">
+        <button type="button" onclick="flipDetachedCard()" class="px-3.5 py-2 rounded-lg bg-[#182c40] hover:bg-[#223d59] text-[#88c0d0] font-bold cursor-pointer">
+          ↻ 앞·뒷면 전환
+        </button>
+        <button type="button" onclick="removeStoredIdCards()" class="px-3.5 py-2 rounded-lg bg-[#361b20] hover:bg-[#4a242b] text-[#e06c75] cursor-pointer">
+          등록된 카드 비우기
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner" class="hidden fixed bottom-12 right-4 z-50 bg-[#102236] border border-[#88c0d0] text-white px-4 py-2.5 rounded-xl shadow-2xl font-mono-tech text-xs"></div>
+
+  <!-- Confirm Modal -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-[#0c141f] border border-[#355270] rounded-xl shadow-2xl overflow-hidden font-mono-tech">
+      <div class="px-4 py-2.5 bg-[#080e16] border-b border-[#223447] flex items-center justify-between">
+        <span class="text-xs font-bold text-[#88c0d0]">CONFIRMATION // 확인</span>
+        <button type="button" onclick="closeConfirmModal()" class="text-[#8fa4b8] hover:text-white cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="confirmMessage" class="p-4 text-xs text-[#d8e1ea] leading-relaxed"></div>
+      <div class="px-4 py-3 bg-[#080e16] border-t border-[#223447] flex justify-end gap-2 text-xs">
+        <button type="button" onclick="closeConfirmModal()" class="px-3 py-1.5 rounded bg-[#152232] text-[#9fb2c4] hover:text-white cursor-pointer">취소</button>
+        <button type="button" id="confirmOkBtn" class="px-4 py-1.5 rounded bg-[#88c0d0] text-[#071019] font-bold cursor-pointer">확인</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'isoc_personal_field_notebook_v3';
+
+    const PALETTE_COLORS = {
+      ice: { primary: '#88c0d0', core: '#ebcb8b', bg: '#09111a' },
+      olive: { primary: '#8fa876', core: '#e0b86b', bg: '#0c120c' },
+      crimson: { primary: '#e06c75', core: '#f2c97d', bg: '#12080b' },
+      titanium: { primary: '#b8c2cc', core: '#ffffff', bg: '#0e1114' },
+      gold: { primary: '#d9b873', core: '#88c0d0', bg: '#120f0a' }
+    };
+
+    const BAND_STYLES = {
+      black: 'linear-gradient(90deg, #070a0e 0%, #1f2936 40%, #0d1219 75%, #06080b 100%)',
+      ice: 'linear-gradient(90deg, #4f8596 0%, #99d1e0 45%, #6aa4b5 80%, #437382 100%)',
+      olive: 'linear-gradient(90deg, #3e4f30 0%, #7a9463 45%, #556b42 80%, #36452a 100%)',
+      crimson: 'linear-gradient(90deg, #6e272e 0%, #c4545e 45%, #8f353d 80%, #5e2026 100%)',
+      gold: 'linear-gradient(90deg, #876d38 0%, #e3c481 45%, #b39350 80%, #755e2f 100%)',
+      white: 'linear-gradient(90deg, #cbd5e1 0%, #ffffff 45%, #e2e8f0 80%, #94a3b8 100%)'
+    };
+
+    const BUREAU_INFO = {
+      UNASSIGNED: { label: 'UNASSIGNED // CADET', kr: '미배정 사관후보생' },
+      SRSD: { label: 'SRSD // RESCUE & SURVIVAL', kr: '특수구호·생환국' },
+      MTSB: { label: 'MTSB // TACTICAL SUPPORT', kr: '기동전술지원국' },
+      ISOB: { label: 'ISOB // INTERNAL OVERSIGHT', kr: '내무보안·감찰국' },
+      SCIB: { label: 'SCIB // COVERT INTELLIGENCE', kr: '특수공작·첩보국' },
+      EDB: { label: 'EDB // EXTERNAL DEPLOYMENT', kr: '대외파견작전국' },
+      UDSB: { label: 'UDSB // DIRECT STRIKE', kr: '비정규직접타격국' }
+    };
+
+    const DEFAULT_STATE = {
+      initialized: true,
+      lastUpdated: new Date().toISOString(),
+      profile: {
+        coverTheme: 'obsidian',
+        bandColor: 'black',
+        bureau: 'UNASSIGNED',
+        palette: 'ice',
+        engraving: 'ZERO-COORDINATE;',
+        callsign: 'CADET // {{user}}',
+        serial: 'ISOC-CDT-26-0914',
+        rankBlood: 'CADET · O+ · STANDARD ISSUE',
+        motto: 'NO FLAGS. NO NAMES. ONLY COORDINATES.',
+        idCardFront: '',
+        idCardBack: '',
+        idCardIsPortrait: false,
+        customZoneMode: 'memo',
+        customZoneNote: '회색지대 최전선 — 생환 좌표를 기록하고 모든 교신 로그를 보존할 것.',
+        customZonePhoto: '',
+        customZonePhotoPosY: 50,
+        backCoverNote: '모든 작전 종료 후 단말기 로컬 JSON 백업을 권장합니다.'
+      },
+      checklist: [
+        { id: 'c1', text: '골전도 실시간 통역기 배터리 및 암호 주파수 동기화 점검', checked: true },
+        { id: 'c2', text: '비상 산소 호흡기 잔압 및 예비 탄창·전술 광학 영점 상태 점검', checked: true },
+        { id: 'c3', text: '작전 투입 전 회수 좌표(EXFIL A/B/C) 및 비상 퇴각 경로 숙지', checked: true },
+        { id: 'c4', text: '본명 기밀 엄수 — 교신 시 오직 콜사인과 군번만 사용', checked: true }
+      ],
+      entries: [
+        {
+          id: 'ent_sample_1',
+          section: 'journal',
+          header: '2026-04-01 // ZERO-SECTOR · 합동 전술 평가 투입',
+          body: '• 초국가 특수작전사령부(ISOC) 최종 실전 평가 구역 진입.\n• 회색지대 교신 감청 및 부서별 합동 기동 브리핑 완료.',
+          quote: '"깃발도, 이름도 남기지 않는다. 오직 좌표와 생환만이 우리의 증명이다."',
+          inkColor: 'fountain',
+          photo: ''
+        },
+        {
+          id: 'ent_sample_2',
+          section: 'memo',
+          header: '전술 운용 및 부서별 협조 수칙',
+          body: '• 야간 침투 시 저시인성(Low-Vis) 복장 및 적외선 피아식별 패치 부착.\n• 교전 중 고립 인원 발생 시 즉시 SRSD 구호 주파수로 좌표 송신.',
+          quote: '',
+          inkColor: 'default',
+          photo: ''
+        },
+        {
+          id: 'ent_sample_3',
+          section: 'excerpt',
+          header: '01 // 회색지대의 새벽 (장면 발췌 샘플)',
+          body: '차가운 해무가 갑판 위를 낮게 훑고 지나갔다. 무전기 너머로 지지직거리는 정적 사이, 낮고 단단한 목소리가 좌표를 불러주었다.\n\n"숨 고르고 시선 고정해. 네 등 뒤 사각지대는 내가 막고 있으니까."',
+          quote: '"끝까지 살아남아서, 다음 좌표에서 다시 보자."',
+          inkColor: 'fountain',
+          photo: ''
+        }
+      ],
+      oocZettels: [
+        {
+          id: 'ooc_sample_1',
+          title: 'NPC · PC 실존 향수 4종 매칭 분석 (별지 샘플)',
+          prompt: '[OOC: 롤플레잉을 잠시 중단한다. 실존하는 향수를 네 가지 기준으로 매칭한다. 1) PC가 좋아하는 향수 2) PC에게 어울리는 향수 3) NPC가 PC에게 추천하는 향수 4) PC가 NPC에게 추천하는 향수.]',
+          output: '### ■ PC가 좋아하는 향수\n- **브랜드 / 향수명:** 타우어 퍼퓸 / 02 레르 뒤 데제르 마로캥 (Tauer Perfumes / 02 L\'Air du Désert Marocain)\n- **향 계열:** 스파이시 앰버 / 우디 오리엔탈\n- **노트:** 탑(고수, 쿠민, 페티그레인, 라벤더) / 미들(라브다넘, 자작나무, 재스민, 제라늄) / 베이스(앰버그리스, 시더우드, 베티버, 패출리, 오크모스)\n- **어떤 향인지:** 마른 고수와 쿠민의 건조한 스파이스가 스친 뒤, 그을린 자작나무와 라브다넘, 시더우드·앰버그리스가 서늘하고 깊은 온기를 남긴다.\n- **고른 이유:** 과한 인공 향이나 달콤함보다 건조하고 절제된 공기감, 작전 후 열기가 식어가는 밤공기 같은 차분한 잔향을 선호하는 PC의 감각과 맞물린다.\n---\n### ■ PC에게 어울리는 향수\n- **브랜드 / 향수명:** 샤넬 / 에고이스트 플래티넘 (Chanel / Égoïste Platinum)\n- **향 계열:** 아로마틱 푸제르 / 우디 그린\n- **어떤 향인지:** 서늘한 허브와 금속성 청량감이 깔끔하게 이어지다 오크모스·베티버·시더우드로 단단하고 흐트러짐 없이 마무리된다.\n- **고른 이유:** 현장과 임무에서 보여주는 절제된 태도와 차분한 존재감, 흐트러지지 않는 인상에 어울리는 향이다.\n---\n### ■ NPC가 PC에게 추천하는 향수\n- **브랜드 / 향수명:** 이솝 / 테싯 (Aesop / Tacit)\n- **향 계열:** 시트러스 그린 / 아로마틱 우디\n- **어떤 향인지:** 쌉싸름하고 맑은 유자와 생바질의 푸른 풀내음이 베티버·시더우드와 어우러져 피부에 편안하고 자연스럽게 남는다.\n- **고른 이유:** 함께 버텨온 시간과 예민한 상황에서도 숨쉬기 편하고 부담 없이 곁에 머무를 수 있는 향을 고르려는 NPC의 시선이 담긴 선택이다.\n---\n### ■ PC가 NPC에게 추천하는 향수\n- **브랜드 / 향수명:** 조 말론 런던 / 우드 세이지 앤 씨 솔트 (Jo Malone London / Wood Sage & Sea Salt)\n- **향 계열:** 아로마틱 미네랄 / 우디 머스크\n- **어떤 향인지:** 파도가 부서지는 해안가의 짠 기운과 암브레트 씨드, 마른 세이지가 어우러져 담백하고 상쾌하게 남는다.\n- **고른 이유:** 자극을 줄이면서도 긴장 속에서도 한숨 돌릴 수 있는 시원한 공기 같은 향을 건네려는 PC의 배려가 반영되었다.',
+          createdAt: '2026-04-01'
+        }
+      ]
+    };
+
+    let state = null;
+    let isNotebookOpen = false;
+    let isOuterBackCover = false;
+    let currentSpreadIndex = 0;
+    let currentMobilePageIndex = 0;
+    let searchQuery = '';
+    let spreads = [];
+    let isCardPulledOut = false;
+    let isCardFlipped = false;
+    let detachedCardSide = 'front';
+    let expandedOocIds = new Set();
+    let currentIngestPhotoData = '';
+
+    function isDesktopView() {
+      return window.innerWidth >= 1024;
+    }
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    /* Safe HTML renderer that preserves inline colors/styles while stripping scripts */
+    function renderSafeRichHTML(raw) {
+      if (!raw) return '';
+      const hasHtmlTags = /<\/?[a-z][\s\S]*>/i.test(raw);
+      if (!hasHtmlTags) {
+        return escapeHTML(raw).replace(/\n/g, '<br />');
+      }
+      const doc = new DOMParser().parseFromString(raw, 'text/html');
+      doc.querySelectorAll('script, iframe, object, embed, link, meta, style').forEach(el => el.remove());
+      doc.querySelectorAll('*').forEach(el => {
+        Array.from(el.attributes).forEach(attr => {
+          const name = attr.name.toLowerCase();
+          if (name.startsWith('on') || (name === 'href' && attr.value.trim().toLowerCase().startsWith('javascript:'))) {
+            el.removeAttribute(attr.name);
+          }
+        });
+      });
+      return doc.body.innerHTML;
+    }
+
+    /* Formats both HTML snippets and Markdown-styled OOC/Excerpt text cleanly */
+    function formatRichArchiveBody(raw, darkMode = false) {
+      if (!raw) return '';
+      if (/<(div|table|section|article|blockquote|ul|ol|h[1-6]|p)\b/i.test(raw)) {
+        return renderSafeRichHTML(raw);
+      }
+      const lines = String(raw).split('\n');
+      return lines.map(line => {
+        const trimmed = line.trim();
+        if (trimmed === '---' || trimmed === '***') {
+          return `<hr class="my-2.5 border-dashed ${darkMode ? 'border-[#2c4257]' : 'border-[#8c7d62]'}" />`;
+        }
+        if (/^###\s+/.test(trimmed)) {
+          const headingText = trimmed.replace(/^###\s+/, '');
+          return `<div class="font-bold text-[13px] mt-2.5 mb-1 ${darkMode ? 'text-[#ebcb8b]' : 'text-[#5a221b]'}">${renderInlineMarkdownOrHtml(headingText)}</div>`;
+        }
+        if (/^-\s+\*\*/.test(trimmed)) {
+          return `<div class="pl-2 my-0.5">${renderInlineMarkdownOrHtml(trimmed)}</div>`;
+        }
+        if (/^["“].*["”]$/.test(trimmed)) {
+          return `<div class="my-1.5 pl-2.5 border-l-2 ${darkMode ? 'border-[#88c0d0] text-white font-semibold' : 'border-[#13315c] ink-fountain'}">${renderInlineMarkdownOrHtml(line)}</div>`;
+        }
+        return renderInlineMarkdownOrHtml(line);
+      }).join('<br />');
+    }
+
+    function renderInlineMarkdownOrHtml(text) {
+      if (/<\/?(span|font|b|strong|i|em|u|mark|br)\b/i.test(text)) {
+        return renderSafeRichHTML(text);
+      }
+      let safe = escapeHTML(text);
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+      safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      return safe;
+    }
+
+    function getEmblemSvg(size = 38) {
+      const p = PALETTE_COLORS[state.profile.palette] || PALETTE_COLORS.ice;
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="120" cy="120" r="108" fill="${p.bg}" stroke="${p.primary}" stroke-width="5" stroke-opacity="0.75"/>
+          <circle cx="120" cy="120" r="96" stroke="${p.primary}" stroke-width="2" stroke-opacity="0.45"/>
+          <path d="M120 12V32M120 208V228M12 120H32M208 120H228" stroke="#e2eaf2" stroke-width="5"/>
+          <polygon points="120,44 186,82 186,158 120,196 54,158 54,82" stroke="${p.primary}" stroke-width="2.2" stroke-opacity="0.7"/>
+          <circle cx="120" cy="44" r="4" fill="${p.primary}"/>
+          <circle cx="186" cy="82" r="4" fill="${p.primary}"/>
+          <circle cx="186" cy="158" r="4" fill="${p.primary}"/>
+          <circle cx="120" cy="196" r="4" fill="${p.primary}"/>
+          <circle cx="54" cy="158" r="4" fill="${p.primary}"/>
+          <circle cx="54" cy="82" r="4" fill="${p.primary}"/>
+          <line x1="34" y1="120" x2="103" y2="120" stroke="${p.primary}" stroke-width="2.5"/>
+          <line x1="137" y1="120" x2="206" y2="120" stroke="${p.primary}" stroke-width="2.5"/>
+          <line x1="120" y1="34" x2="120" y2="103" stroke="${p.primary}" stroke-width="2.5"/>
+          <line x1="120" y1="137" x2="120" y2="206" stroke="${p.primary}" stroke-width="2.5"/>
+          <circle cx="120" cy="120" r="15" stroke="${p.core}" stroke-width="2.5"/>
+          <polygon points="120,113 127,120 120,127 113,120" fill="${p.core}"/>
+        </svg>
+      `;
+    }
+
+    function persistState(showNotice = true) {
+      state.lastUpdated = new Date().toISOString();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        updateLastSavedLabel();
+        if (showNotice) showToast('개인 작전수첩 데이터가 자동 저장되었습니다.');
+      } catch (e) {
+        showToast('로컬 저장소 용량 한도로 저장에 실패했습니다.');
+      }
+    }
+
+    function updateLastSavedLabel() {
+      const el = document.getElementById('lastSavedLabel');
+      if (!el || !state) return;
+      const dt = new Date(state.lastUpdated);
+      el.textContent = `마지막 저장: ${dt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.profile && Array.isArray(parsed.entries)) {
+            if (!Array.isArray(parsed.oocZettels)) parsed.oocZettels = [];
+            state = parsed;
+            updateLastSavedLabel();
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Load failed, using defaults', e);
+      }
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      state.initialized = false;
+      persistState(false);
+    }
+
+    /* =========================================================================
+       WIZARD & OUTER COVER (FRONT & BACK) CONTROLS
+    ========================================================================= */
+    function selectWizardCover(cov) {
+      state.profile.coverTheme = cov;
+      document.querySelectorAll('.cov-btn').forEach(btn => {
+        if (btn.dataset.cov === cov) {
+          btn.style.borderColor = '#88c0d0';
+          btn.style.boxShadow = '0 0 0 1px #88c0d0';
+        } else {
+          btn.style.borderColor = '#26394d';
+          btn.style.boxShadow = 'none';
+        }
+      });
+    }
+
+    function selectWizardBand(band) {
+      state.profile.bandColor = band;
+      document.querySelectorAll('.band-btn').forEach(btn => {
+        if (btn.dataset.band === band) {
+          btn.style.borderColor = '#88c0d0';
+          btn.style.boxShadow = '0 0 0 1px #88c0d0';
+        } else {
+          btn.style.borderColor = '#26394d';
+          btn.style.boxShadow = 'none';
+        }
+      });
+    }
+
+    function openSetupWizard() {
+      isNotebookOpen = false;
+      document.getElementById('closedCoverView').classList.add('hidden');
+      const openView = document.getElementById('openNotebookView');
+      openView.classList.add('hidden');
+      openView.classList.remove('flex');
+
+      const wiz = document.getElementById('setupWizardView');
+      wiz.classList.remove('hidden');
+
+      const p = state.profile;
+      selectWizardCover(p.coverTheme || 'obsidian');
+      selectWizardBand(p.bandColor || 'black');
+      document.getElementById('wizBureau').value = p.bureau || 'UNASSIGNED';
+      document.getElementById('wizPalette').value = p.palette || 'ice';
+      document.getElementById('wizEngraving').value = p.engraving || 'ZERO-COORDINATE;';
+      document.getElementById('wizCallsign').value = p.callsign || 'CADET // {{user}}';
+      document.getElementById('wizSerial').value = p.serial || 'ISOC-CDT-26-0914';
+      document.getElementById('wizRankBlood').value = p.rankBlood || 'CADET · O+ · STANDARD ISSUE';
+      document.getElementById('wizMotto').value = p.motto || 'NO FLAGS. NO NAMES. ONLY COORDINATES.';
+
+      const statusEl = document.getElementById('setupCardOcrStatus');
+      if (statusEl) {
+        statusEl.textContent = p.idCardFront
+          ? '✓ ID 카드 앞면 이미지가 등록되어 있습니다.'
+          : '// 등록된 ID 카드 없음 (직접 입력하거나 카드를 업로드하세요)';
+      }
+    }
+
+    function completeSetupWizard() {
+      const p = state.profile;
+      p.bureau = document.getElementById('wizBureau').value;
+      p.palette = document.getElementById('wizPalette').value;
+      p.engraving = document.getElementById('wizEngraving').value.trim() || 'ZERO-COORDINATE;';
+      p.callsign = document.getElementById('wizCallsign').value.trim() || 'CADET // {{user}}';
+      p.serial = document.getElementById('wizSerial').value.trim() || 'ISOC-CDT-26-0914';
+      p.rankBlood = document.getElementById('wizRankBlood').value.trim() || 'CADET · O+';
+      p.motto = document.getElementById('wizMotto').value.trim() || 'NO FLAGS. NO NAMES. ONLY COORDINATES.';
+      state.initialized = true;
+      persistState(true);
+      applyCoverThemeToUI();
+      showClosedCover();
+    }
+
+    function applyCoverThemeToUI() {
+      const p = state.profile;
+      const covClass = 'cover-' + (p.coverTheme || 'obsidian');
+      const isWhite = p.coverTheme === 'white';
+      const bInfo = BUREAU_INFO[p.bureau] || BUREAU_INFO.UNASSIGNED;
+
+      document.getElementById('headerCallsignDisplay').textContent = p.callsign;
+      document.getElementById('coverCallsignText').textContent = p.callsign;
+      document.getElementById('coverSerialText').textContent = p.serial;
+      document.getElementById('coverBureauBadge').textContent = bInfo.label;
+      document.getElementById('coverEngravingText').textContent = p.engraving;
+      document.getElementById('coverEmblemMount').innerHTML = getEmblemSvg(48);
+
+      document.getElementById('backCoverEmblemMount').innerHTML = getEmblemSvg(76);
+      document.getElementById('backCoverSerialStamp').textContent = p.serial;
+      document.getElementById('backCoverMotto').textContent = p.motto;
+
+      const bandBg = BAND_STYLES[p.bandColor || 'black'] || BAND_STYLES.black;
+      const bandEl = document.getElementById('closedElasticBand');
+      const backBandEl = document.getElementById('closedBackElasticBand');
+      if (bandEl) bandEl.style.background = bandBg;
+      if (backBandEl) backBandEl.style.background = bandBg;
+
+      const frontBox = document.getElementById('closedFrontCoverBox');
+      const backBox = document.getElementById('closedBackCoverBox');
+      const openShell = document.getElementById('openLeatherShell');
+      ['cover-obsidian', 'cover-navy', 'cover-olive', 'cover-crimson', 'cover-white'].forEach(c => {
+        frontBox.classList.remove(c);
+        backBox.classList.remove(c);
+        openShell.classList.remove(c);
+      });
+      frontBox.classList.add(covClass);
+      backBox.classList.add(covClass);
+      openShell.classList.add(covClass);
+
+      document.getElementById('coverCallsignText').className = `font-mono-tech text-2xl sm:text-3xl font-black tracking-[0.08em] uppercase break-all ${isWhite ? 'text-[#0f172a]' : 'text-white'}`;
+      document.getElementById('coverTopSpec').className = `font-mono-tech text-[10px] sm:text-[11px] tracking-[0.25em] uppercase font-bold ${isWhite ? 'text-[#1e3a5f]' : 'text-[#88c0d0]'}`;
+      document.getElementById('coverSubSpec').className = `font-mono-tech text-[9.5px] tracking-[0.16em] ${isWhite ? 'text-[#475569]' : 'text-[#6d849c]'}`;
+      document.getElementById('coverSerialText').className = `font-mono-tech text-[11px] mt-1 tracking-wider ${isWhite ? 'text-[#334155]' : 'text-[#7c94ab]'}`;
+      document.getElementById('coverEngravingText').className = `font-mono-tech text-base sm:text-lg font-bold tracking-[0.1em] ${isWhite ? 'text-[#78350f]' : 'text-[#ebcb8b]'}`;
+      document.getElementById('backCoverTopSpec').className = `font-mono-tech text-[9px] tracking-[0.22em] ${isWhite ? 'text-slate-600' : 'text-[#5e768f]'}`;
+      document.getElementById('backCoverMotto').className = `font-mono-tech text-[10px] tracking-[0.2em] max-w-[210px] leading-relaxed ${isWhite ? 'text-slate-700' : 'text-[#6d849c]'}`;
+      document.getElementById('backCoverSerialStamp').className = `font-mono-tech text-[10px] font-bold tracking-[0.16em] ${isWhite ? 'text-slate-700' : 'text-[#6d849c]'}`;
+    }
+
+    function toggleOuterCoverSide(e) {
+      if (e) e.stopPropagation();
+      isOuterBackCover = !isOuterBackCover;
+      const frontBox = document.getElementById('closedFrontCoverBox');
+      const backBox = document.getElementById('closedBackCoverBox');
+      const label = document.getElementById('closedCoverSideLabel');
+      if (isOuterBackCover) {
+        frontBox.classList.add('hidden');
+        backBox.classList.remove('hidden');
+        label.textContent = 'OUTER COVER // BACK (뒷표지 겉면)';
+      } else {
+        backBox.classList.add('hidden');
+        frontBox.classList.remove('hidden');
+        label.textContent = 'OUTER COVER // FRONT (앞표지)';
+      }
+    }
+
+    function showClosedCover() {
+      isNotebookOpen = false;
+      document.getElementById('setupWizardView').classList.add('hidden');
+      const openView = document.getElementById('openNotebookView');
+      openView.classList.add('hidden');
+      openView.classList.remove('flex');
+      document.getElementById('closedCoverView').classList.remove('hidden');
+      document.getElementById('toggleBookLabel').textContent = '수첩 펼치기';
+    }
+
+    function openNotebook() {
+      isNotebookOpen = true;
+      document.getElementById('setupWizardView').classList.add('hidden');
+      document.getElementById('closedCoverView').classList.add('hidden');
+      const openView = document.getElementById('openNotebookView');
+      openView.classList.remove('hidden');
+      openView.classList.add('flex');
+      document.getElementById('toggleBookLabel').textContent = '수첩 덮기';
+      renderNotebook(false);
+    }
+
+    function toggleBookState() {
+      if (isNotebookOpen) showClosedCover();
+      else openNotebook();
+    }
+
+    /* =========================================================================
+       ID CARD UPLOAD & HIGH-CONTRAST OCR EXTRACTION
+    ========================================================================= */
+    async function preprocessCardZone(img, sx, sy, sw, sh) {
+      const scale = 3;
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.max(10, Math.round(sw * scale));
+      canvas.height = Math.max(10, Math.round(sh * scale));
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+
+      const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      const d = imgData.data;
+      for (let i = 0; i < d.length; i += 4) {
+        const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+        const val = lum > 110 ? 0 : 255;
+        d[i] = val;
+        d[i + 1] = val;
+        d[i + 2] = val;
+      }
+      ctx.putImageData(imgData, 0, 0);
+      return canvas.toDataURL('image/png');
+    }
+
+    async function extractIdCardMetadata(dataUrl, side, fileName, isFromWizard) {
+      const statusEl = document.getElementById('setupCardOcrStatus');
+      if (isFromWizard && statusEl) {
+        statusEl.textContent = '⏳ ID 카드 이미지 판독 중...';
+      }
+
+      try {
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = reject;
+          el.src = dataUrl;
+        });
+
+        if (side === 'front') {
+          state.profile.idCardIsPortrait = img.height > img.width;
+        }
+
+        let detectedSerial = '';
+        let detectedCallsign = '';
+        let detectedBureau = '';
+        let detectedMotto = '';
+
+        const upperName = (fileName || '').toUpperCase();
+        const fnSerial = upperName.match(/ISOC[-_]([A-Z]{2,4})[-_](\d{2})[-_](\d{3,4})/);
+        if (fnSerial) {
+          detectedSerial = `ISOC-${fnSerial[1]}-${fnSerial[2]}-${fnSerial[3]}`;
+          if (BUREAU_INFO[fnSerial[1]]) detectedBureau = fnSerial[1];
+        }
+
+        if (window.Tesseract && typeof window.Tesseract.recognize === 'function') {
+          const isPort = img.height > img.width;
+          const mainZone = isPort
+            ? await preprocessCardZone(img, 0, img.height * 0.45, img.width, img.height * 0.45)
+            : await preprocessCardZone(img, img.width * 0.28, img.height * 0.18, img.width * 0.70, img.height * 0.65);
+
+          const res = await window.Tesseract.recognize(mainZone, 'eng');
+          const txt = (res && res.data && res.data.text) ? res.data.text : '';
+
+          const serMatch = txt.match(/[I1l]S[O0]C\s*[-–—]\s*([A-Z0-9]{2,4})\s*[-–—]\s*(\d{2})\s*[-–—]\s*(\d{3,4})/i);
+          if (serMatch) {
+            const bCode = serMatch[1].toUpperCase();
+            detectedSerial = `ISOC-${bCode}-${serMatch[2]}-${serMatch[3]}`;
+            if (BUREAU_INFO[bCode]) detectedBureau = bCode;
+          }
+
+          const lines = txt.split('\n').map(l => l.trim()).filter(l => l.length >= 3);
+          for (const line of lines) {
+            if (/^[A-Z0-9_/\s-]{3,22}$/.test(line) && !/ISOC|OPERATIONAL|CALLSIGN|BUREAU|ORIGIN|BIOMETRICS|SECTOR|VERIFIED|LVL/.test(line)) {
+              detectedCallsign = line.replace(/\s+/g, ' ').trim();
+              break;
+            }
+          }
+
+          const mottoZone = await preprocessCardZone(img, 0, img.height * 0.82, img.width, img.height * 0.16);
+          const mottoRes = await window.Tesseract.recognize(mottoZone, 'eng');
+          const mTxt = ((mottoRes && mottoRes.data && mottoRes.data.text) || '').replace(/\n+/g, ' ').replace(/["']/g, '').trim();
+          if (mTxt.length >= 10 && mTxt.length <= 85) {
+            detectedMotto = mTxt;
+          }
+        }
+
+        if (detectedSerial) state.profile.serial = detectedSerial;
+        if (detectedBureau) state.profile.bureau = detectedBureau;
+        if (detectedCallsign && side === 'front') state.profile.callsign = detectedCallsign;
+        if (detectedMotto && side === 'front') state.profile.motto = detectedMotto;
+
+        if (isFromWizard) {
+          if (detectedCallsign) document.getElementById('wizCallsign').value = detectedCallsign;
+          if (detectedSerial) document.getElementById('wizSerial').value = detectedSerial;
+          if (detectedBureau) document.getElementById('wizBureau').value = detectedBureau;
+          if (detectedMotto) document.getElementById('wizMotto').value = detectedMotto;
+          if (statusEl) {
+            statusEl.textContent = `✓ ID 카드 판독 완료 (${detectedCallsign || state.profile.callsign} / ${detectedSerial || state.profile.serial})`;
+          }
+        }
+        persistState(false);
+      } catch (err) {
+        if (isFromWizard && statusEl) {
+          statusEl.textContent = '✓ ID 카드 이미지가 등록되었습니다. 세부 항목을 확인해 주세요.';
+        }
+      }
+    }
+
+    function handleIdCardUpload(event, side, isFromWizard = false) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async function (e) {
+        const dataUrl = e.target.result;
+        if (side === 'front') state.profile.idCardFront = dataUrl;
+        else state.profile.idCardBack = dataUrl;
+
+        await extractIdCardMetadata(dataUrl, side, file.name, isFromWizard);
+        persistState(true);
+        if (!isFromWizard && isNotebookOpen) renderNotebook(false);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    /* =========================================================================
+       INSIDE FRONT COVER (CUSTOM ZONE + ID CARD POCKET) & BACK INSIDE COVER
+    ========================================================================= */
+    function setCustomZoneMode(mode) {
+      state.profile.customZoneMode = mode;
+      persistState(false);
+      renderNotebook(false);
+    }
+
+    function updateCustomZoneNote(val) {
+      state.profile.customZoneNote = val;
+      persistState(false);
+    }
+
+    function updateBackCoverNote(val) {
+      state.profile.backCoverNote = val;
+      persistState(false);
+    }
+
+    function handleCustomZonePhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        state.profile.customZonePhoto = e.target.result;
+        state.profile.customZoneMode = 'photo';
+        persistState(true);
+        renderNotebook(false);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function shiftCustomPhotoPos(delta) {
+      const cur = Number(state.profile.customZonePhotoPosY ?? 50);
+      state.profile.customZonePhotoPosY = Math.min(100, Math.max(0, cur + delta));
+      persistState(false);
+      renderNotebook(false);
+    }
+
+    function clearCustomZonePhoto() {
+      state.profile.customZonePhoto = '';
+      persistState(true);
+      renderNotebook(false);
+    }
+
+    function toggleIdCardPull() {
+      isCardPulledOut = !isCardPulledOut;
+      renderNotebook(false);
+    }
+
+    function flipIdCardInSlot(e) {
+      if (e) e.stopPropagation();
+      if (!state.profile.idCardFront && !state.profile.idCardBack) {
+        showToast('먼저 ID 카드 앞면 또는 뒷면 이미지를 등록해 주세요.');
+        return;
+      }
+      isCardPulledOut = true;
+      isCardFlipped = !isCardFlipped;
+      renderNotebook(false);
+    }
+
+    function openDetachedCardModal(e) {
+      if (e) e.stopPropagation();
+      detachedCardSide = isCardFlipped ? 'back' : 'front';
+      renderDetachedCardStage();
+      document.getElementById('detachedCardModal').classList.remove('hidden');
+    }
+
+    function closeDetachedCardModal() {
+      document.getElementById('detachedCardModal').classList.add('hidden');
+    }
+
+    function flipDetachedCard() {
+      detachedCardSide = detachedCardSide === 'front' ? 'back' : 'front';
+      renderDetachedCardStage();
+    }
+
+    function renderDetachedCardStage() {
+      const stage = document.getElementById('detachedCardStage');
+      if (!stage) return;
+      const p = state.profile;
+      const imgSrc = detachedCardSide === 'back'
+        ? (p.idCardBack || p.idCardFront)
+        : (p.idCardFront || p.idCardBack);
+
+      if (imgSrc) {
+        const isPort = Boolean(p.idCardIsPortrait);
+        stage.innerHTML = `
+          <div class="${isPort ? 'w-[240px] h-[360px]' : 'w-full max-w-[440px] aspect-[1.588/1]'} rounded-xl overflow-hidden border border-[#4c79a6] bg-[#070c12] shadow-2xl flex items-center justify-center">
+            <img src="${imgSrc}" alt="Detached ID Card ${detachedCardSide}" class="w-full h-full object-contain" />
+          </div>
+        `;
+      } else {
+        stage.innerHTML = `<div class="text-xs text-[#7c94ab]">등록된 ID 카드 이미지가 없습니다.</div>`;
+      }
+    }
+
+    function removeStoredIdCards() {
+      state.profile.idCardFront = '';
+      state.profile.idCardBack = '';
+      isCardPulledOut = false;
+      isCardFlipped = false;
+      persistState(true);
+      closeDetachedCardModal();
+      renderNotebook(false);
+    }
+
+    function renderInsideCoverSlotHTML() {
+      const p = state.profile;
+      const isWhite = p.coverTheme === 'white';
+      const covClass = 'cover-' + (p.coverTheme || 'obsidian');
+      const bInfo = BUREAU_INFO[p.bureau] || BUREAU_INFO.UNASSIGNED;
+      const mode = p.customZoneMode || 'memo';
+      const activeCardImg = isCardFlipped ? (p.idCardBack || p.idCardFront) : (p.idCardFront || p.idCardBack);
+      const isPort = Boolean(p.idCardIsPortrait);
+      const pulledCls = isCardPulledOut ? (isPort ? 'id-card-pulled-portrait' : 'id-card-pulled') : '';
+
+      let customZoneInner = '';
+      if (mode === 'photo') {
+        customZoneInner = p.customZonePhoto
+          ? `
+            <div class="relative w-full h-full rounded-lg overflow-hidden border ${isWhite ? 'border-slate-400 bg-slate-200' : 'border-white/15 bg-black/50'}">
+              <img src="${p.customZonePhoto}" alt="Custom Cover Photo" style="object-position: 50% ${p.customZonePhotoPosY ?? 50}%;" class="w-full h-full object-cover" />
+              <div class="absolute bottom-1.5 right-1.5 flex items-center gap-1 bg-black/75 px-1.5 py-0.5 rounded">
+                <button type="button" onclick="shiftCustomPhotoPos(-12)" class="text-[10px] text-white px-1 cursor-pointer" title="위로">▲</button>
+                <button type="button" onclick="shiftCustomPhotoPos(12)" class="text-[10px] text-white px-1 cursor-pointer" title="아래로">▼</button>
+                <button type="button" onclick="clearCustomZonePhoto()" class="text-[10px] text-[#e06c75] px-1 cursor-pointer" title="삭제">✕</button>
+              </div>
+            </div>
+          `
+          : `
+            <label class="w-full h-full rounded-lg border border-dashed ${isWhite ? 'border-slate-400 text-slate-600' : 'border-[#3a526b] text-[#8fa4b8]'} flex flex-col items-center justify-center cursor-pointer hover:border-[#88c0d0] transition">
+              <i class="fa-regular fa-image text-base mb-1"></i>
+              <span class="text-[10.5px]">클릭하여 여백 사진 첨부</span>
+              <input type="file" accept="image/*" class="hidden" onchange="handleCustomZonePhotoUpload(event)" />
+            </label>
+          `;
+      } else if (mode === 'patch') {
+        customZoneInner = `
+          <div class="w-full h-full flex items-center gap-3 px-3">
+            ${getEmblemSvg(48)}
+            <div class="min-w-0">
+              <div class="text-[10px] font-bold ${isWhite ? 'text-[#1e3a5f]' : 'text-[#88c0d0]'}">${bInfo.label}</div>
+              <div class="font-mono-tech text-sm font-black ${isWhite ? 'text-slate-900' : 'text-white'} truncate">${escapeHTML(p.callsign)}</div>
+              <div class="font-hand text-xs italic ${isWhite ? 'text-slate-600' : 'text-[#a9bac9]'} truncate">"${escapeHTML(p.motto)}"</div>
+            </div>
+          </div>
+        `;
+      } else {
+        customZoneInner = `
+          <textarea oninput="updateCustomZoneNote(this.value)" placeholder="표지 안쪽 상단 메모를 자유롭게 기입하세요..."
+            class="w-full h-full bg-transparent resize-none outline-none font-hand text-xs leading-relaxed p-1 ${isWhite ? 'text-slate-800 placeholder-slate-400' : 'text-[#d8e1ea] placeholder-[#5c7287]'}">${escapeHTML(p.customZoneNote || '')}</textarea>
+        `;
+      }
+
+      return `
+        <div class="${covClass} w-full h-full p-4 sm:p-5 flex flex-col justify-between select-none relative">
+          <!-- Top Custom Zone -->
+          <div class="space-y-1.5 z-10">
+            <div class="flex items-center justify-between gap-1 font-mono-tech text-[10px]">
+              <span class="${isWhite ? 'text-slate-600 font-bold' : 'text-[#7c94ab]'}">CUSTOM ZONE // 여백 꾸미기</span>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="setCustomZoneMode('memo')" class="px-2 py-0.5 rounded border text-[9.5px] cursor-pointer ${mode === 'memo' ? 'bg-[#88c0d0] text-[#071019] border-[#88c0d0] font-bold' : (isWhite ? 'border-slate-300 text-slate-600' : 'border-[#2c4156] text-[#9fb2c4]')}">메모</button>
+                <button type="button" onclick="setCustomZoneMode('photo')" class="px-2 py-0.5 rounded border text-[9.5px] cursor-pointer ${mode === 'photo' ? 'bg-[#88c0d0] text-[#071019] border-[#88c0d0] font-bold' : (isWhite ? 'border-slate-300 text-slate-600' : 'border-[#2c4156] text-[#9fb2c4]')}">사진</button>
+                <button type="button" onclick="setCustomZoneMode('patch')" class="px-2 py-0.5 rounded border text-[9.5px] cursor-pointer ${mode === 'patch' ? 'bg-[#88c0d0] text-[#071019] border-[#88c0d0] font-bold' : (isWhite ? 'border-slate-300 text-slate-600' : 'border-[#2c4156] text-[#9fb2c4]')}">관인패치</button>
+              </div>
+            </div>
+
+            <div class="h-28 rounded-xl border ${isWhite ? 'border-slate-300 bg-white/55' : 'border-white/10 bg-black/25'} p-2">
+              ${customZoneInner}
+            </div>
+          </div>
+
+          <!-- Bottom Diary Leather ID Card Pocket -->
+          <div class="mt-auto pt-3 flex flex-col items-center relative">
+            <div class="w-full relative h-[220px] flex items-end justify-center">
+              <!-- Sliding ID Card Inside Pocket -->
+              <div onclick="toggleIdCardPull()" role="button" tabindex="0"
+                class="id-card-slide ${isPort ? 'portrait-card w-[168px] h-[250px]' : 'w-[285px] sm:w-[310px] h-[188px]'} ${pulledCls} absolute bottom-5 z-10 rounded-xl cursor-pointer overflow-hidden border border-[#4c79a6]/80 bg-[#0b131d] shadow-xl flex items-center justify-center">
+                ${activeCardImg
+                  ? `<img src="${activeCardImg}" alt="ISOC ID Pass" class="w-full h-full object-contain bg-[#070c12]" />`
+                  : `
+                    <div class="w-full h-full p-4 flex flex-col justify-between text-left bg-gradient-to-br from-[#101c2a] to-[#080e16]">
+                      <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                          ${getEmblemSvg(22)}
+                          <span class="font-mono-tech text-[10px] font-bold text-white tracking-wider">ISOC PASS</span>
+                        </div>
+                        <span class="font-mono-tech text-[8.5px] px-1.5 py-0.5 rounded border border-[#ebcb8b]/60 text-[#ebcb8b]">SLOT READY</span>
+                      </div>
+                      <div>
+                        <div class="font-mono-tech text-xs font-black text-white truncate">${escapeHTML(p.callsign)}</div>
+                        <div class="font-mono-tech text-[9.5px] text-[#88c0d0]">${escapeHTML(p.serial)}</div>
+                      </div>
+                      <div class="font-mono-tech text-[8.5px] text-[#7c94ab] border-t border-white/10 pt-1.5">
+                        하단 [앞면 등록]으로 발급받은 ID 카드를 수납하세요.
+                      </div>
+                    </div>
+                  `}
+              </div>
+
+              <!-- Front Stitched Leather Pocket Lip (Masks bottom of card cleanly) -->
+              <div onclick="toggleIdCardPull()" class="diary-leather-pocket w-full h-[116px] rounded-b-xl relative z-20 cursor-pointer flex flex-col justify-between p-3">
+                <div class="diary-pocket-stitch w-full h-full rounded-b-lg flex flex-col justify-between px-3 py-2">
+                  <div class="flex justify-between items-center font-mono-tech text-[9px] ${isWhite ? 'text-slate-600' : 'text-[#7c94ab]'}">
+                    <span>• ISOC-POCKET</span>
+                    <span>• ID / PASS</span>
+                  </div>
+                  <div class="text-center font-mono-tech text-[9.5px] ${isWhite ? 'text-slate-700 font-bold' : 'text-[#88c0d0]'}">
+                    ${isCardPulledOut ? '▼ 카드 클릭 시 포켓에 수납' : '▲ 카드 클릭 시 포켓에서 인출'}
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Pocket Action Buttons -->
+            <div class="w-full pt-2.5 flex flex-wrap items-center justify-between gap-1.5 font-mono-tech text-[10px] z-30">
+              <div class="flex items-center gap-1.5">
+                <label class="px-2.5 py-1.5 rounded-lg bg-[#182c40] hover:bg-[#223d59] border border-[#3d6080] text-white cursor-pointer">
+                  <i class="fa-solid fa-id-card mr-1 text-[#88c0d0]"></i>앞면 등록
+                  <input type="file" accept="image/*" class="hidden" onchange="handleIdCardUpload(event, 'front', false)" />
+                </label>
+                <label class="px-2.5 py-1.5 rounded-lg bg-[#14202e] hover:bg-[#1e3045] border border-[#365270] text-[#c5d3e0] cursor-pointer">
+                  <i class="fa-solid fa-rotate mr-1 text-[#ebcb8b]"></i>뒷면 등록
+                  <input type="file" accept="image/*" class="hidden" onchange="handleIdCardUpload(event, 'back', false)" />
+                </label>
+              </div>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="flipIdCardInSlot(event)" class="px-2 py-1.5 rounded-lg bg-[#1d2c3d] hover:bg-[#283d54] text-[#88c0d0] cursor-pointer" title="앞·뒷면 전환">
+                  ↻ 전환
+                </button>
+                <button type="button" onclick="openDetachedCardModal(event)" class="px-2 py-1.5 rounded-lg bg-[#2b2419] hover:bg-[#3d3324] text-[#ebcb8b] cursor-pointer" title="슬롯에서 분리하여 확대 열람">
+                  ⤢ 확대
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* Back Inside Cover (뒷표지 안쪽면 — 절제된 관인 음각과 심플한 메모 공간) */
+    function renderBackInsideCoverHTML() {
+      const p = state.profile;
+      const isWhite = p.coverTheme === 'white';
+      const covClass = 'cover-' + (p.coverTheme || 'obsidian');
+      return `
+        <div class="${covClass} w-full h-full p-5 sm:p-7 flex flex-col justify-between select-none relative">
+          <div class="flex items-center justify-between font-mono-tech text-[10px] ${isWhite ? 'text-slate-600' : 'text-[#6d849c]'}">
+            <span>BACK INNER COVER // ENDNOTE</span>
+            <span>${escapeHTML(p.serial)}</span>
+          </div>
+
+          <!-- Minimalist Debossed Command Seal -->
+          <div class="my-auto flex flex-col items-center text-center space-y-3">
+            <div class="opacity-65">
+              ${getEmblemSvg(68)}
+            </div>
+            <div class="font-mono-tech text-[10px] tracking-[0.24em] ${isWhite ? 'text-slate-600' : 'text-[#7c94ab]'}">
+              NO FLAGS. NO NAMES. ONLY COORDINATES.
+            </div>
+            <div class="w-16 h-[1px] ${isWhite ? 'bg-slate-300' : 'bg-white/10'}"></div>
+          </div>
+
+          <!-- Clean Endnote Slot -->
+          <div class="space-y-1.5">
+            <div class="font-mono-tech text-[9.5px] ${isWhite ? 'text-slate-600' : 'text-[#6d849c]'}">
+              FINAL COORDINATE / ENDNOTE
+            </div>
+            <textarea oninput="updateBackCoverNote(this.value)" placeholder="뒷표지 안쪽 여백 메모..."
+              class="w-full h-24 rounded-xl border p-3 resize-none outline-none font-hand text-xs leading-relaxed ${isWhite ? 'border-slate-300 bg-white/55 text-slate-800 placeholder-slate-400' : 'border-white/10 bg-black/25 text-[#c5d3e0] placeholder-[#52677c]'}">${escapeHTML(p.backCoverNote || '')}</textarea>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       NOTEBOOK INNER PAGES (01. DOSSIER & ROSTER, 02. JOURNAL & MEMO, 03. EXCERPT, 04. OOC)
+    ========================================================================= */
+    function renderDossierPageHTML() {
+      const p = state.profile;
+      const bInfo = BUREAU_INFO[p.bureau] || BUREAU_INFO.UNASSIGNED;
+      const checksHtml = state.checklist.map(c => `
+        <label onclick="toggleChecklistItem('${c.id}')" class="flex items-start gap-2.5 p-2 rounded hover:bg-[#cfc2a3]/65 transition cursor-pointer select-none">
+          <span class="mt-0.5 w-4 h-4 rounded-xs border border-[#4a402e] flex items-center justify-center text-[10px] shrink-0 ${c.checked ? 'bg-[#182635] text-[#88c0d0]' : 'bg-transparent'}">
+            ${c.checked ? '<i class="fa-solid fa-check"></i>' : ''}
+          </span>
+          <span class="font-hand text-[13.5px] leading-snug ${c.checked ? 'text-[#1c1710] font-semibold' : 'text-[#635846]'}">
+            ${escapeHTML(c.text)}
+          </span>
+        </label>
+      `).join('');
+
+      return `
+        <div class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px] leading-relaxed">
+          <div class="bg-[#101c2a] text-[#d8e1ea] px-3.5 py-2.5 rounded-xs border-b-2 border-[#88c0d0] mb-4 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] text-[#88c0d0] tracking-widest font-bold">ISOC // PERSONNEL DOSSIER</div>
+              <div class="text-sm font-black text-white mt-0.5">${escapeHTML(p.callsign)}</div>
+            </div>
+            <div class="text-right text-[10px] text-[#9fb2c4]">
+              <div>${escapeHTML(p.serial)}</div>
+              <div class="text-[#ebcb8b]">${escapeHTML(bInfo.kr)}</div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xs bg-[#cfc2a3]/85 border-l-4 border-[#182635] mb-4 space-y-1 text-[11.5px]">
+            <div><strong>소속 부서:</strong> ${escapeHTML(bInfo.label)}</div>
+            <div><strong>계급 / 신체:</strong> ${escapeHTML(p.rankBlood)}</div>
+            <div><strong>작전 신조:</strong> <span class="ink-fountain">"${escapeHTML(p.motto)}"</span></div>
+          </div>
+
+          <div class="border-b border-dashed border-[#6b5d3f] pb-2 mb-2 flex items-center justify-between">
+            <span class="font-bold">[ SEITE 01 · FIELD CHECKLIST ]</span>
+            <span class="text-[10px] text-[#59503f]">출동 전 상시 점검 수칙</span>
+          </div>
+          <div class="space-y-1">${checksHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderRosterPageHTML() {
+      const operators = [
+        { code: 'ORCA [KIA]', bureau: 'SRSD', desc: '「팀 아셀」 전설적 팀장. 공식 기록상 전사 처리.' },
+        { code: 'SALVE', bureau: 'SRSD', desc: '프랑스 구호관. 사선 위에서 결코 생명의 끈을 놓지 않음.' },
+        { code: 'FERRUM / BASTION', bureau: 'MTSB', desc: '거점 돌파 선봉자 및 전선의 방패.' },
+        { code: 'MOQ', bureau: 'ISOB', desc: '내무보안 감찰관. 규정과 기록의 오차 심판.' },
+        { code: 'CIPHER / MIRAGE', bureau: 'SCIB', desc: '암호·변수 분석가 및 심리·위장 공작원.' },
+        { code: 'VESPERA / LYNX', bureau: 'EDB', desc: '회색지대 협상가 및 사각지대 정찰 저격수.' },
+        { code: 'REVENANT [WANTED]', bureau: 'EX-EDB', desc: '계급장을 떼어낸 변절 수배자.' },
+        { code: 'SCALPEL', bureau: 'UDSB', desc: '비정규직접타격국 정밀 타격수.' }
+      ];
+
+      return `
+        <div class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
+          <div class="flex items-center justify-between border-b border-dashed border-[#6b5d3f] pb-2 mb-3">
+            <span class="font-bold">[ SEITE 02 · ISOC ROSTER &amp; RULES ]</span>
+            <span class="text-[10px] text-[#59503f]">사령부 요원 색인</span>
+          </div>
+
+          <div class="space-y-2 mb-4">
+            ${operators.map(op => `
+              <div class="p-2.5 rounded-xs bg-[#d4c8aa]/80 border-l-3 border-[#4d4433]">
+                <div class="flex justify-between text-[11px] font-bold">
+                  <span class="${op.code.includes('WANTED') || op.code.includes('KIA') ? 'ink-crimson' : 'text-[#1c1710]'}">${op.code}</span>
+                  <span class="text-[#59503f]">${op.bureau}</span>
+                </div>
+                <div class="text-[11px] text-[#3d3528] mt-0.5">${op.desc}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="p-3 rounded-xs bg-[#cfc1a1]/90 border border-[#8a764e] text-[11px] leading-relaxed">
+            <div class="font-bold ink-crimson mb-1">[DOG-TAG &amp; CALLSIGN RULE]</div>
+            임관 시 2장 1세트의 인식표를 수여받으며, 살아있는 상대에게 1장을 건네는 행위는 목숨의 절반을 맡기는 생환과 신뢰의 맹세로 존중받습니다.
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleChecklistItem(id) {
+      const target = state.checklist.find(c => c.id === id);
+      if (!target) return;
+      target.checked = !target.checked;
+      persistState(true);
+      renderNotebook(false);
+    }
+
+    function copyEntryText(id) {
+      const entry = state.entries.find(e => e.id === id);
+      if (!entry) return;
+      const text = `[${entry.header}]\n${entry.body}${entry.quote ? `\n${entry.quote}` : ''}`;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('발췌 텍스트가 클립보드에 복사되었습니다.');
+    }
+
+    function renderEntryCardHTML(entry, darkMode = false) {
+      const inkKey = entry.inkColor || (entry.fountain ? 'fountain' : 'default');
+      const inkMap = {
+        default: darkMode ? 'text-[#d8e1ea]' : 'text-[#1c1710]',
+        fountain: darkMode ? 'text-[#88c0d0] font-semibold' : 'ink-fountain',
+        crimson: darkMode ? 'text-[#e06c75] font-semibold' : 'ink-crimson',
+        olive: darkMode ? 'text-[#a3be8c] font-semibold' : 'ink-olive',
+        amber: darkMode ? 'text-[#ebcb8b] font-semibold' : 'ink-amber'
+      };
+      const bodyCls = inkMap[inkKey] || inkMap.default;
+
+      return `
+        <article class="p-3.5 rounded-lg ${darkMode ? 'bg-[#101a27] border border-[#263b52]' : 'bg-[#d4c8aa]/85 border-l-3 border-[#4d4433]'} relative group">
+          <div class="flex items-start justify-between gap-2 mb-1.5">
+            <div class="font-bold text-[11.5px] ${darkMode ? 'text-[#88c0d0]' : 'text-[#1f1a12]'}">${escapeHTML(entry.header)}</div>
+            <div class="flex items-center gap-1 opacity-90 sm:opacity-80 group-hover:opacity-100 shrink-0">
+              <button type="button" onclick="openExcerptStudioWithEntry('${entry.id}')" title="발췌 카드 스튜디오 (이미지 저장)" class="text-[10px] px-2 py-0.5 rounded ${darkMode ? 'bg-[#2b2419] text-[#ebcb8b]' : 'bg-[#182635] text-[#ebcb8b]'} font-bold cursor-pointer">
+                <i class="fa-solid fa-quote-left mr-0.5"></i>카드화
+              </button>
+              <button type="button" onclick="copyEntryText('${entry.id}')" title="발췌 복사" class="text-[10px] px-1.5 py-0.5 rounded ${darkMode ? 'bg-[#1a2b3d] text-[#88c0d0]' : 'bg-[#bfb191] text-[#1f1b15]'} cursor-pointer">
+                <i class="fa-regular fa-copy"></i>
+              </button>
+              <button type="button" onclick="openEditEntryModal('${entry.id}')" title="수정" class="text-[10px] px-1.5 py-0.5 rounded ${darkMode ? 'bg-[#1a2b3d] text-white' : 'bg-[#bfb191] text-[#1f1b15]'} cursor-pointer">
+                <i class="fa-solid fa-pen"></i>
+              </button>
+              <button type="button" onclick="deleteEntry('${entry.id}')" title="삭제" class="text-[10px] px-1.5 py-0.5 rounded ${darkMode ? 'bg-[#361b20] text-[#e06c75]' : 'bg-[#c9a99f] text-[#4a1610]'} cursor-pointer">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </div>
+          ${entry.photo ? `
+            <div class="my-2 rounded-md overflow-hidden border ${darkMode ? 'border-white/15 bg-black/40' : 'border-[#7a6d54]/50 bg-[#bfb191]/30'}">
+              <img src="${entry.photo}" alt="Attached Record Photo" class="w-full max-h-48 object-contain block mx-auto" />
+            </div>
+          ` : ''}
+          <div class="${bodyCls} text-[12.5px] leading-[1.75] whitespace-pre-line">${formatRichArchiveBody(entry.body, darkMode)}</div>
+          ${entry.quote ? `
+            <div class="mt-2 pt-1.5 border-t border-dashed ${darkMode ? 'border-white/15 text-[#ebcb8b]' : 'border-[#7a6d54]/60 ink-crimson'} font-hand text-[12px] italic">
+              ${renderSafeRichHTML(entry.quote)}
+            </div>
+          ` : ''}
+        </article>
+      `;
+    }
+
+    function renderJournalPageHTML(entries, pageNum) {
+      const listHtml = entries.length === 0
+        ? `<div class="py-12 text-center text-[#635846] text-xs italic">일치하는 작전 일지가 없습니다.</div>`
+        : entries.map(e => renderEntryCardHTML(e, false)).join('');
+      return `
+        <div class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
+          <div class="flex items-center justify-between border-b border-dashed border-[#6b5d3f] pb-2 mb-3">
+            <span class="font-bold">[ SEITE ${String(pageNum).padStart(2, '0')} · FELDLOG ]</span>
+            <button type="button" onclick="openIngestModal('journal')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 로그 자동요약</button>
+          </div>
+          <div class="space-y-3">${listHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderMemoPageHTML(memos) {
+      const listHtml = memos.length === 0
+        ? `<div class="py-12 text-center text-[#635846] text-xs italic">기록된 전술 메모가 없습니다.</div>`
+        : memos.map(e => renderEntryCardHTML(e, false)).join('');
+      return `
+        <div class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
+          <div class="flex items-center justify-between border-b border-dashed border-[#6b5d3f] pb-2 mb-3">
+            <span class="font-bold">[ SEITE 04 · TACTICAL MEMO ]</span>
+            <button type="button" onclick="openIngestModal('memo')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 메모 기입</button>
+          </div>
+          <div class="space-y-3">${listHtml}</div>
+        </div>
+      `;
+    }
+
+    function renderExcerptPageHTML(excerpts) {
+      const listHtml = excerpts.length === 0
+        ? `<div class="py-12 text-center text-[#635846] text-xs italic">발췌된 명대사/별지가 없습니다.<br/>상단 <b>[+ 장문 발췌 스튜디오]</b>로 채팅 로그를 통째로 발췌해 보세요.</div>`
+        : excerpts.map(e => renderEntryCardHTML(e, false)).join('');
+      return `
+        <div class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-dashed border-[#6b5d3f] pb-2 mb-2.5">
+            <span class="font-bold">[ 03. EXCERPT &amp; ZETTEL · 발췌기 ]</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="openExcerptStudioEmpty()" class="text-[10px] px-2.5 py-1 rounded bg-[#182635] text-[#ebcb8b] font-bold cursor-pointer">+ 장문 발췌 스튜디오</button>
+              <button type="button" onclick="openIngestModal('excerpt')" class="text-[10px] px-2 py-1 rounded bg-[#5a221b] text-[#f5ece6] font-bold cursor-pointer">+ 로그 붙여넣기</button>
+            </div>
+          </div>
+          <div class="text-[10.5px] text-[#59503f] mb-3 leading-relaxed">
+            AI 채팅의 지문과 대사를 자르지 않고 한 페이지 분량으로 보존합니다. 각 카드의 <b>[카드화]</b>를 누르면 고해상도 PNG 발췌 이미지로 저장할 수 있습니다.
+          </div>
+          <div class="space-y-3.5">${listHtml}</div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       OOC ZETTEL ARCHIVE (접이식 별지: 제목 + OOC 지시문 + HTML/마크다운 결과물)
+    ========================================================================= */
+    function renderOocArchivePageHTML() {
+      const q = searchQuery.trim().toLowerCase();
+      const list = (state.oocZettels || []).filter(z =>
+        !q ||
+        (z.title && z.title.toLowerCase().includes(q)) ||
+        (z.prompt && z.prompt.toLowerCase().includes(q)) ||
+        (z.output && z.output.toLowerCase().includes(q))
+      );
+
+      const cardsHtml = list.length === 0
+        ? `<div class="py-12 text-center text-[#6d849c] text-xs italic">보관된 OOC 별지가 없습니다.<br/>우측 상단 <b>[+ 새 OOC 별지 추가]</b>를 눌러 지시문과 결과물을 저장하세요.</div>`
+        : list.map((z, idx) => {
+          const isOpen = expandedOocIds.has(z.id);
+          return `
+            <div class="rounded-xl border ${isOpen ? 'border-[#88c0d0]/70 bg-[#0e1824]' : 'border-[#25394f] bg-[#0d1621] hover:border-[#3d5d80]'} transition overflow-hidden">
+              <!-- Accordion Header (Always visible, click to toggle) -->
+              <div onclick="toggleOocZettel('${z.id}')" role="button" tabindex="0"
+                class="px-3.5 py-3 flex items-center justify-between gap-2 cursor-pointer select-none">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="px-2 py-0.5 rounded bg-[#182c40] text-[#ebcb8b] text-[10px] font-bold shrink-0">
+                    ZETTEL #${String(idx + 1).padStart(2, '0')}
+                  </span>
+                  <span class="font-bold text-xs text-white truncate">${escapeHTML(z.title)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="openEditOocZettelModal(event, '${z.id}')" title="수정" class="px-2 py-1 rounded bg-[#162536] hover:bg-[#223952] text-[10px] text-[#88c0d0] cursor-pointer">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button type="button" onclick="deleteOocZettel(event, '${z.id}')" title="삭제" class="px-2 py-1 rounded bg-[#2e171c] hover:bg-[#452129] text-[10px] text-[#e06c75] cursor-pointer">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                  <i class="fa-solid ${isOpen ? 'fa-chevron-up text-[#88c0d0]' : 'fa-chevron-down text-[#7c94ab]'} text-xs ml-1"></i>
+                </div>
+              </div>
+
+              <!-- Expanded Body -->
+              ${isOpen ? `
+                <div class="px-3.5 pb-3.5 pt-2 border-t border-[#1e3044] space-y-3 text-xs">
+                  ${z.prompt ? `
+                    <div class="bg-[#070c12] border border-[#223447] rounded-lg p-2.5 space-y-1.5">
+                      <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-bold text-[#88c0d0]">OOC PROMPT // 사용한 지시문</span>
+                        <button type="button" onclick="copyOocPrompt('${z.id}')" class="px-2 py-0.5 rounded bg-[#152436] hover:bg-[#1f344d] text-[10px] text-[#88c0d0] cursor-pointer">
+                          <i class="fa-regular fa-copy mr-1"></i>지시문 복사
+                        </button>
+                      </div>
+                      <div class="text-[11px] text-[#9fb2c4] whitespace-pre-wrap leading-relaxed max-h-28 overflow-y-auto page-scroll">${escapeHTML(z.prompt)}</div>
+                    </div>
+                  ` : ''}
+
+                  <div class="bg-[#09111a] border border-[#2a4157] rounded-lg p-3 space-y-1.5">
+                    <div class="flex items-center justify-between border-b border-[#1d2e40] pb-1.5 mb-2">
+                      <span class="text-[10px] font-bold text-[#ebcb8b]">OUTPUT ARCHIVE // 응답 결과물</span>
+                      <button type="button" onclick="copyOocOutput('${z.id}')" class="px-2 py-0.5 rounded bg-[#2b2419] hover:bg-[#3d3324] text-[10px] text-[#ebcb8b] cursor-pointer">
+                        <i class="fa-regular fa-copy mr-1"></i>결과 복사
+                      </button>
+                    </div>
+                    <div class="text-[12px] text-[#d8e1ea] leading-relaxed overflow-x-auto">
+                      ${formatRichArchiveBody(z.output, true)}
+                    </div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+      return `
+        <div class="w-full h-full dark-terminal-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#25394f] pb-2.5 mb-3">
+            <div>
+              <span class="font-bold text-[#88c0d0]">[ 04. OOC ZETTEL ARCHIVE · 별지 보관함 ]</span>
+              <p class="text-[10px] text-[#7c94ab] mt-0.5">별지 카드를 클릭하면 지시문과 HTML·마크다운 결과물이 펼쳐집니다.</p>
+            </div>
+            <button type="button" onclick="openNewOocZettelModal()" class="px-3 py-1.5 rounded-lg bg-[#88c0d0] hover:bg-[#9fd2e0] text-[10.5px] font-extrabold text-[#071019] cursor-pointer">
+              + 새 OOC 별지 추가
+            </button>
+          </div>
+
+          <div class="space-y-2.5">${cardsHtml}</div>
+        </div>
+      `;
+    }
+
+    function toggleOocZettel(id) {
+      if (expandedOocIds.has(id)) expandedOocIds.delete(id);
+      else expandedOocIds.add(id);
+      renderNotebook(false);
+    }
+
+    function openNewOocZettelModal() {
+      document.getElementById('oocModalHeading').textContent = '새 OOC 별지 (ZETTEL) 추가';
+      document.getElementById('oocZettelId').value = '';
+      document.getElementById('oocZettelTitle').value = '';
+      document.getElementById('oocZettelPrompt').value = '';
+      document.getElementById('oocZettelOutput').value = '';
+      document.getElementById('oocZettelModal').classList.remove('hidden');
+    }
+
+    function openEditOocZettelModal(e, id) {
+      if (e) e.stopPropagation();
+      const item = (state.oocZettels || []).find(z => z.id === id);
+      if (!item) return;
+      document.getElementById('oocModalHeading').textContent = 'OOC 별지 (ZETTEL) 수정';
+      document.getElementById('oocZettelId').value = item.id;
+      document.getElementById('oocZettelTitle').value = item.title;
+      document.getElementById('oocZettelPrompt').value = item.prompt || '';
+      document.getElementById('oocZettelOutput').value = item.output || '';
+      document.getElementById('oocZettelModal').classList.remove('hidden');
+    }
+
+    function closeOocZettelModal() {
+      document.getElementById('oocZettelModal').classList.add('hidden');
+    }
+
+    async function pasteToOocField(fieldId) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            document.getElementById(fieldId).value = text;
+            showToast('클립보드 내용을 붙여넣었습니다.');
+            return;
+          }
+        }
+      } catch (e) {}
+      document.getElementById(fieldId).focus();
+      showToast('입력란에 Ctrl+V (길게 눌러 붙여넣기) 해주세요.');
+    }
+
+    function saveOocZettelForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('oocZettelId').value.trim();
+      const title = document.getElementById('oocZettelTitle').value.trim();
+      const prompt = document.getElementById('oocZettelPrompt').value.trim();
+      const output = document.getElementById('oocZettelOutput').value.trim();
+      if (!title || !output) return;
+
+      if (!Array.isArray(state.oocZettels)) state.oocZettels = [];
+
+      if (id) {
+        const idx = state.oocZettels.findIndex(z => z.id === id);
+        if (idx !== -1) {
+          state.oocZettels[idx] = { ...state.oocZettels[idx], title, prompt, output };
+          expandedOocIds.add(id);
+        }
+      } else {
+        const newId = 'ooc_' + Date.now();
+        state.oocZettels.unshift({
+          id: newId,
+          title,
+          prompt,
+          output,
+          createdAt: new Date().toISOString().slice(0, 10)
+        });
+        expandedOocIds.add(newId);
+      }
+
+      persistState(true);
+      closeOocZettelModal();
+      if (!isNotebookOpen) openNotebook();
+      jumpToSpread(4);
+    }
+
+    function deleteOocZettel(e, id) {
+      if (e) e.stopPropagation();
+      openConfirmModal('이 OOC 별지를 보관함에서 삭제하시겠습니까?', () => {
+        state.oocZettels = (state.oocZettels || []).filter(z => z.id !== id);
+        expandedOocIds.delete(id);
+        persistState(true);
+        renderNotebook(false);
+      });
+    }
+
+    function copyOocPrompt(id) {
+      const z = (state.oocZettels || []).find(item => item.id === id);
+      if (!z || !z.prompt) return;
+      const ta = document.createElement('textarea');
+      ta.value = z.prompt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('OOC 지시문이 복사되었습니다.');
+    }
+
+    function copyOocOutput(id) {
+      const z = (state.oocZettels || []).find(item => item.id === id);
+      if (!z || !z.output) return;
+      const ta = document.createElement('textarea');
+      ta.value = z.output;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('OOC 결과물이 복사되었습니다.');
+    }
+
+    /* =========================================================================
+       SPREAD BUILDER & NAVIGATION
+    ========================================================================= */
+    function filterEntries(list) {
+      const q = searchQuery.trim().toLowerCase();
+      if (!q) return list;
+      return list.filter(e =>
+        (e.header && e.header.toLowerCase().includes(q)) ||
+        (e.body && e.body.toLowerCase().includes(q)) ||
+        (e.quote && e.quote.toLowerCase().includes(q))
+      );
+    }
+
+    function buildSpreads() {
+      const journals = filterEntries(state.entries.filter(e => e.section === 'journal'));
+      const memos = filterEntries(state.entries.filter(e => e.section === 'memo'));
+      const excerpts = filterEntries(state.entries.filter(e => e.section === 'excerpt'));
+
+      spreads = [
+        {
+          tabIndex: 0,
+          subtitle: '앞표지 안쪽 · 커스텀 여백 & ID 카드 포켓',
+          leftHTML: renderInsideCoverSlotHTML(),
+          rightHTML: renderDossierPageHTML()
+        },
+        {
+          tabIndex: 1,
+          subtitle: '상시 점검 수칙 & 사령부 요원 색인',
+          leftHTML: renderDossierPageHTML(),
+          rightHTML: renderRosterPageHTML()
+        },
+        {
+          tabIndex: 2,
+          subtitle: '작전일지 (FELDLOG) & 전술 메모',
+          leftHTML: renderJournalPageHTML(journals, 3),
+          rightHTML: renderMemoPageHTML(memos)
+        },
+        {
+          tabIndex: 3,
+          subtitle: '장문 발췌기 (ZETTEL) & 장면 카드',
+          leftHTML: renderExcerptPageHTML(excerpts),
+          rightHTML: renderOocArchivePageHTML()
+        },
+        {
+          tabIndex: 4,
+          subtitle: 'OOC 별지 보관함 & 뒷표지 안쪽면',
+          leftHTML: renderOocArchivePageHTML(),
+          rightHTML: renderBackInsideCoverHTML()
+        }
+      ];
+
+      if (currentSpreadIndex >= spreads.length) {
+        currentSpreadIndex = Math.max(0, spreads.length - 1);
+      }
+      const totalMobilePages = spreads.length * 2;
+      if (currentMobilePageIndex >= totalMobilePages) {
+        currentMobilePageIndex = Math.max(0, totalMobilePages - 1);
+      }
+    }
+
+    function renderNotebook(animate = false) {
+      buildSpreads();
+      const leftSlot = document.getElementById('leftPageSlot');
+      const rightSlot = document.getElementById('rightPageSlot');
+      const indicator = document.getElementById('pageIndicator');
+      const subtitle = document.getElementById('pageSubtitle');
+      const prevBtn = document.getElementById('prevPageBtn');
+      const nextBtn = document.getElementById('nextPageBtn');
+
+      if (!leftSlot || !rightSlot) return;
+
+      if (isDesktopView()) {
+        const spread = spreads[currentSpreadIndex];
+        leftSlot.innerHTML = spread.leftHTML;
+        rightSlot.innerHTML = spread.rightHTML;
+        rightSlot.classList.remove('hidden');
+
+        indicator.textContent = `SPREAD ${currentSpreadIndex + 1} / ${spreads.length}`;
+        subtitle.textContent = spread.subtitle;
+        prevBtn.disabled = currentSpreadIndex === 0;
+        nextBtn.disabled = currentSpreadIndex >= spreads.length - 1;
+        highlightActiveTab(spread.tabIndex);
+      } else {
+        const totalPages = spreads.length * 2;
+        const spreadIdx = Math.floor(currentMobilePageIndex / 2);
+        const isRightHalf = currentMobilePageIndex % 2 === 1;
+        const spread = spreads[spreadIdx];
+
+        leftSlot.innerHTML = isRightHalf ? spread.rightHTML : spread.leftHTML;
+        rightSlot.innerHTML = '';
+        rightSlot.classList.add('hidden');
+
+        indicator.textContent = `PAGE ${currentMobilePageIndex + 1} / ${totalPages}`;
+        subtitle.textContent = spread.subtitle;
+        prevBtn.disabled = currentMobilePageIndex === 0;
+        nextBtn.disabled = currentMobilePageIndex >= totalPages - 1;
+        highlightActiveTab(isRightHalf && spreadIdx === spreads.length - 1 ? 5 : spread.tabIndex);
+      }
+
+      if (animate) {
+        leftSlot.classList.remove('animate-page-turn');
+        rightSlot.classList.remove('animate-page-turn');
+        void leftSlot.offsetWidth;
+        leftSlot.classList.add('animate-page-turn');
+        rightSlot.classList.add('animate-page-turn');
+      }
+    }
+
+    function highlightActiveTab(tabIndex) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const idx = Number(btn.getAttribute('data-tab'));
+        if (idx === tabIndex) {
+          btn.classList.add('bg-[#1d3247]', 'text-white', 'font-bold');
+        } else {
+          btn.classList.remove('bg-[#1d3247]', 'text-white', 'font-bold');
+        }
+      });
+    }
+
+    function prevSpread() {
+      if (isDesktopView()) {
+        if (currentSpreadIndex > 0) {
+          currentSpreadIndex--;
+          currentMobilePageIndex = currentSpreadIndex * 2;
+          renderNotebook(true);
+        }
+      } else if (currentMobilePageIndex > 0) {
+        currentMobilePageIndex--;
+        currentSpreadIndex = Math.floor(currentMobilePageIndex / 2);
+        renderNotebook(true);
+      }
+    }
+
+    function nextSpread() {
+      if (isDesktopView()) {
+        if (currentSpreadIndex < spreads.length - 1) {
+          currentSpreadIndex++;
+          currentMobilePageIndex = currentSpreadIndex * 2;
+          renderNotebook(true);
+        }
+      } else {
+        const totalPages = spreads.length * 2;
+        if (currentMobilePageIndex < totalPages - 1) {
+          currentMobilePageIndex++;
+          currentSpreadIndex = Math.floor(currentMobilePageIndex / 2);
+          renderNotebook(true);
+        }
+      }
+    }
+
+    function jumpToSpread(idx) {
+      if (!isNotebookOpen) openNotebook();
+      buildSpreads();
+      currentSpreadIndex = Math.min(Math.max(0, idx), spreads.length - 1);
+      currentMobilePageIndex = currentSpreadIndex * 2;
+      renderNotebook(true);
+    }
+
+    function jumpToBackInside() {
+      if (!isNotebookOpen) openNotebook();
+      buildSpreads();
+      currentSpreadIndex = spreads.length - 1;
+      currentMobilePageIndex = spreads.length * 2 - 1;
+      renderNotebook(true);
+      highlightActiveTab(5);
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      if (searchQuery.trim() !== '') {
+        currentSpreadIndex = 2;
+        currentMobilePageIndex = 4;
+      }
+      renderNotebook(false);
+    }
+
+    /* =========================================================================
+       LOG / HTML AUTO-SUMMARIZER & ENTRY CRUD
+    ========================================================================= */
+    function openIngestModal(defaultSection = 'journal') {
+      document.getElementById('ingestModalTitle').textContent = '로그 · HTML 자동 요약 및 기록 기입';
+      document.getElementById('ingestEditId').value = '';
+      document.getElementById('ingestTargetSection').value = defaultSection;
+      document.getElementById('ingestInkColor').value = 'default';
+      document.getElementById('ingestRawInput').value = '';
+      document.getElementById('ingestHeaderOut').value = '';
+      document.getElementById('ingestSummaryOut').value = '';
+      document.getElementById('ingestQuoteOut').value = '';
+      currentIngestPhotoData = '';
+      document.getElementById('ingestPhotoLabel').textContent = '사진 선택';
+      document.getElementById('ingestClearPhotoBtn').classList.add('hidden');
+      document.getElementById('ingestModal').classList.remove('hidden');
+    }
+
+    function openEditEntryModal(id) {
+      const entry = state.entries.find(e => e.id === id);
+      if (!entry) return;
+      document.getElementById('ingestModalTitle').textContent = '작전 기록 수정';
+      document.getElementById('ingestEditId').value = entry.id;
+      document.getElementById('ingestTargetSection').value = entry.section;
+      document.getElementById('ingestInkColor').value = entry.inkColor || 'default';
+      document.getElementById('ingestRawInput').value = '';
+      document.getElementById('ingestHeaderOut').value = entry.header;
+      document.getElementById('ingestSummaryOut').value = entry.body;
+      document.getElementById('ingestQuoteOut').value = entry.quote || '';
+      currentIngestPhotoData = entry.photo || '';
+      document.getElementById('ingestPhotoLabel').textContent = currentIngestPhotoData ? '사진 첨부됨' : '사진 선택';
+      document.getElementById('ingestClearPhotoBtn').classList.toggle('hidden', !currentIngestPhotoData);
+      document.getElementById('ingestModal').classList.remove('hidden');
+    }
+
+    function closeIngestModal() {
+      document.getElementById('ingestModal').classList.add('hidden');
+    }
+
+    function handleIngestPhotoUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        currentIngestPhotoData = e.target.result;
+        document.getElementById('ingestPhotoLabel').textContent = file.name.slice(0, 12);
+        document.getElementById('ingestClearPhotoBtn').classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function clearIngestPhoto() {
+      currentIngestPhotoData = '';
+      document.getElementById('ingestPhotoLabel').textContent = '사진 선택';
+      document.getElementById('ingestClearPhotoBtn').classList.add('hidden');
+    }
+
+    async function pasteFromClipboardToIngest() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            document.getElementById('ingestRawInput').value = text;
+            runAutoSummarize();
+            return;
+          }
+        }
+      } catch (e) {}
+      document.getElementById('ingestRawInput').focus();
+      showToast('입력란에 Ctrl+V 로 붙여넣은 뒤 [자동 요약]을 눌러주세요.');
+    }
+
+    function runAutoSummarize() {
+      const raw = document.getElementById('ingestRawInput').value.trim();
+      const targetSec = document.getElementById('ingestTargetSection').value;
+      if (!raw) {
+        showToast('먼저 로그나 HTML 코드를 붙여넣어 주세요.');
+        return;
+      }
+
+      // Extract colored spans/fonts to preserve user's HTML color styling
+      const preservedColoredLines = [];
+      const doc = new DOMParser().parseFromString(raw, 'text/html');
+      doc.querySelectorAll('[style*="color"], font[color]').forEach(el => {
+        const txt = (el.textContent || '').trim();
+        if (txt.length >= 2 && txt.length <= 160) {
+          preservedColoredLines.push(el.outerHTML);
+        }
+      });
+
+      const plain = (doc.body.textContent || raw).replace(/\r\n/g, '\n').trim();
+      const today = new Date().toISOString().slice(0, 10);
+
+      if (!document.getElementById('ingestHeaderOut').value.trim()) {
+        const firstLine = plain.split('\n').map(l => l.trim()).find(l => l.length > 2) || '작전 기록';
+        document.getElementById('ingestHeaderOut').value = `${today} // ${firstLine.slice(0, 34)}`;
+      }
+
+      // Extract quoted dialogue
+      const quoteMatches = plain.match(/["“]([^"”\n]{4,180})["”]/g) || [];
+      const quotes = quoteMatches.slice(0, 3);
+
+      // If destination is Excerpt, keep full length without truncating to 3 lines!
+      if (targetSec === 'excerpt') {
+        document.getElementById('ingestSummaryOut').value = preservedColoredLines.length > 0 && /</.test(raw)
+          ? raw
+          : plain;
+        document.getElementById('ingestQuoteOut').value = quotes.join('\n');
+        showToast('발췌 탭용으로 장문 원문과 색상 서식을 손실 없이 보존했습니다.');
+        return;
+      }
+
+      // Otherwise summarize key sentences for Journal / Memo
+      const sentences = plain
+        .split(/(?<=[.!?다요])\s+|\n+/)
+        .map(s => s.trim())
+        .filter(s => s.length >= 8 && !/^["“]/.test(s));
+
+      const picked = sentences.slice(0, 5);
+      let summaryResult = picked.map(s => `• ${s}`).join('\n');
+      if (preservedColoredLines.length > 0) {
+        summaryResult += `\n• [원문 색상 하이라이트] ${preservedColoredLines.slice(0, 4).join(' / ')}`;
+      }
+      document.getElementById('ingestSummaryOut').value = summaryResult || plain;
+      document.getElementById('ingestQuoteOut').value = quotes.join('\n');
+      showToast('로그 정제 및 HTML 색상 반영 정리가 완료되었습니다.');
+    }
+
+    function saveIngestedEntry() {
+      const editId = document.getElementById('ingestEditId').value.trim();
+      const section = document.getElementById('ingestTargetSection').value;
+      const inkColor = document.getElementById('ingestInkColor').value;
+      const header = document.getElementById('ingestHeaderOut').value.trim() || `${new Date().toISOString().slice(0, 10)} // FIELD LOG`;
+      const body = document.getElementById('ingestSummaryOut').value.trim();
+      const quote = document.getElementById('ingestQuoteOut').value.trim();
+
+      if (!body) {
+        showToast('저장할 본문 내용이 비어 있습니다.');
+        return;
+      }
+
+      if (editId) {
+        const idx = state.entries.findIndex(e => e.id === editId);
+        if (idx !== -1) {
+          state.entries[idx] = { ...state.entries[idx], section, inkColor, header, body, quote, photo: currentIngestPhotoData };
+        }
+      } else {
+        state.entries.unshift({
+          id: 'ent_' + Date.now(),
+          section,
+          inkColor,
+          header,
+          body,
+          quote,
+          photo: currentIngestPhotoData
+        });
+      }
+
+      persistState(true);
+      closeIngestModal();
+      if (!isNotebookOpen) openNotebook();
+      jumpToSpread(section === 'excerpt' ? 3 : 2);
+    }
+
+    function deleteEntry(id) {
+      openConfirmModal('이 기록을 수첩에서 삭제하시겠습니까?', () => {
+        state.entries = state.entries.filter(e => e.id !== id);
+        persistState(true);
+        renderNotebook(false);
+      });
+    }
+
+    /* =========================================================================
+       AI CHAT EXCERPT STUDIO (장면 카드화 & 고해상도 PNG 저장)
+    ========================================================================= */
+    function openExcerptStudioEmpty() {
+      document.getElementById('exStudioTitle').value = 'NEW EXCERPT // 장면 발췌';
+      document.getElementById('exStudioSub').value = `${state.profile.callsign} · ${new Date().toISOString().slice(0, 10)}`;
+      document.getElementById('exStudioBody').value = '';
+      document.getElementById('exStudioTheme').value = 'tactical';
+      document.getElementById('exStudioFont').value = 'serif';
+      renderExcerptStudioPreview();
+      document.getElementById('excerptStudioModal').classList.remove('hidden');
+    }
+
+    function openExcerptStudioWithEntry(id) {
+      const entry = state.entries.find(e => e.id === id);
+      if (!entry) return;
+      document.getElementById('exStudioTitle').value = entry.header;
+      document.getElementById('exStudioSub').value = `${state.profile.callsign} // ISOC ARCHIVE`;
+      document.getElementById('exStudioBody').value = entry.body + (entry.quote ? `\n\n${entry.quote}` : '');
+      document.getElementById('exStudioTheme').value = 'tactical';
+      document.getElementById('exStudioFont').value = 'serif';
+      renderExcerptStudioPreview();
+      document.getElementById('excerptStudioModal').classList.remove('hidden');
+    }
+
+    function closeExcerptStudio() {
+      document.getElementById('excerptStudioModal').classList.add('hidden');
+    }
+
+    async function pasteToExcerptStudio() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            document.getElementById('exStudioBody').value = text;
+            renderExcerptStudioPreview();
+            return;
+          }
+        }
+      } catch (e) {}
+      document.getElementById('exStudioBody').focus();
+      showToast('입력란에 Ctrl+V 로 붙여넣어 주세요.');
+    }
+
+    function renderExcerptStudioPreview() {
+      const title = document.getElementById('exStudioTitle').value.trim() || 'UNTITLED SCENE';
+      const sub = document.getElementById('exStudioSub').value.trim() || 'ISOC ARCHIVE';
+      const body = document.getElementById('exStudioBody').value.trim() || '발췌할 대화나 지문을 왼쪽 입력란에 붙여넣어 주세요.';
+      const theme = document.getElementById('exStudioTheme').value;
+      const font = document.getElementById('exStudioFont').value;
+
+      const styles = {
+        tactical: { bg: '#0b121b', border: '#3a5673', title: '#ffffff', sub: '#88c0d0', text: '#d8e1ea', dark: true },
+        parchment: { bg: '#dfd4b8', border: '#8c7a58', title: '#1f1a12', sub: '#5a221b', text: '#241e14', dark: false },
+        crimson: { bg: '#1a0d11', border: '#753844', title: '#f8fafc', sub: '#e06c75', text: '#e2d5d8', dark: true },
+        paper: { bg: '#f8fafc', border: '#cbd5e1', title: '#0f172a', sub: '#475569', text: '#1e293b', dark: false }
+      }[theme];
+
+      const fontCls = font === 'serif' ? 'font-hand' : (font === 'mono' ? 'font-mono-tech' : '');
+
+      document.getElementById('exStudioPreviewBox').innerHTML = `
+        <div style="background:${styles.bg};border:1.5px solid ${styles.border};color:${styles.text};" class="p-5 sm:p-6 rounded-xl shadow-xl space-y-3">
+          <div class="border-b pb-2.5" style="border-color:${styles.border}66;">
+            <div class="font-mono-tech text-[10px] tracking-widest uppercase font-bold" style="color:${styles.sub};">${escapeHTML(sub)}</div>
+            <div class="text-base sm:text-lg font-black mt-0.5" style="color:${styles.title};">${escapeHTML(title)}</div>
+          </div>
+          <div class="${fontCls} text-[13.5px] leading-[1.85] whitespace-pre-line">${formatRichArchiveBody(body, styles.dark)}</div>
+          <div class="pt-2 border-t flex justify-between items-center font-mono-tech text-[9.5px] opacity-70" style="border-color:${styles.border}66;">
+            <span>ISOC // EXCERPT ARCHIVE</span>
+            <span>${escapeHTML(state.profile.serial)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function saveExcerptFromStudio() {
+      const title = document.getElementById('exStudioTitle').value.trim() || '장면 발췌';
+      const body = document.getElementById('exStudioBody').value.trim();
+      if (!body) {
+        showToast('저장할 발췌 본문을 입력해 주세요.');
+        return;
+      }
+      state.entries.unshift({
+        id: 'ent_' + Date.now(),
+        section: 'excerpt',
+        inkColor: 'fountain',
+        header: title,
+        body,
+        quote: '',
+        photo: ''
+      });
+      persistState(true);
+      closeExcerptStudio();
+      if (!isNotebookOpen) openNotebook();
+      jumpToSpread(3);
+    }
+
+    function exportExcerptPng() {
+      const title = document.getElementById('exStudioTitle').value.trim() || 'ISOC EXCERPT';
+      const sub = document.getElementById('exStudioSub').value.trim() || 'ISOC ARCHIVE';
+      const rawBody = document.getElementById('exStudioBody').value.trim() || '';
+      const plainBody = rawBody.replace(/<[^>]*>/g, '');
+      const theme = document.getElementById('exStudioTheme').value;
+
+      const palette = {
+        tactical: { bg: '#0b121b', border: '#4c79a6', title: '#ffffff', sub: '#88c0d0', text: '#d8e1ea', quote: '#88c0d0' },
+        parchment: { bg: '#dfd4b8', border: '#8c7a58', title: '#1f1a12', sub: '#821810', text: '#241e14', quote: '#13315c' },
+        crimson: { bg: '#1a0d11', border: '#9e4756', title: '#ffffff', sub: '#e06c75', text: '#e8dce0', quote: '#f2c97d' },
+        paper: { bg: '#f8fafc', border: '#94a3b8', title: '#0f172a', sub: '#334155', text: '#1e293b', quote: '#1d4ed8' }
+      }[theme];
+
+      const W = 720;
+      const pad = 44;
+      const maxW = W - pad * 2;
+      const tempCanvas = document.createElement('canvas');
+      const tctx = tempCanvas.getContext('2d');
+      tctx.font = '500 18px "Malgun Gothic", sans-serif';
+
+      // Wrap paragraphs
+      const wrappedLines = [];
+      plainBody.split('\n').forEach(para => {
+        if (!para.trim()) {
+          wrappedLines.push({ text: '', isQuote: false });
+          return;
+        }
+        const isQuote = /^["“]/.test(para.trim());
+        let line = '';
+        for (let i = 0; i < para.length; i++) {
+          const test = line + para[i];
+          if (tctx.measureText(test).width > maxW && line.length > 0) {
+            wrappedLines.push({ text: line, isQuote });
+            line = para[i];
+          } else {
+            line = test;
+          }
+        }
+        if (line) wrappedLines.push({ text: line, isQuote });
+      });
+
+      const lineH = 30;
+      const H = Math.max(360, 190 + wrappedLines.length * lineH);
+      const scale = 2;
+      const canvas = document.createElement('canvas');
+      canvas.width = W * scale;
+      canvas.height = H * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      ctx.fillStyle = palette.bg;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(12, 12, W - 24, H - 24);
+
+      ctx.fillStyle = palette.sub;
+      ctx.font = '700 13px "JetBrains Mono", monospace';
+      ctx.fillText(sub.toUpperCase(), pad, 56);
+
+      ctx.fillStyle = palette.title;
+      ctx.font = '800 24px "Malgun Gothic", sans-serif';
+      ctx.fillText(title, pad, 90, maxW);
+
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad, 110);
+      ctx.lineTo(W - pad, 110);
+      ctx.stroke();
+
+      let curY = 148;
+      wrappedLines.forEach(item => {
+        if (!item.text) {
+          curY += lineH * 0.65;
+          return;
+        }
+        ctx.fillStyle = item.isQuote ? palette.quote : palette.text;
+        ctx.font = `${item.isQuote ? '700' : '400'} 18px "Malgun Gothic", sans-serif`;
+        ctx.fillText(item.text, pad, curY);
+        curY += lineH;
+      });
+
+      ctx.fillStyle = palette.sub;
+      ctx.font = '600 12px "JetBrains Mono", monospace';
+      ctx.fillText(`ISOC // EXCERPT ARCHIVE · ${state.profile.serial}`, pad, H - 32);
+
+      const link = document.createElement('a');
+      link.download = `ISOC_EXCERPT_${Date.now()}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('발췌 카드가 고해상도 PNG 이미지로 저장되었습니다.');
+    }
+
+    /* =========================================================================
+       BACKUP / RESTORE & INTERACTIONS
+    ========================================================================= */
+    function exportBackupJSON() {
+      const payload = JSON.stringify(state, null, 2);
+      const blob = new Blob([payload], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ISOC_FIELD_NOTEBOOK_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('개인 작전수첩 JSON 백업 파일이 저장되었습니다.');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !imported.profile || !Array.isArray(imported.entries)) {
+            showToast('유효한 ISOC 작전수첩 백업 파일이 아닙니다.');
+            return;
+          }
+          if (!Array.isArray(imported.oocZettels)) imported.oocZettels = [];
+          state = imported;
+          state.initialized = true;
+          persistState(false);
+          applyCoverThemeToUI();
+          openNotebook();
+          showToast('백업 파일에서 모든 기록과 ID 카드가 복원되었습니다.');
+        } catch (err) {
+          showToast('백업 파일을 읽는 중 오류가 발생했습니다.');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    function resetNotebookToDefaults() {
+      openConfirmModal('모든 개인 기록과 설정을 초기 샘플 데이터로 되돌리시겠습니까?', () => {
+        state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+        persistState(false);
+        applyCoverThemeToUI();
+        if (isNotebookOpen) renderNotebook(true);
+        showToast('초기 샘플 데이터로 복원되었습니다.');
+      });
+    }
+
+    function openConfirmModal(message, onConfirm) {
+      document.getElementById('confirmMessage').textContent = message;
+      const okBtn = document.getElementById('confirmOkBtn');
+      okBtn.onclick = () => {
+        closeConfirmModal();
+        if (typeof onConfirm === 'function') onConfirm();
+      };
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeConfirmModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+    }
+
+    function setupInteractions() {
+      const container = document.getElementById('notebookSpreadContainer');
+      if (container) {
+        let sx = 0, sy = 0;
+        container.addEventListener('touchstart', (e) => {
+          sx = e.changedTouches[0].screenX;
+          sy = e.changedTouches[0].screenY;
+        }, { passive: true });
+        container.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].screenX - sx;
+          const dy = e.changedTouches[0].screenY - sy;
+          if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            if (dx < 0) nextSpread();
+            else prevSpread();
+          }
+        }, { passive: true });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (!isNotebookOpen) return;
+        const modalsOpen = ['ingestModal', 'excerptStudioModal', 'oocZettelModal', 'detachedCardModal', 'confirmModal']
+          .some(id => !document.getElementById(id).classList.contains('hidden'));
+        if (modalsOpen) return;
+        if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+        if (e.key === 'ArrowLeft') prevSpread();
+        if (e.key === 'ArrowRight') nextSpread();
+      });
+
+      window.addEventListener('resize', () => {
+        if (isNotebookOpen) renderNotebook(false);
+      });
+    }
+
+    // Boot
+    loadState();
+    applyCoverThemeToUI();
+    setupInteractions();
+    if (!state.initialized) {
+      openSetupWizard();
+    } else {
+      showClosedCover();
+    }
+  </script>
+</body>
+</html>
