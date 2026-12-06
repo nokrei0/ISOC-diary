@@ -99,7 +99,7 @@
       box-shadow: -3px 0 8px rgba(0, 0, 0, 0.75), 3px 0 8px rgba(0, 0, 0, 0.75);
     }
 
-    /* Field Waterproof Paper (Default Cream) */
+    /* Field Waterproof Paper */
     .field-paper {
       background-color: #d9cfb4;
       background-image:
@@ -270,12 +270,12 @@
   <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4 sm:py-6">
 
     <!-- =====================================================================
-         VIEW 0: CUSTOMIZATION WIZARD (수첩 꾸미기)
+         VIEW 0: INITIAL CUSTOMIZATION WIZARD
     ====================================================================== -->
     <section id="setupWizardView" class="hidden w-full max-w-3xl bg-[#0c141f] border border-[#2c4257] rounded-2xl p-5 sm:p-8 shadow-2xl space-y-6 my-auto">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#223447] pb-4">
         <div>
-          <div class="font-mono-tech text-[11px] text-[#88c0d0] tracking-widest font-bold">CUSTOMIZATION // PERSONAL FIELD NOTEBOOK</div>
+          <div class="font-mono-tech text-[11px] text-[#88c0d0] tracking-widest font-bold">INITIALIZATION // PERSONAL FIELD NOTEBOOK</div>
           <h1 class="text-lg sm:text-2xl font-black text-white mt-0.5">ISOC 개인 작전수첩 커스터마이징</h1>
         </div>
         <span class="font-mono-tech text-[10px] px-2.5 py-1 rounded bg-[#132233] border border-[#3d6080] text-[#ebcb8b]">
@@ -306,28 +306,28 @@
         </div>
       </div>
 
-      <!-- Cover Leather, Elastic Band & Inner Paper Selection -->
+      <!-- Cover Leather, Elastic Band & Inner Paper Color Selection -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
         <div>
-          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">01. 가죽 커버 색상</label>
+          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">01. 가죽 커버 외피</label>
           <div class="grid grid-cols-5 gap-1">
-            <button type="button" onclick="selectWizardCover('obsidian')" data-cov="obsidian" class="cov-btn p-2 rounded-lg border border-[#88c0d0] bg-[#11161d] text-center cursor-pointer">
+            <button type="button" onclick="selectWizardCover('obsidian')" data-cov="obsidian" class="cov-btn p-1.5 rounded-lg border border-[#88c0d0] bg-[#11161d] text-center cursor-pointer">
               <span class="block w-3.5 h-3.5 rounded-full bg-[#11161d] border border-white/30 mx-auto mb-1"></span>
               <span class="font-mono-tech text-[9px] text-white font-bold">블랙</span>
             </button>
-            <button type="button" onclick="selectWizardCover('navy')" data-cov="navy" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#0d1b2a] text-center cursor-pointer">
+            <button type="button" onclick="selectWizardCover('navy')" data-cov="navy" class="cov-btn p-1.5 rounded-lg border border-[#26394d] bg-[#0d1b2a] text-center cursor-pointer">
               <span class="block w-3.5 h-3.5 rounded-full bg-[#13283d] border border-[#88c0d0]/50 mx-auto mb-1"></span>
               <span class="font-mono-tech text-[9px] text-[#c5d3e0]">네이비</span>
             </button>
-            <button type="button" onclick="selectWizardCover('olive')" data-cov="olive" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#161d14] text-center cursor-pointer">
+            <button type="button" onclick="selectWizardCover('olive')" data-cov="olive" class="cov-btn p-1.5 rounded-lg border border-[#26394d] bg-[#161d14] text-center cursor-pointer">
               <span class="block w-3.5 h-3.5 rounded-full bg-[#202b1d] border border-[#8fa876]/50 mx-auto mb-1"></span>
               <span class="font-mono-tech text-[9px] text-[#c5d3e0]">올리브</span>
             </button>
-            <button type="button" onclick="selectWizardCover('crimson')" data-cov="crimson" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#211115] text-center cursor-pointer">
+            <button type="button" onclick="selectWizardCover('crimson')" data-cov="crimson" class="cov-btn p-1.5 rounded-lg border border-[#26394d] bg-[#211115] text-center cursor-pointer">
               <span class="block w-3.5 h-3.5 rounded-full bg-[#2e171d] border border-[#e06c75]/50 mx-auto mb-1"></span>
               <span class="font-mono-tech text-[9px] text-[#c5d3e0]">크림슨</span>
             </button>
-            <button type="button" onclick="selectWizardCover('white')" data-cov="white" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#e9edf2] text-center cursor-pointer">
+            <button type="button" onclick="selectWizardCover('white')" data-cov="white" class="cov-btn p-1.5 rounded-lg border border-[#26394d] bg-[#e9edf2] text-center cursor-pointer">
               <span class="block w-3.5 h-3.5 rounded-full bg-white border border-slate-400 mx-auto mb-1"></span>
               <span class="font-mono-tech text-[9px] text-slate-900 font-bold">화이트</span>
             </button>
@@ -335,48 +335,48 @@
         </div>
 
         <div>
-          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">02. 고무밴드 색상</label>
-          <div class="grid grid-cols-3 gap-1">
-            <button type="button" onclick="selectWizardBand('black')" data-band="black" class="band-btn p-1.5 rounded-lg border border-[#88c0d0] bg-[#091018] text-center cursor-pointer">
-              <span class="block w-3 h-3 rounded-full bg-[#11161d] border border-white/30 mx-auto mb-0.5"></span>
-              <span class="font-mono-tech text-[9px] text-white">흑색</span>
+          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">02. 고정 고무밴드</label>
+          <div class="grid grid-cols-6 gap-1">
+            <button type="button" onclick="selectWizardBand('black')" data-band="black" class="band-btn p-1.5 rounded-lg border border-[#88c0d0] bg-[#091018] text-center cursor-pointer" title="전술 블랙">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#11161d] border border-white/30 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[8.5px] text-white">흑색</span>
             </button>
-            <button type="button" onclick="selectWizardBand('ice')" data-band="ice" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer">
-              <span class="block w-3 h-3 rounded-full bg-[#88c0d0] mx-auto mb-0.5"></span>
-              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">빙청</span>
+            <button type="button" onclick="selectWizardBand('ice')" data-band="ice" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="해무 아이스">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#88c0d0] mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[8.5px] text-[#c5d3e0]">빙청</span>
             </button>
-            <button type="button" onclick="selectWizardBand('olive')" data-band="olive" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer">
-              <span class="block w-3 h-3 rounded-full bg-[#6d8556] mx-auto mb-0.5"></span>
-              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">녹색</span>
+            <button type="button" onclick="selectWizardBand('olive')" data-band="olive" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="전술 올리브">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#6d8556] mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[8.5px] text-[#c5d3e0]">녹색</span>
             </button>
-            <button type="button" onclick="selectWizardBand('crimson')" data-band="crimson" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer">
-              <span class="block w-3 h-3 rounded-full bg-[#b84a54] mx-auto mb-0.5"></span>
-              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">적색</span>
+            <button type="button" onclick="selectWizardBand('crimson')" data-band="crimson" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="야간 크림슨">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#b84a54] mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[8.5px] text-[#c5d3e0]">적색</span>
             </button>
-            <button type="button" onclick="selectWizardBand('gold')" data-band="gold" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer">
-              <span class="block w-3 h-3 rounded-full bg-[#d9b873] mx-auto mb-0.5"></span>
-              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">금색</span>
+            <button type="button" onclick="selectWizardBand('gold')" data-band="gold" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="엠버 골드">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#d9b873] mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[8.5px] text-[#c5d3e0]">금색</span>
             </button>
-            <button type="button" onclick="selectWizardBand('white')" data-band="white" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer">
-              <span class="block w-3 h-3 rounded-full bg-[#f1f5f9] border border-slate-400 mx-auto mb-0.5"></span>
-              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">백색</span>
+            <button type="button" onclick="selectWizardBand('white')" data-band="white" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="아크틱 화이트">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#f1f5f9] border border-slate-400 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[8.5px] text-[#c5d3e0]">백색</span>
             </button>
           </div>
         </div>
 
         <div>
-          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">03. 속지 컬러 (INNER PAPER)</label>
+          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">03. 속지 컬러 (3종)</label>
           <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="selectWizardPaper('cream')" data-paper="cream" class="paper-btn p-2 rounded-lg border border-[#88c0d0] bg-[#091018] text-center cursor-pointer" title="기본 미색 방수지">
-              <span class="block w-3.5 h-3.5 rounded-full bg-[#d9cfb4] border border-[#6b5d3f] mx-auto mb-1"></span>
+            <button type="button" onclick="selectWizardPaper('cream')" data-paper="cream" class="paper-btn p-1.5 rounded-lg border border-[#88c0d0] bg-[#091018] text-center cursor-pointer" title="야전 미색 방수지">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#d9cfb4] border border-[#8c7a58] mx-auto mb-1"></span>
               <span class="font-mono-tech text-[9px] text-white font-bold">미색지</span>
             </button>
-            <button type="button" onclick="selectWizardPaper('ivory')" data-paper="ivory" class="paper-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="밝은 문서 백지">
-              <span class="block w-3.5 h-3.5 rounded-full bg-[#f1f4f7] border border-slate-400 mx-auto mb-1"></span>
+            <button type="button" onclick="selectWizardPaper('ivory')" data-paper="ivory" class="paper-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="아크틱 백지">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#f3f5f8] border border-slate-400 mx-auto mb-1"></span>
               <span class="font-mono-tech text-[9px] text-[#c5d3e0]">백지</span>
             </button>
-            <button type="button" onclick="selectWizardPaper('slate')" data-paper="slate" class="paper-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="저반사 전술 그레이지">
-              <span class="block w-3.5 h-3.5 rounded-full bg-[#1c2530] border border-[#546e87] mx-auto mb-1"></span>
+            <button type="button" onclick="selectWizardPaper('slate')" data-paper="slate" class="paper-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="차콜 전술지">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#1c2530] border border-[#88c0d0]/50 mx-auto mb-1"></span>
               <span class="font-mono-tech text-[9px] text-[#c5d3e0]">전술지</span>
             </button>
           </div>
@@ -437,7 +437,7 @@
 
       <div class="pt-4 border-t border-[#223447] flex justify-end gap-2">
         <button type="button" onclick="completeSetupWizard()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#88c0d0] hover:bg-[#9fd2e0] text-[#071019] font-extrabold text-xs tracking-wide shadow-lg transition cursor-pointer">
-          설정 적용 및 작전수첩 저장 →
+          설정 적용 및 작전수첩 생성 →
         </button>
       </div>
     </section>
@@ -459,6 +459,7 @@
 
         <div class="absolute top-0 bottom-0 left-3.5 w-[2px] bg-black/75 shadow-[1px_0_0_rgba(255,255,255,0.08)]"></div>
         <div class="absolute top-0 bottom-0 left-5 w-[1px] bg-white/10"></div>
+
         <div id="closedElasticBand" class="elastic-band absolute top-0 bottom-0 right-9 sm:right-11 w-5 sm:w-6 z-10 pointer-events-none"></div>
 
         <div class="leather-stitch w-full h-full rounded-r-xl rounded-l-sm p-5 sm:p-6 flex flex-col justify-between relative">
@@ -552,7 +553,7 @@
     </section>
 
     <!-- =====================================================================
-         VIEW 2: OPEN NOTEBOOK SPREAD (수첩 펼친 상태)
+         VIEW 2: OPEN NOTEBOOK SPREAD
     ====================================================================== -->
     <section id="openNotebookView" class="hidden w-full max-w-6xl flex-col gap-3">
 
@@ -563,7 +564,7 @@
 00. 표지안쪽 · ID슬롯
           </button>
           <button type="button" onclick="jumpToSpread(1)" data-tab="1" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
-01. 수칙 · 인사기록부
+1. 수칙 · 인사기록부
           </button>
           <button type="button" onclick="jumpToSpread(2)" data-tab="2" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
 02. 작전일지 · 메모
@@ -602,7 +603,7 @@
                 <span id="isobStickyReason" class="text-[#fca5a5] font-bold">평가 갱신 주기 초과</span>
               </div>
               <p id="stickyAgentMessage" class="text-xs text-[#e2e8f0] leading-relaxed">
-                「작전 및 기록이 누적되었음에도 <b class="text-white">!평가</b> 인사기록이 갱신되지 않았다. 규정에 따라 최신 실전 평가 로그를 제출하고 수첩에 기록할 것. — <b style="color:#f87171;">Capt. Moq (ISOB 수석 감찰관)</b>」
+                「작전 및 기록이 누적되었음에도 <b class="text-white">!평가</b> 인사기록이 갱신되지 않았다. 규정에 따라 최신 실전 평가 로그를 제출하고 수첩에 기록할 것. — <b class="text-[#f87171]">Capt. Moq (ISOB 수석 감찰관)</b>」
               </p>
             </div>
           </div>
@@ -690,11 +691,11 @@
                 <i class="fa-regular fa-paste mr-1"></i>클립보드 붙여넣기
               </button>
               <button type="button" onclick="runAutoSummarize()" class="px-3 py-1 rounded bg-[#88c0d0] hover:bg-[#9fd2e0] text-[10.5px] font-extrabold text-[#071019] cursor-pointer">
-                ⚡ 자동 요약 &amp; HTML 색상 추출
+                ⚡ 핵심 사건·대사 요약
               </button>
             </div>
           </div>
-          <textarea id="ingestRawInput" rows="4" placeholder="대화창에서 복사한 일반 텍스트나 !요약, !무전, !사건 HTML 코드를 그대로 붙여넣으세요..."
+          <textarea id="ingestRawInput" rows="4" placeholder="대화창에서 복사한 일반 텍스트나 !요약, !무전, !사건, 임관 명령서 HTML 코드를 그대로 붙여넣으세요..."
             class="w-full bg-[#060a0f] border border-[#1d2c3c] rounded-lg p-2.5 text-xs text-[#d8e1ea] placeholder-[#556c82] outline-none leading-relaxed"></textarea>
         </div>
 
@@ -733,13 +734,13 @@
 
         <div>
           <label class="block text-[10.5px] text-[#8fa4b8] mb-1">기록 제목 / 일시 헤더</label>
-          <input type="text" id="ingestHeaderOut" placeholder="예: 2026-04-12 // 회색지대 교신 및 합동 작전 요약"
+          <input type="text" id="ingestHeaderOut" placeholder="예: 2024.11.15 // 내무보안감찰국 임관 및 작전 요약"
             class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white font-bold outline-none" />
         </div>
 
         <div>
-          <label class="block text-[10.5px] text-[#8fa4b8] mb-1">본문 내용 (HTML 인라인 색상 태그 유지 가능 · 직접 수정 가능)</label>
-          <textarea id="ingestSummaryOut" rows="5" placeholder="자동 요약 결과가 채워지며, 직접 내용을 입력하거나 HTML 색상 태그를 포함할 수 있습니다..."
+          <label class="block text-[10.5px] text-[#8fa4b8] mb-1">본문 내용 (직접 수정 가능)</label>
+          <textarea id="ingestSummaryOut" rows="6" placeholder="자동 요약 결과가 채워지며, 직접 내용을 입력하거나 수정할 수 있습니다..."
             class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
         </div>
 
@@ -762,14 +763,14 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 2: AI CHAT EXCERPT STUDIO
+       MODAL 2: AI CHAT EXCERPT STUDIO (장문 발췌기 & ISOC 도시에 PNG 저장)
   ====================================================================== -->
   <div id="excerptStudioModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="w-full max-w-4xl bg-[#0c141f] border border-[#355270] rounded-2xl shadow-2xl overflow-hidden font-mono-tech my-auto">
       <div class="px-4 py-3 bg-[#080e16] border-b border-[#223447] flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-quote-left text-[#ebcb8b]"></i>
-          <h2 class="text-xs sm:text-sm font-bold text-white tracking-wider">AI CHAT EXCERPT STUDIO · 장문 장면 발췌기</h2>
+          <h2 class="text-xs sm:text-sm font-bold text-white tracking-wider">ISOC EXCERPT STUDIO · 기밀 장면 발췌기</h2>
         </div>
         <button type="button" onclick="closeExcerptStudio()" class="text-[#8fa4b8] hover:text-white cursor-pointer p-1">
           <i class="fa-solid fa-xmark"></i>
@@ -777,35 +778,36 @@
       </div>
 
       <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 max-h-[84vh] overflow-y-auto page-scroll">
+        <!-- Left Input -->
         <div class="lg:col-span-6 space-y-3 text-xs">
           <div>
-            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">장면 제목 / 에피소드</label>
-            <input type="text" id="exStudioTitle" oninput="renderExcerptStudioPreview()" placeholder="예: 04 // 빗속의 인식표 교환"
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">장면 제목 / 에피소드 (본문 붙여넣기 시 날짜·제목 자동 감지)</label>
+            <input type="text" id="exStudioTitle" oninput="renderExcerptStudioPreview()" placeholder="예: 2024.11.15 // 내무보안감찰국 임관 및 콜사인 수여"
               class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white font-bold outline-none" />
           </div>
           <div>
-            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">화자 · 부제 · 날짜 표기</label>
-            <input type="text" id="exStudioSub" oninput="renderExcerptStudioPreview()" placeholder="예: SALVE &amp; CADET // NORTH-SEA SECTOR"
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">화자 · 부제 · 작전 좌표 표기</label>
+            <input type="text" id="exStudioSub" oninput="renderExcerptStudioPreview()" placeholder="예: AEGIS &amp; PION // ZERO-SECTOR HQ"
               class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-[#88c0d0] outline-none" />
           </div>
           <div>
             <div class="flex items-center justify-between mb-1">
-              <label class="text-[10.5px] text-[#8fa4b8]">발췌 본문 (지문과 대사를 한 페이지 분량으로 보존)</label>
-              <button type="button" onclick="pasteToExcerptStudio()" class="text-[10px] px-2 py-0.5 rounded bg-[#182c40] text-[#88c0d0] cursor-pointer">
-                붙여넣기
+              <label class="text-[10.5px] text-[#8fa4b8]">발췌 본문 (지문·대사·HTML 도시에 코드 원문 지원)</label>
+              <button type="button" onclick="pasteToExcerptStudio()" class="text-[10px] px-2.5 py-0.5 rounded bg-[#182c40] text-[#88c0d0] cursor-pointer">
+                <i class="fa-regular fa-paste mr-1"></i>붙여넣기
               </button>
             </div>
-            <textarea id="exStudioBody" rows="9" oninput="handleExcerptStudioBodyInput()" placeholder="AI 채팅 로그의 서사와 대사(&quot;...&quot;)를 그대로 붙여넣으세요. HTML 코드 블록과 날짜도 자동 인식됩니다."
+            <textarea id="exStudioBody" rows="9" oninput="handleExcerptStudioBodyInput()" placeholder="AI 채팅 로그의 서사와 대사, 또는 ```html ... ``` 명령서 코드를 그대로 붙여넣으세요. 날짜와 HTML 박스가 자동 반영됩니다."
               class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
-              <label class="block text-[10px] text-[#8fa4b8] mb-1">카드 배경 테마</label>
+              <label class="block text-[10px] text-[#8fa4b8] mb-1">ISOC 도시에 테마</label>
               <select id="exStudioTheme" onchange="renderExcerptStudioPreview()" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-2.5 py-1.5 text-white outline-none">
-                <option value="tactical">ISOC 전술 다크</option>
-                <option value="parchment">야전 필사 양피지</option>
-                <option value="crimson">누아르 크림슨</option>
-                <option value="paper">아크틱 북페이지</option>
+                <option value="tactical">ISOC 제로섹터 다크 (해무 아이스)</option>
+                <option value="isob">ISOB 내무감찰 다크 (크림슨/골드)</option>
+                <option value="parchment">야전 필사 양피지 (세피아)</option>
+                <option value="paper">아크틱 기밀 문서 (화이트)</option>
               </select>
             </div>
             <div>
@@ -819,12 +821,13 @@
           </div>
         </div>
 
+        <!-- Right Live Card Preview -->
         <div class="lg:col-span-6 flex flex-col justify-between bg-[#070b11] border border-[#223447] rounded-xl p-3.5">
           <div class="text-[10px] text-[#7c94ab] mb-2 flex justify-between">
-            <span>LIVE EXCERPT CARD PREVIEW</span>
-            <span>FULL-LENGTH PRESERVED</span>
+            <span>LIVE ISOC DOSSIER PREVIEW</span>
+            <span>HTML &amp; CREST RENDER</span>
           </div>
-          <div id="exStudioPreviewBox" class="my-auto overflow-y-auto max-h-[420px] rounded-xl"></div>
+          <div id="exStudioPreviewBox" class="my-auto overflow-y-auto max-h-[430px] rounded-xl"></div>
           <div class="pt-3 mt-3 border-t border-[#1e2f40] flex flex-wrap justify-end gap-2">
             <button type="button" onclick="saveExcerptFromStudio()" class="px-3.5 py-2 rounded-lg bg-[#1d354d] hover:bg-[#274766] border border-[#4c79a6] text-xs font-bold text-white cursor-pointer">
               수첩 발췌탭에 저장
@@ -864,7 +867,7 @@
 
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label class="text-[10.5px] text-[#88c0d0] font-bold">사용한 OOC 지시문 칸 ([OOC: ...])</label>
+            <label class="text-[10px] text-[#88c0d0] font-bold">사용한 OOC 지시문 칸 ([OOC: ...])</label>
             <button type="button" onclick="pasteToOocField('oocZettelPrompt')" class="px-2 py-0.5 rounded bg-[#152436] text-[10px] text-[#88c0d0] cursor-pointer">
               지시문 붙여넣기
             </button>
@@ -875,12 +878,12 @@
 
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label class="text-[10.5px] text-[#ebcb8b] font-bold">OOC 출력 결과물 붙여넣기 칸 (HTML 코드 및 마크다운 원문 지원)</label>
+            <label class="text-[10px] text-[#ebcb8b] font-bold">OOC 출력 결과물 붙여넣기 칸 (HTML 코드 및 마크다운 원문 지원)</label>
             <button type="button" onclick="pasteToOocField('oocZettelOutput')" class="px-2 py-0.5 rounded bg-[#2b2419] text-[10px] text-[#ebcb8b] cursor-pointer">
               결과물 붙여넣기
             </button>
           </div>
-          <textarea id="oocZettelOutput" rows="8" required placeholder="AI가 출력한 결과물이나 케이브덕 HTML 태그(<div style=&quot;...&quot;>, <span style=&quot;...&quot;>)를 그대로 붙여넣으세요..."
+          <textarea id="oocZettelOutput" rows="8" required placeholder="AI가 출력한 결과물이나 HTML 태그를 그대로 붙여넣으세요..."
             class="w-full bg-[#070c12] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
         </div>
 
@@ -929,16 +932,13 @@
 
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label class="text-[10.5px] text-[#f87171] font-bold">!평가 HTML 코드 또는 출력 원문 붙여넣기</label>
+            <label class="text-[10px] text-[#f87171] font-bold">!평가 HTML 코드 또는 출력 원문 붙여넣기</label>
             <button type="button" onclick="pasteToEvalHtml()" class="px-2.5 py-0.5 rounded bg-[#29151b] border border-[#6e3240] text-[10px] text-[#fca5a5] cursor-pointer">
               <i class="fa-regular fa-paste mr-1"></i>클립보드 붙여넣기
             </button>
           </div>
-          <textarea id="evalHtmlInput" rows="9" required oninput="autoParseEvalMetaFromHtml(this.value)" placeholder="채팅창에서 출력된 !평가 HTML 코드(<div style=&quot;background-color:#0b0f14...&quot;>...</div>)를 그대로 붙여넣으세요..."
+          <textarea id="evalHtmlInput" rows="9" required oninput="autoParseEvalMetaFromHtml(this.value)" placeholder="채팅창에서 출력된 !평가 HTML 코드를 그대로 붙여넣으세요..."
             class="w-full bg-[#070c12] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
-          <p class="text-[10px] text-[#7c94ab] mt-1">
-            ※ HTML을 붙여넣으면 본문 속 평가 일시·작전 구역·판정 요약이 상단 칸에 자동 반영되며, 디자인이 100% 보존됩니다.
-          </p>
         </div>
 
         <div class="pt-3 border-t border-[#223447] flex justify-end gap-2">
@@ -973,6 +973,81 @@
           등록된 카드 비우기
         </button>
       </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL 5: CALLSIGN COMMISSIONING RECORD MODAL (임관·콜사인 수여 기록)
+  ====================================================================== -->
+  <div id="callsignRecordModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="w-full max-w-2xl bg-[#0c141f] border border-[#ebcb8b]/60 rounded-2xl shadow-2xl overflow-hidden font-mono-tech my-auto">
+      <div class="px-4 py-3 bg-[#14120c] border-b border-[#3d3420] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-award text-[#ebcb8b]"></i>
+          <h2 class="text-xs sm:text-sm font-bold text-white tracking-wider">COMMISSIONING DOSSIER // 최초 콜사인 수여 기록</h2>
+        </div>
+        <button type="button" onclick="closeCallsignRecordModal()" class="text-[#8fa4b8] hover:text-white cursor-pointer p-1">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form onsubmit="saveCallsignRecordForm(event)" class="p-4 space-y-3 text-xs max-h-[84vh] overflow-y-auto page-scroll">
+        <div class="bg-[#091018] border border-[#2c3e52] rounded-xl p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="text-[10.5px] font-bold text-[#ebcb8b]">⚡ 임관 명령서 HTML 붙여넣기 (자동 인식)</span>
+            <button type="button" onclick="pasteToCallsignOrderRaw()" class="px-2.5 py-1 rounded bg-[#241f14] border border-[#5e5032] text-[10px] text-[#ebcb8b] cursor-pointer">
+              <i class="fa-regular fa-paste mr-1"></i>임관 명령서 붙여넣기
+            </button>
+          </div>
+          <textarea id="csOrderRawInput" rows="3" oninput="autoParseCallsignOrderHtml(this.value)"
+            placeholder="[ISOC OFFICIAL COMMISSIONING ORDER] HTML 코드나 임관 대사를 붙여넣으면 콜사인·군번·수여일·의미가 자동 채워집니다..."
+            class="w-full bg-[#060a0f] border border-[#1d2c3c] rounded-lg p-2 text-[11px] text-[#d8e1ea] placeholder-[#556c82] outline-none leading-relaxed"></textarea>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">수여받은 콜사인 (CALLSIGN)</label>
+            <input type="text" id="csNameInput" required placeholder="예: PION (피안 / 피온)"
+              class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-[#ebcb8b] font-bold outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">임관 일시 / 명령 번호</label>
+            <input type="text" id="csDateInput" placeholder="예: 2024.11.15 // DIRECTIVE #24-1115-ISOB"
+              class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">정식 군번 · 배치 부서</label>
+            <input type="text" id="csSerialDeptInput" placeholder="예: ISOC-ISOB-24-1103 · 내무보안감찰국 (2ndLt)"
+              class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-[#88c0d0] outline-none" />
+          </div>
+          <div>
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">수여자 / 직속 상관</label>
+            <input type="text" id="csGrantorInput" placeholder="예: Aegis (작전 총괄국장) / 직속 상관: Capt. Moq"
+              class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[10.5px] text-[#8fa4b8] mb-1">콜사인 상징 및 중의적 의미 (외국어·한자어·서사 기록)</label>
+          <textarea id="csMeaningInput" rows="4" required placeholder="콜사인이 지닌 중의적 발음, 한자어 풀이, 부여 당시의 서사를 기록하세요..."
+            class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
+        </div>
+
+        <div class="pt-3 border-t border-[#223447] flex items-center justify-between gap-2">
+          <label class="flex items-center gap-2 text-[11px] text-[#c5d3e0] cursor-pointer">
+            <input type="checkbox" id="csSyncCoverCheck" checked class="accent-[#88c0d0]" />
+            <span>수첩 표지·헤더 콜사인 및 군번에도 함께 반영</span>
+          </label>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeCallsignRecordModal()" class="px-4 py-2 rounded-lg bg-[#152232] text-[#9fb2c4] hover:text-white cursor-pointer">
+              취소
+            </button>
+            <button type="submit" class="px-5 py-2 rounded-lg bg-[#ebcb8b] hover:bg-[#f2d69d] text-[#071019] font-extrabold cursor-pointer">
+              수여 기록 저장
+            </button>
+          </div>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -1016,6 +1091,29 @@
       white: 'linear-gradient(90deg, #cbd5e1 0%, #ffffff 45%, #e2e8f0 80%, #94a3b8 100%)'
     };
 
+    const PAPER_THEMES = {
+      cream: {
+        isDark: false,
+        isIvory: false,
+        style: 'background-color:#d9cfb4;background-image:linear-gradient(rgba(107,93,63,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(107,93,63,0.09) 1px,transparent 1px),radial-gradient(circle at 85% 15%,rgba(133,106,66,0.14) 0%,transparent 45%);background-size:22px 22px,22px 22px,100% 100%;color:#1f1b15;box-shadow:inset 0 0 32px rgba(74,59,36,0.36);'
+      },
+      ivory: {
+        isDark: false,
+        isIvory: true,
+        style: 'background-color:#f3f5f8;background-image:linear-gradient(rgba(100,116,139,0.10) 1px,transparent 1px),linear-gradient(90deg,rgba(100,116,139,0.10) 1px,transparent 1px);background-size:22px 22px,22px 22px;color:#111827;box-shadow:inset 0 0 24px rgba(15,23,42,0.09);'
+      },
+      slate: {
+        isDark: true,
+        isIvory: false,
+        style: 'background-color:#1c2530;background-image:linear-gradient(rgba(136,192,208,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(136,192,208,0.06) 1px,transparent 1px);background-size:22px 22px,22px 22px;color:#e2e8f0;box-shadow:inset 0 0 32px rgba(0,0,0,0.65);'
+      }
+    };
+
+    function getPaperSurfaceStyle() {
+      const key = (state && state.profile && state.profile.paperTheme) || 'cream';
+      return PAPER_THEMES[key] || PAPER_THEMES.cream;
+    }
+
     const BUREAU_INFO = {
       UNASSIGNED: { label: 'UNASSIGNED // CADET', kr: '미배정 사관후보생' },
       SRSD: { label: 'SRSD // RESCUE & SURVIVAL', kr: '특수구호·생환국' },
@@ -1026,7 +1124,6 @@
       UDSB: { label: 'UDSB // DIRECT STRIKE', kr: '비정규직접타격국' }
     };
 
-    /* 9 Active ISOC Operators (Excluding Revenant & Orca) for Random Overdue !평가 Sticky Notes */
     const STICKY_NOTE_AGENTS = [
       {
         code: 'MOQ',
@@ -1134,6 +1231,13 @@
         customZonePhotoPosY: 50,
         backCoverNote: '모든 작전 종료 후 단말기 로컬 JSON 백업을 권장합니다.'
       },
+      callsignRecord: {
+        callsign: '',
+        commissionedDate: '',
+        serialAndDept: '',
+        grantor: '',
+        meaning: ''
+      },
       checklist: [
         { id: 'c1', text: '골전도 실시간 통역기 배터리 및 암호 주파수 동기화 점검', checked: true },
         { id: 'c2', text: '비상 산소 호흡기 잔압 및 예비 탄창·전술 광학 영점 상태 점검', checked: true },
@@ -1174,7 +1278,7 @@
           id: 'ooc_sample_1',
           title: 'NPC · PC 실존 향수 4종 매칭 분석 (별지 샘플)',
           prompt: '[OOC: 롤플레잉을 잠시 중단한다. 실존하는 향수를 네 가지 기준으로 매칭한다. 1) PC가 좋아하는 향수 2) PC에게 어울리는 향수 3) NPC가 PC에게 추천하는 향수 4) PC가 NPC에게 추천하는 향수.]',
-          output: '### ■ PC가 좋아하는 향수\n- **브랜드 / 향수명:** 타우어 퍼퓸 / 02 레르 뒤 데제르 마로캥 (Tauer Perfumes / 02 L\'Air du Désert Marocain)\n- **향 계열:** 스파이시 앰버 / 우디 오리엔탈\n- **노트:** 탑(고수, 쿠민, 페티그레인, 라벤더) / 미들(라브다넘, 자작나무, 재스민, 제라늄) / 베이스(앰버그리스, 시더우드, 베티버, 패출리, 오크모스)\n- **어떤 향인지:** 마른 고수와 쿠민의 건조한 스파이스가 스친 뒤, 그을린 자작나무와 라브다넘, 시더우드·앰버그리스가 서늘하고 깊은 온기를 남긴다.\n- **고른 이유:** 과한 인공 향이나 달콤함보다 건조하고 절제된 공기감, 작전 후 열기가 식어가는 밤공기 같은 차분한 잔향을 선호하는 PC의 감각과 맞물린다.\n---\n### ■ PC에게 어울리는 향수\n- **브랜드 / 향수명:** 샤넬 / 에고이스트 플래티넘 (Chanel / Égoïste Platinum)\n- **향 계열:** 아로마틱 푸제르 / 우디 그린\n- **어떤 향인지:** 서늘한 허브와 금속성 청량감이 깔끔하게 이어지다 오크모스·베티버·시더우드로 단단하고 흐트러짐 없이 마무리된다.\n- **고른 이유:** 현장과 임무에서 보여주는 절제된 태도와 차분한 존재감, 흐트러지지 않는 인상에 어울리는 향이다.\n---\n### ■ NPC가 PC에게 추천하는 향수\n- **브랜드 / 향수명:** 이솝 / 테싯 (Aesop / Tacit)\n- **향 계열:** 시트러스 그린 / 아로마틱 우디\n- **어떤 향인지:** 쌉싸름하고 맑은 유자와 생바질의 푸른 풀내음이 베티버·시더우드와 어우러져 피부에 편안하고 자연스럽게 남는다.\n- **고른 이유:** 함께 버텨온 시간과 예민한 상황에서도 숨쉬기 편하고 부담 없이 곁에 머무를 수 있는 향을 고르려는 NPC의 시선이 담긴 선택이다.\n---\n### ■ PC가 NPC에게 추천하는 향수\n- **브랜드 / 향수명:** 조 말론 런던 / 우드 세이지 앤 씨 솔트 (Jo Malone London / Wood Sage & Sea Salt)\n- **향 계열:** 아로마틱 미네랄 / 우디 머스크\n- **어떤 향인지:** 파도가 부서지는 해안가의 짠 기운과 암브레트 씨드, 마른 세이지가 어우러져 담백하고 상쾌하게 남는다.\n- **고른 이유:** 자극을 줄이면서도 긴장 속에서도 한숨 돌릴 수 있는 시원한 공기 같은 향을 건네려는 PC의 배려가 반영되었다.',
+          output: '### ■ PC가 좋아하는 향수\n- **브랜드 / 향수명:** 타우어 퍼퓸 / 02 레르 뒤 데제르 마로캥 (Tauer Perfumes / 02 L\'Air du Désert Marocain)\n- **향 계열:** 스파이시 앰버 / 우디 오리엔탈\n- **어떤 향인지:** 마른 고수와 쿠민의 건조한 스파이스가 스친 뒤, 그을린 자작나무와 라브다넘, 시더우드·앰버그리스가 서늘하고 깊은 온기를 남긴다.\n---\n### ■ PC에게 어울리는 향수\n- **브랜드 / 향수명:** 샤넬 / 에고이스트 플래티넘 (Chanel / Égoïste Platinum)\n- **향 계열:** 아로마틱 푸제르 / 우디 그린\n- **어떤 향인지:** 서늘한 허브와 금속성 청량감이 깔끔하게 이어지다 오크모스·베티버·시더우드로 단단하고 흐트러짐 없이 마무리된다.',
           createdAt: '2026-04-01'
         }
       ],
@@ -1223,13 +1327,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    function unwrapCodeFences(raw) {
-      if (!raw) return '';
-      let text = String(raw).trim();
-      text = text.replace(/```(?:html|xml|markdown|md|text)?\s*\n?([\s\S]*?)```/gi, '$1');
-      return text.trim();
-    }
-
     function decodeHtmlEntities(str) {
       if (!str) return '';
       const ta = document.createElement('textarea');
@@ -1237,7 +1334,38 @@
       return ta.value;
     }
 
-    function renderSafeRichHTML(raw) {
+    function unwrapCodeFences(raw) {
+      if (!raw) return '';
+      let text = String(raw).trim();
+      text = text.replace(/^```(?:html|xml|markdown|md|text)?\s*\n?/i, '');
+      text = text.replace(/\n?```\s*$/i, '');
+      text = text.replace(/```(?:html|xml|markdown|md|text)?\s*\n?([\s\S]*?)\n?```/gi, '$1');
+      return text.trim();
+    }
+
+    function isLightHexColor(colorStr) {
+      if (!colorStr) return false;
+      const c = colorStr.trim().toLowerCase();
+      if (c === 'white' || c === '#fff' || c === '#ffffff') return true;
+      const hexMatch = c.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
+      if (hexMatch) {
+        let h = hexMatch[1];
+        if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
+        const r = parseInt(h.slice(0, 2), 16);
+        const g = parseInt(h.slice(2, 4), 16);
+        const b = parseInt(h.slice(4, 6), 16);
+        const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        return lum > 0.62;
+      }
+      const rgbMatch = c.match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+      if (rgbMatch) {
+        const lum = (0.299 * Number(rgbMatch[1]) + 0.587 * Number(rgbMatch[2]) + 0.114 * Number(rgbMatch[3])) / 255;
+        return lum > 0.62;
+      }
+      return false;
+    }
+
+    function renderSafeRichHTML(raw, adaptForLightPaper = false) {
       if (!raw) return '';
       const unwrapped = unwrapCodeFences(raw);
       const hasHtmlTags = /<\/?[a-z][\s\S]*>/i.test(unwrapped);
@@ -1253,31 +1381,10 @@
             el.removeAttribute(attr.name);
           }
         });
-      });
-      return doc.body.innerHTML;
-    }
-
-    /* Adjusts light-on-dark inline HTML colors so they remain crisp on light paper (cream/ivory) */
-    function renderPaperAdaptiveHTML(raw, isDarkPaper = false) {
-      const cleaned = renderSafeRichHTML(raw);
-      if (isDarkPaper || !/<[a-z][\s\S]*>/i.test(cleaned)) return cleaned;
-      const doc = new DOMParser().parseFromString(cleaned, 'text/html');
-      doc.querySelectorAll('[style]').forEach(el => {
-        const bg = (el.style.backgroundColor || el.style.background || '').trim();
-        if (bg && /#0|#1|#2|rgb\(\s*[0-4]\d/i.test(bg)) return;
-        const col = (el.style.color || '').toLowerCase().replace(/\s+/g, '');
-        if (!col) return;
-        if (/^(#fff|#ffffff|#e6edf3|#c9d1d9|#d8e1ea|#cbd5e1|#e2e8f0|#8b949e|#94a3b8|white)$/.test(col)) {
-          el.style.color = '#1e293b';
-        } else if (/^(#58a6ff|#38bdf8|#88c0d0)$/.test(col)) {
-          el.style.color = '#0f3d6e';
-          el.style.fontWeight = '700';
-        } else if (/^(#3fb950|#4ade80)$/.test(col)) {
-          el.style.color = '#166534';
-          el.style.fontWeight = '700';
-        } else if (/^(#e3b341|#ebcb8b|#facc15)$/.test(col)) {
-          el.style.color = '#854d0e';
-          el.style.fontWeight = '700';
+        if (adaptForLightPaper && el.style && el.style.color && !el.closest('[style*="background"]')) {
+          if (isLightHexColor(el.style.color)) {
+            el.style.color = '#13315c';
+          }
         }
       });
       return doc.body.innerHTML;
@@ -1286,8 +1393,8 @@
     function formatRichArchiveBody(raw, darkMode = false) {
       if (!raw) return '';
       const unwrapped = unwrapCodeFences(raw);
-      if (/<(div|table|section|article|blockquote|ul|ol|h[1-6]|p|span|font|b|strong)\b/i.test(unwrapped)) {
-        return renderPaperAdaptiveHTML(unwrapped, darkMode);
+      if (/<(div|table|section|article|blockquote|ul|ol|h[1-6]|p)\b/i.test(unwrapped)) {
+        return renderSafeRichHTML(unwrapped, !darkMode);
       }
       const lines = String(unwrapped).split('\n');
       return lines.map(line => {
@@ -1297,29 +1404,25 @@
         }
         if (/^###\s+/.test(trimmed)) {
           const headingText = trimmed.replace(/^###\s+/, '');
-          return `<div class="font-bold text-[13px] mt-2.5 mb-1 ${darkMode ? 'text-[#ebcb8b]' : 'text-[#5a221b]'}">${renderInlineMarkdownOrHtml(headingText)}</div>`;
+          return `<div class="font-bold text-[13px] mt-2.5 mb-1 ${darkMode ? 'text-[#ebcb8b]' : 'text-[#5a221b]'}">${renderInlineMarkdownOrHtml(headingText, darkMode)}</div>`;
         }
         if (/^-\s+\*\*/.test(trimmed)) {
-          return `<div class="pl-2 my-0.5">${renderInlineMarkdownOrHtml(trimmed)}</div>`;
-        }
-        if (/^\*[^*]+\*$/.test(trimmed)) {
-          const inner = trimmed.slice(1, -1);
-          return `<div class="italic my-1 ${darkMode ? 'text-[#9fb2c4]' : 'text-[#475569]'}">${escapeHTML(decodeHtmlEntities(inner))}</div>`;
+          return `<div class="pl-2 my-0.5">${renderInlineMarkdownOrHtml(trimmed, darkMode)}</div>`;
         }
         if (/^["“].*["”]$/.test(trimmed)) {
-          return `<div class="my-1.5 pl-2.5 border-l-2 ${darkMode ? 'border-[#88c0d0] text-white font-semibold' : 'border-[#13315c] ink-fountain'}">${renderInlineMarkdownOrHtml(line)}</div>`;
+          return `<div class="my-1.5 pl-2.5 border-l-2 ${darkMode ? 'border-[#88c0d0] text-white font-semibold' : 'border-[#13315c] ink-fountain'}">${renderInlineMarkdownOrHtml(line, darkMode)}</div>`;
         }
-        return renderInlineMarkdownOrHtml(line);
+        return renderInlineMarkdownOrHtml(line, darkMode);
       }).join('<br />');
     }
 
-    function renderInlineMarkdownOrHtml(text) {
+    function renderInlineMarkdownOrHtml(text, darkMode = false) {
       if (/<\/?(span|font|b|strong|i|em|u|mark|br)\b/i.test(text)) {
-        return renderSafeRichHTML(text);
+        return renderSafeRichHTML(text, !darkMode);
       }
       let safe = escapeHTML(decodeHtmlEntities(text));
       safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-      safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
+      safe = safe.replace(/\*([^*]+)\*/g, '<em class="opacity-85">$1</em>');
       return safe;
     }
 
@@ -1381,6 +1484,9 @@
           const parsed = JSON.parse(raw);
           if (parsed && parsed.profile && Array.isArray(parsed.entries)) {
             if (!parsed.profile.paperTheme) parsed.profile.paperTheme = 'cream';
+            if (!parsed.callsignRecord) {
+              parsed.callsignRecord = { callsign: '', commissionedDate: '', serialAndDept: '', grantor: '', meaning: '' };
+            }
             if (!Array.isArray(parsed.oocZettels)) parsed.oocZettels = [];
             if (!Array.isArray(parsed.evaluations)) parsed.evaluations = JSON.parse(JSON.stringify(DEFAULT_STATE.evaluations));
             if (!parsed.evalTracker) {
@@ -1479,7 +1585,7 @@
     }
 
     /* =========================================================================
-       WIZARD & OUTER COVER (FRONT & BACK) CONTROLS
+       WIZARD & OUTER COVER CONTROLS
     ========================================================================= */
     function selectWizardCover(cov) {
       state.profile.coverTheme = cov;
@@ -1507,10 +1613,10 @@
       });
     }
 
-    function selectWizardPaper(paper) {
-      state.profile.paperTheme = paper;
+    function selectWizardPaper(paperKey) {
+      state.profile.paperTheme = paperKey;
       document.querySelectorAll('.paper-btn').forEach(btn => {
-        if (btn.dataset.paper === paper) {
+        if (btn.dataset.paper === paperKey) {
           btn.style.borderColor = '#88c0d0';
           btn.style.boxShadow = '0 0 0 1px #88c0d0';
         } else {
@@ -1518,29 +1624,6 @@
           btn.style.boxShadow = 'none';
         }
       });
-    }
-
-    function getPaperSurfaceStyle() {
-      const p = (state && state.profile && state.profile.paperTheme) || 'cream';
-      if (p === 'ivory') {
-        return {
-          isDark: false,
-          isIvory: true,
-          style: 'background-color:#f1f4f7;background-image:linear-gradient(rgba(100,116,139,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(100,116,139,0.08) 1px,transparent 1px);background-size:22px 22px;color:#1e293b;box-shadow:inset 0 0 26px rgba(148,163,184,0.28);'
-        };
-      }
-      if (p === 'slate') {
-        return {
-          isDark: true,
-          isIvory: false,
-          style: 'background-color:#1c2530;background-image:linear-gradient(rgba(148,163,184,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,0.06) 1px,transparent 1px);background-size:22px 22px;color:#dce5ef;box-shadow:inset 0 0 30px rgba(0,0,0,0.55);'
-        };
-      }
-      return {
-        isDark: false,
-        isIvory: false,
-        style: ''
-      };
     }
 
     function openSetupWizard() {
@@ -2174,10 +2257,111 @@
     /* =========================================================================
        NOTEBOOK INNER PAGES (01. DOSSIER & ROSTER, 02. JOURNAL & MEMO, 03. EXCERPT)
     ========================================================================= */
+    function openCallsignRecordModal() {
+      const rec = state.callsignRecord || {};
+      document.getElementById('csOrderRawInput').value = '';
+      document.getElementById('csNameInput').value = rec.callsign || '';
+      document.getElementById('csDateInput').value = rec.commissionedDate || '';
+      document.getElementById('csSerialDeptInput').value = rec.serialAndDept || '';
+      document.getElementById('csGrantorInput').value = rec.grantor || '';
+      document.getElementById('csMeaningInput').value = rec.meaning || '';
+      document.getElementById('callsignRecordModal').classList.remove('hidden');
+    }
+
+    function closeCallsignRecordModal() {
+      document.getElementById('callsignRecordModal').classList.add('hidden');
+    }
+
+    async function pasteToCallsignOrderRaw() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const text = await navigator.clipboard.readText();
+          if (text) {
+            document.getElementById('csOrderRawInput').value = text;
+            autoParseCallsignOrderHtml(text);
+            showToast('임관 명령서 내용을 붙여넣었습니다.');
+            return;
+          }
+        }
+      } catch (e) {}
+      document.getElementById('csOrderRawInput').focus();
+      showToast('입력란에 Ctrl+V 로 붙여넣어 주세요.');
+    }
+
+    function autoParseCallsignOrderHtml(rawInput) {
+      if (!rawInput || !rawInput.trim()) return;
+      try {
+        const unwrapped = unwrapCodeFences(rawInput);
+        const doc = new DOMParser().parseFromString(unwrapped, 'text/html');
+        const plain = decodeHtmlEntities(doc.body.textContent || unwrapped).replace(/\s+/g, ' ').trim();
+
+        const callFullMatch = plain.match(/ASSIGNED\s*CALLSIGN\s*[:：]\s*([^\n]+?)(?=\s*(?:DIRECT\s*SUPERVISOR|ISSUED\s*GEAR|$))/i);
+        const dirMatch = plain.match(/DIRECTIVE\s*#([A-Z0-9-]+)/i);
+        const serialMatch = plain.match(/SERIAL\s*ID\s*[:：]\s*([^\n]+?)(?=\s*(?:RANK|$))/i);
+        const rankMatch = plain.match(/RANK\s*(?:&|&amp;)?\s*ROLE\s*[:：]\s*([^\n]+?)(?=\s*(?:ASSIGNED\s*CALLSIGN|$))/i);
+        const supMatch = plain.match(/DIRECT\s*SUPERVISOR\s*[:：]\s*([^\n|]+)/i);
+
+        if (callFullMatch && callFullMatch[1]) {
+          const fullStr = callFullMatch[1].trim();
+          const parts = fullStr.split(/\s*[—–-]\s*/);
+          document.getElementById('csNameInput').value = parts[0].trim();
+          if (parts.length > 1) {
+            document.getElementById('csMeaningInput').value = parts.slice(1).join(' — ').trim();
+          }
+        }
+        if (dirMatch && dirMatch[1]) {
+          const dCode = dirMatch[1].trim();
+          const dDate = dCode.match(/^(\d{2})-(\d{2})(\d{2})/);
+          const datePrefix = dDate ? `20${dDate[1]}.${dDate[2]}.${dDate[3]} // ` : '';
+          document.getElementById('csDateInput').value = `${datePrefix}DIRECTIVE #${dCode}`;
+        }
+        if (serialMatch || rankMatch) {
+          const sClean = serialMatch ? serialMatch[1].replace(/\(TEMP[^)]*\)/i, '').trim() : '';
+          const rClean = rankMatch ? rankMatch[1].trim() : '';
+          document.getElementById('csSerialDeptInput').value = [sClean, rClean].filter(Boolean).join(' · ');
+        }
+        if (supMatch && supMatch[1]) {
+          document.getElementById('csGrantorInput').value = `직속 상관: ${supMatch[1].trim()}`;
+        }
+      } catch (e) {}
+    }
+
+    function saveCallsignRecordForm(e) {
+      e.preventDefault();
+      const callsign = document.getElementById('csNameInput').value.trim();
+      const commissionedDate = document.getElementById('csDateInput').value.trim();
+      const serialAndDept = document.getElementById('csSerialDeptInput').value.trim();
+      const grantor = document.getElementById('csGrantorInput').value.trim();
+      const meaning = document.getElementById('csMeaningInput').value.trim();
+      if (!callsign || !meaning) return;
+
+      state.callsignRecord = { callsign, commissionedDate, serialAndDept, grantor, meaning };
+
+      if (document.getElementById('csSyncCoverCheck').checked) {
+        state.profile.callsign = callsign;
+        const serMatch = serialAndDept.match(/ISOC-[A-Z0-9-]+/i);
+        if (serMatch) {
+          state.profile.serial = serMatch[0].toUpperCase();
+          const bParts = state.profile.serial.split('-');
+          if (bParts[1] && BUREAU_INFO[bParts[1]]) {
+            state.profile.bureau = bParts[1];
+          }
+        }
+        applyCoverThemeToUI();
+      }
+
+      persistState(true);
+      closeCallsignRecordModal();
+      renderNotebook(false);
+    }
+
     function renderDossierPageHTML() {
       const p = state.profile;
       const bInfo = BUREAU_INFO[p.bureau] || BUREAU_INFO.UNASSIGNED;
       const paper = getPaperSurfaceStyle();
+      const rec = state.callsignRecord || {};
+      const hasRec = Boolean(rec.callsign && rec.meaning);
+
       const checksHtml = state.checklist.map(c => `
         <label onclick="toggleChecklistItem('${c.id}')" class="flex items-start gap-2.5 p-2 rounded ${paper.isDark ? 'hover:bg-white/5' : 'hover:bg-black/5'} transition cursor-pointer select-none">
           <span class="mt-0.5 w-4 h-4 rounded-xs border ${paper.isDark ? 'border-[#64748b]' : 'border-[#4a402e]'} flex items-center justify-center text-[10px] shrink-0 ${c.checked ? 'bg-[#182635] text-[#88c0d0]' : 'bg-transparent'}">
@@ -2191,7 +2375,7 @@
 
       return `
         <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px] leading-relaxed">
-          <div class="bg-[#101c2a] text-[#d8e1ea] px-3.5 py-2.5 rounded-xs border-b-2 border-[#88c0d0] mb-4 flex items-center justify-between">
+          <div class="bg-[#101c2a] text-[#d8e1ea] px-3.5 py-2.5 rounded-xs border-b-2 border-[#88c0d0] mb-3.5 flex items-center justify-between">
             <div>
               <div class="text-[10px] text-[#88c0d0] tracking-widest font-bold">ISOC // PERSONNEL DOSSIER</div>
               <div class="text-sm font-black text-white mt-0.5">${escapeHTML(p.callsign)}</div>
@@ -2202,10 +2386,38 @@
             </div>
           </div>
 
-          <div class="p-3 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border-l-4 border-[#88c0d0]' : (paper.isIvory ? 'bg-[#e2e8f0]/80 border-l-4 border-[#1e293b]' : 'bg-[#cfc2a3]/85 border-l-4 border-[#182635]')} mb-4 space-y-1 text-[11.5px]">
+          <div class="p-3 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border-l-4 border-[#88c0d0]' : (paper.isIvory ? 'bg-[#e2e8f0]/80 border-l-4 border-[#1e293b]' : 'bg-[#cfc2a3]/85 border-l-4 border-[#182635]')} mb-3.5 space-y-1 text-[11.5px]">
             <div><strong>소속 부서:</strong> ${escapeHTML(bInfo.label)}</div>
             <div><strong>계급 / 신체:</strong> ${escapeHTML(p.rankBlood)}</div>
             <div><strong>작전 신조:</strong> <span class="${paper.isDark ? 'text-[#88c0d0] font-bold' : 'ink-fountain'}">"${escapeHTML(p.motto)}"</span></div>
+          </div>
+
+          <!-- Dedicated First Callsign Commissioning Archive Card -->
+          <div class="p-3 rounded-xs ${paper.isDark ? 'bg-[#171510]/95 border border-[#ebcb8b]/50' : (paper.isIvory ? 'bg-[#fef9ec] border border-[#b48327]/55' : 'bg-[#d6c7a3]/95 border border-[#7c5822]/60')} mb-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2 border-b border-dashed ${paper.isDark ? 'border-[#ebcb8b]/30' : 'border-[#8a6a32]/40'} pb-1.5">
+              <span class="font-bold text-[11px] ${paper.isDark ? 'text-[#ebcb8b]' : 'ink-amber'}">[ COMMISSIONING // 최초 콜사인 수여 기록 ]</span>
+              <button type="button" onclick="openCallsignRecordModal()" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#ebcb8b] font-bold cursor-pointer">
+                ${hasRec ? '✎ 수정' : '+ 콜사인 기록'}
+              </button>
+            </div>
+            ${hasRec ? `
+              <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] pt-0.5">
+                <span class="font-black text-[12.5px] ${paper.isDark ? 'text-white' : 'text-[#1c1710]'}">${escapeHTML(rec.callsign)}</span>
+                ${rec.commissionedDate ? `<span class="text-[10px] ${paper.isDark ? 'text-[#ebcb8b]' : 'text-[#6e4b16]'}">${escapeHTML(rec.commissionedDate)}</span>` : ''}
+              </div>
+              ${(rec.serialAndDept || rec.grantor) ? `
+                <div class="text-[10.5px] ${paper.isDark ? 'text-[#9fb2c4]' : 'text-[#4d4231]'}">
+                  ${escapeHTML([rec.serialAndDept, rec.grantor].filter(Boolean).join(' | '))}
+                </div>
+              ` : ''}
+              <div class="font-hand text-[12.5px] leading-relaxed pt-1 ${paper.isDark ? 'text-[#e2e8f0]' : 'text-[#1f1a12]'} whitespace-pre-line">
+                ${escapeHTML(rec.meaning)}
+              </div>
+            ` : `
+              <div class="text-[11px] ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#59503f]'} py-1">
+                정식 임관 시 부여받은 <b>최초 콜사인, 수여 일시, 한자·외국어 중의적 의미</b>를 영구 기록해 두는 공간입니다. 우측 <b>[+ 콜사인 기록]</b>을 눌러 기입하세요.
+              </div>
+            `}
           </div>
 
           <div class="border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-2 flex items-center justify-between">
@@ -2239,17 +2451,17 @@
 
           <div class="space-y-2 mb-4">
             ${operators.map(op => `
-              <div class="p-2.5 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border-l-3 border-[#64748b]' : (paper.isIvory ? 'bg-[#e2e8f0]/75 border-l-3 border-[#475569]' : 'bg-[#d4c8aa]/80 border-l-3 border-[#4d4433]')}">
+              <div class="p-2.5 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border-l-3 border-[#88c0d0]/70' : (paper.isIvory ? 'bg-[#e2e8f0]/75 border-l-3 border-[#475569]' : 'bg-[#d4c8aa]/80 border-l-3 border-[#4d4433]')}">
                 <div class="flex justify-between text-[11px] font-bold">
-                  <span class="${op.code.includes('WANTED') || op.code.includes('KIA') ? 'ink-crimson' : (paper.isDark ? 'text-white' : 'text-[#1c1710]')}">${op.code}</span>
-                  <span class="${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#59503f]')}">${op.bureau}</span>
+                  <span class="${op.code.includes('WANTED') || op.code.includes('KIA') ? (paper.isDark ? 'text-[#f87171]' : 'ink-crimson') : (paper.isDark ? 'text-white' : 'text-[#1c1710]')}">${op.code}</span>
+                  <span class="${paper.isDark ? 'text-[#88c0d0]' : (paper.isIvory ? 'text-[#475569]' : 'text-[#59503f]')}">${op.bureau}</span>
                 </div>
                 <div class="text-[11px] ${paper.isDark ? 'text-[#cbd5e1]' : (paper.isIvory ? 'text-[#334155]' : 'text-[#3d3528]')} mt-0.5">${op.desc}</div>
               </div>
             `).join('')}
           </div>
 
-          <div class="p-3 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border border-[#475569]' : (paper.isIvory ? 'bg-[#e2e8f0]/85 border border-[#94a3b8]' : 'bg-[#cfc1a1]/90 border border-[#8a764e]')} text-[11px] leading-relaxed">
+          <div class="p-3 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border border-[#475569]' : (paper.isIvory ? 'bg-[#e8edf3] border border-[#94a3b8]' : 'bg-[#cfc1a1]/90 border border-[#8a764e]')} text-[11px] leading-relaxed">
             <div class="font-bold ${paper.isDark ? 'text-[#f87171]' : 'ink-crimson'} mb-1">[DOG-TAG &amp; CALLSIGN RULE]</div>
             임관 시 2장 1세트의 인식표를 수여받으며, 살아있는 상대에게 1장을 건네는 행위는 목숨의 절반을 맡기는 생환과 신뢰의 맹세로 존중받습니다.
           </div>
@@ -2278,49 +2490,45 @@
       showToast('발췌 텍스트가 클립보드에 복사되었습니다.');
     }
 
-    function renderEntryCardHTML(entry, darkMode = false) {
+    function renderEntryCardHTML(entry, darkMode = false, ivoryMode = false) {
       const inkKey = entry.inkColor || (entry.fountain ? 'fountain' : 'default');
-      const paperStyle = getPaperSurfaceStyle();
-      const paperIsDark = !darkMode && paperStyle.isDark;
-      const paperIsIvory = !darkMode && paperStyle.isIvory;
-      const useLightText = darkMode || paperIsDark;
       const inkMap = {
-        default: useLightText ? 'text-[#e2e8f0]' : 'text-[#1c1710]',
-        fountain: useLightText ? 'text-[#88c0d0] font-semibold' : 'ink-fountain',
-        crimson: useLightText ? 'text-[#f87171] font-semibold' : 'ink-crimson',
-        olive: useLightText ? 'text-[#a3be8c] font-semibold' : 'ink-olive',
-        amber: useLightText ? 'text-[#ebcb8b] font-semibold' : 'ink-amber'
+        default: darkMode ? 'text-[#d8e1ea]' : 'text-[#1c1710]',
+        fountain: darkMode ? 'text-[#88c0d0] font-semibold' : 'ink-fountain',
+        crimson: darkMode ? 'text-[#e06c75] font-semibold' : 'ink-crimson',
+        olive: darkMode ? 'text-[#a3be8c] font-semibold' : 'ink-olive',
+        amber: darkMode ? 'text-[#ebcb8b] font-semibold' : 'ink-amber'
       };
       const bodyCls = inkMap[inkKey] || inkMap.default;
 
       return `
-        <article class="p-3.5 rounded-lg ${darkMode ? 'bg-[#101a27] border border-[#263b52]' : (paperIsDark ? 'bg-[#131b24]/90 border-l-3 border-[#88c0d0]' : (paperIsIvory ? 'bg-[#e2e8f0]/80 border-l-3 border-[#475569]' : 'bg-[#d4c8aa]/85 border-l-3 border-[#4d4433]'))} relative group">
+        <article class="p-3.5 rounded-lg ${darkMode ? 'bg-[#131b24]/90 border border-[#334155]' : (ivoryMode ? 'bg-[#e2e8f0]/75 border-l-3 border-[#475569]' : 'bg-[#d4c8aa]/85 border-l-3 border-[#4d4433]')} relative group">
           <div class="flex items-start justify-between gap-2 mb-1.5">
-            <div class="font-bold text-[11.5px] ${useLightText ? 'text-[#88c0d0]' : 'text-[#1f1a12]'}">${escapeHTML(entry.header)}</div>
+            <div class="font-bold text-[11.5px] ${darkMode ? 'text-[#88c0d0]' : 'text-[#1f1a12]'}">${escapeHTML(entry.header)}</div>
             <div class="flex items-center gap-1 opacity-90 sm:opacity-80 group-hover:opacity-100 shrink-0">
-              <button type="button" onclick="openExcerptStudioWithEntry('${entry.id}')" title="발췌 카드 스튜디오 (이미지 저장)" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#ebcb8b] font-bold cursor-pointer">
+              <button type="button" onclick="openExcerptStudioWithEntry('${entry.id}')" title="발췌 카드 스튜디오 (이미지 저장)" class="text-[10px] px-2 py-0.5 rounded ${darkMode ? 'bg-[#2b2419] text-[#ebcb8b]' : 'bg-[#182635] text-[#ebcb8b]'} font-bold cursor-pointer">
                 <i class="fa-solid fa-quote-left mr-0.5"></i>카드화
               </button>
-              <button type="button" onclick="copyEntryText('${entry.id}')" title="발췌 복사" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#1a2b3d] text-[#88c0d0]' : (paperIsIvory ? 'bg-[#cbd5e1] text-[#1e293b]' : 'bg-[#bfb191] text-[#1f1b15]')} cursor-pointer">
+              <button type="button" onclick="copyEntryText('${entry.id}')" title="발췌 복사" class="text-[10px] px-1.5 py-0.5 rounded ${darkMode ? 'bg-[#1a2b3d] text-[#88c0d0]' : (ivoryMode ? 'bg-[#cbd5e1] text-[#0f172a]' : 'bg-[#bfb191] text-[#1f1b15]')} cursor-pointer">
                 <i class="fa-regular fa-copy"></i>
               </button>
-              <button type="button" onclick="openEditEntryModal('${entry.id}')" title="수정" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#1a2b3d] text-white' : (paperIsIvory ? 'bg-[#cbd5e1] text-[#1e293b]' : 'bg-[#bfb191] text-[#1f1b15]')} cursor-pointer">
+              <button type="button" onclick="openEditEntryModal('${entry.id}')" title="수정" class="text-[10px] px-1.5 py-0.5 rounded ${darkMode ? 'bg-[#1a2b3d] text-white' : (ivoryMode ? 'bg-[#cbd5e1] text-[#0f172a]' : 'bg-[#bfb191] text-[#1f1b15]')} cursor-pointer">
                 <i class="fa-solid fa-pen"></i>
               </button>
-              <button type="button" onclick="deleteEntry('${entry.id}')" title="삭제" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#361b20] text-[#e06c75]' : (paperIsIvory ? 'bg-[#fecaca] text-[#991b1b]' : 'bg-[#c9a99f] text-[#4a1610]')} cursor-pointer">
+              <button type="button" onclick="deleteEntry('${entry.id}')" title="삭제" class="text-[10px] px-1.5 py-0.5 rounded ${darkMode ? 'bg-[#361b20] text-[#e06c75]' : (ivoryMode ? 'bg-[#fecaca] text-[#7f1d1d]' : 'bg-[#c9a99f] text-[#4a1610]')} cursor-pointer">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </div>
           </div>
           ${entry.photo ? `
-            <div class="my-2 rounded-md overflow-hidden border ${useLightText ? 'border-white/15 bg-black/40' : (paperIsIvory ? 'border-slate-300 bg-slate-200/50' : 'border-[#7a6d54]/50 bg-[#bfb191]/30')}">
+            <div class="my-2 rounded-md overflow-hidden border ${darkMode ? 'border-white/15 bg-black/40' : (ivoryMode ? 'border-[#94a3b8]/50 bg-[#cbd5e1]/30' : 'border-[#7a6d54]/50 bg-[#bfb191]/30')}">
               <img src="${entry.photo}" alt="Attached Record Photo" class="w-full max-h-48 object-contain block mx-auto" />
             </div>
           ` : ''}
-          <div class="${bodyCls} text-[12.5px] leading-[1.75] whitespace-pre-line">${formatRichArchiveBody(entry.body, useLightText)}</div>
+          <div class="${bodyCls} text-[12.5px] leading-[1.75] whitespace-pre-line">${formatRichArchiveBody(entry.body, darkMode)}</div>
           ${entry.quote ? `
-            <div class="mt-2 pt-1.5 border-t border-dashed ${useLightText ? 'border-white/15 text-[#ebcb8b]' : (paperIsIvory ? 'border-slate-400/60 ink-crimson' : 'border-[#7a6d54]/60 ink-crimson')} font-hand text-[12px] italic">
-              ${renderSafeRichHTML(entry.quote)}
+            <div class="mt-2 pt-1.5 border-t border-dashed ${darkMode ? 'border-white/15 text-[#ebcb8b]' : (ivoryMode ? 'border-[#94a3b8]/70 ink-crimson' : 'border-[#7a6d54]/60 ink-crimson')} font-hand text-[12px] italic">
+              ${renderSafeRichHTML(entry.quote, !darkMode)}
             </div>
           ` : ''}
         </article>
@@ -2330,11 +2538,11 @@
     function renderJournalPageHTML(entries, pageNum) {
       const paper = getPaperSurfaceStyle();
       const listHtml = entries.length === 0
-        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#635846]'} text-xs italic">일치하는 작전 일지가 없습니다.</div>`
-        : entries.map(e => renderEntryCardHTML(e, false)).join('');
+        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#635846]')} text-xs italic">일치하는 작전 일지가 없습니다.</div>`
+        : entries.map(e => renderEntryCardHTML(e, paper.isDark, paper.isIvory)).join('');
       return `
         <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
-          <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : 'border-[#6b5d3f]'} pb-2 mb-3">
+          <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-3">
             <span class="font-bold">[ SEITE ${String(pageNum).padStart(2, '0')} · FELDLOG ]</span>
             <button type="button" onclick="openIngestModal('journal')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 로그 자동요약</button>
           </div>
@@ -2346,11 +2554,11 @@
     function renderMemoPageHTML(memos) {
       const paper = getPaperSurfaceStyle();
       const listHtml = memos.length === 0
-        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#635846]'} text-xs italic">기록된 전술 메모가 없습니다.</div>`
-        : memos.map(e => renderEntryCardHTML(e, false)).join('');
+        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#635846]')} text-xs italic">기록된 전술 메모가 없습니다.</div>`
+        : memos.map(e => renderEntryCardHTML(e, paper.isDark, paper.isIvory)).join('');
       return `
         <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
-          <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : 'border-[#6b5d3f]'} pb-2 mb-3">
+          <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-3">
             <span class="font-bold">[ SEITE 04 · TACTICAL MEMO ]</span>
             <button type="button" onclick="openIngestModal('memo')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 메모 기입</button>
           </div>
@@ -2362,19 +2570,19 @@
     function renderExcerptPageHTML(excerpts) {
       const paper = getPaperSurfaceStyle();
       const listHtml = excerpts.length === 0
-        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#635846]'} text-xs italic">발췌된 명대사/별지가 없습니다.<br/>상단 <b>[+ 장문 발췌 스튜디오]</b>로 채팅 로그를 통째로 발췌해 보세요.</div>`
-        : excerpts.map(e => renderEntryCardHTML(e, false)).join('');
+        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#635846]')} text-xs italic">발췌된 명대사/별지가 없습니다.<br/>상단 <b>[+ 장문 발췌 스튜디오]</b>로 채팅 로그를 통째로 발췌해 보세요.</div>`
+        : excerpts.map(e => renderEntryCardHTML(e, paper.isDark, paper.isIvory)).join('');
       return `
         <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
-          <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-dashed ${paper.isDark ? 'border-[#475569]' : 'border-[#6b5d3f]'} pb-2 mb-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-2.5">
             <span class="font-bold">[ 03. EXCERPT &amp; ZETTEL · 발췌기 ]</span>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="openExcerptStudioEmpty()" class="text-[10px] px-2.5 py-1 rounded bg-[#182635] text-[#ebcb8b] font-bold cursor-pointer">+ 장문 발췌 스튜디오</button>
               <button type="button" onclick="openIngestModal('excerpt')" class="text-[10px] px-2 py-1 rounded bg-[#5a221b] text-[#f5ece6] font-bold cursor-pointer">+ 로그 붙여넣기</button>
             </div>
           </div>
-          <div class="text-[10.5px] ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#59503f]'} mb-3 leading-relaxed">
-            AI 채팅의 지문과 대사를 자르지 않고 한 페이지 분량으로 보존합니다. 각 카드의 <b>[카드화]</b>를 누르면 고해상도 PNG 발췌 이미지로 저장할 수 있습니다.
+          <div class="text-[10.5px] ${paper.isDark ? 'text-[#cbd5e1]' : (paper.isIvory ? 'text-[#475569]' : 'text-[#59503f]')} mb-3 leading-relaxed">
+            AI 채팅의 지문과 대사를 자르지 않고 한 페이지 분량으로 보존합니다. 각 카드의 <b>[카드화]</b>를 누르면 ISOC 기밀 발췌 PNG 이미지로 저장할 수 있습니다.
           </div>
           <div class="space-y-3.5">${listHtml}</div>
         </div>
@@ -2604,15 +2812,17 @@
           return `
             <div class="rounded-xl border ${isOpen ? 'border-[#f87171]/70 bg-[#101620]' : 'border-[#25394f] bg-[#0d1621] hover:border-[#f87171]/45'} transition overflow-hidden">
               <div onclick="toggleEvalAccordion('${ev.id}')" role="button" tabindex="0"
-                class="px-3.5 py-3 flex items-center justify-between gap-2 cursor-pointer select-none">
-                <div class="flex flex-wrap items-center gap-2 min-w-0">
-                  <span class="px-2 py-0.5 rounded bg-[#2b1218] border border-[#f87171]/50 text-[#f87171] text-[10px] font-bold shrink-0">
-                    EVAL #${String(list.length - idx).padStart(2, '0')}
-                  </span>
-                  <span class="font-bold text-xs text-white break-words">${escapeHTML(ev.title)}</span>
-                  ${ev.badge ? `<span class="text-[10px] px-2 py-0.5 rounded bg-[#111827] text-[#4ade80] break-words">${escapeHTML(ev.badge)}</span>` : ''}
+                class="px-3.5 py-3 flex items-start justify-between gap-2 cursor-pointer select-none">
+                <div class="flex flex-col gap-1 min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded bg-[#2b1218] border border-[#f87171]/50 text-[#f87171] text-[10px] font-bold shrink-0">
+                      EVAL #${String(list.length - idx).padStart(2, '0')}
+                    </span>
+                    ${ev.badge ? `<span class="text-[10px] px-2 py-0.5 rounded bg-[#111827] text-[#4ade80] break-words">${escapeHTML(ev.badge)}</span>` : ''}
+                  </div>
+                  <div class="font-bold text-xs text-white leading-snug break-words">${escapeHTML(ev.title)}</div>
                 </div>
-                <div class="flex items-center gap-1.5 shrink-0">
+                <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
                   <button type="button" onclick="openEditEvalModal(event, '${ev.id}')" title="수정" class="px-2 py-1 rounded bg-[#162536] hover:bg-[#223952] text-[10px] text-[#88c0d0] cursor-pointer">
                     <i class="fa-solid fa-pen"></i>
                   </button>
@@ -2625,7 +2835,7 @@
 
               ${isOpen ? `
                 <div class="p-3 border-t border-[#1e2d3d] bg-[#070b11] overflow-x-auto">
-                  ${renderSafeRichHTML(ev.html)}
+                  ${renderSafeRichHTML(ev.html, false)}
                 </div>
               ` : ''}
             </div>
@@ -2700,11 +2910,12 @@
     function autoParseEvalMetaFromHtml(rawHtml) {
       if (!rawHtml || !rawHtml.trim()) return;
       try {
-        const strippedRaw = String(rawHtml)
+        const unwrapped = unwrapCodeFences(rawHtml);
+        const strippedRaw = String(unwrapped)
           .replace(/<br\s*\/?>/gi, ' ')
           .replace(/<[^>]*>/g, ' ');
         const doc = new DOMParser().parseFromString(strippedRaw, 'text/html');
-        const txt = (doc.body.textContent || strippedRaw)
+        const txt = decodeHtmlEntities(doc.body.textContent || strippedRaw)
           .replace(/\s+/g, ' ')
           .trim();
 
@@ -2753,7 +2964,7 @@
       const editId = document.getElementById('evalEditId').value.trim();
       const title = document.getElementById('evalTitleInput').value.trim();
       const badge = document.getElementById('evalBadgeInput').value.trim();
-      const html = document.getElementById('evalHtmlInput').value.trim();
+      const html = unwrapCodeFences(document.getElementById('evalHtmlInput').value.trim());
       if (!title || !html) return;
 
       if (!Array.isArray(state.evaluations)) state.evaluations = [];
@@ -2983,7 +3194,7 @@
     }
 
     /* =========================================================================
-       LOG / HTML AUTO-SUMMARIZER & ENTRY CRUD
+       LOG / HTML INTELLIGENT SUMMARIZER & ENTRY CRUD
     ========================================================================= */
     function openIngestModal(defaultSection = 'journal') {
       document.getElementById('ingestModalTitle').textContent = '로그 · HTML 자동 요약 및 기록 기입';
@@ -3052,7 +3263,19 @@
         }
       } catch (e) {}
       document.getElementById('ingestRawInput').focus();
-      showToast('입력란에 Ctrl+V 로 붙여넣은 뒤 [자동 요약]을 눌러주세요.');
+      showToast('입력란에 Ctrl+V 로 붙여넣은 뒤 [핵심 사건·대사 요약]을 눌러주세요.');
+    }
+
+    function extractTimestampFromText(plain) {
+      const tsMatch = plain.match(/CURRENT\s*TIMESTAMP\s*[:：]\s*(20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?:\s*\/\/\s*\d{1,2}:\d{2}|\s+\d{1,2}:\d{2})?)/i)
+        || plain.match(/평가\s*일시\s*[:：]\s*(20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?:\s+\d{1,2}:\d{2})?)/i)
+        || plain.match(/DIRECTIVE\s*#(\d{2})-(\d{2})(\d{2})/i)
+        || plain.match(/(20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?:\s*\/\/\s*\d{1,2}:\d{2}|\s+\d{1,2}:\d{2})?)/);
+      if (!tsMatch) return '';
+      if (tsMatch[3] && !tsMatch[1].startsWith('20')) {
+        return `20${tsMatch[1]}.${tsMatch[2]}.${tsMatch[3]}`;
+      }
+      return tsMatch[1].trim();
     }
 
     function runAutoSummarize() {
@@ -3063,125 +3286,122 @@
         return;
       }
 
-      const raw = unwrapCodeFences(rawInput);
-      const isHtmlInput = /<\/?[a-z][\s\S]*>/i.test(raw);
-      const doc = new DOMParser().parseFromString(raw, 'text/html');
-      doc.querySelectorAll('script, style').forEach(el => el.remove());
-
-      const plain = decodeHtmlEntities(doc.body.textContent || raw)
-        .replace(/\u00a0/g, ' ')
+      const unwrapped = unwrapCodeFences(rawInput);
+      const doc = new DOMParser().parseFromString(unwrapped, 'text/html');
+      const plain = decodeHtmlEntities(doc.body.textContent || unwrapped)
         .replace(/\r\n/g, '\n')
+        .replace(/[ \t]+/g, ' ')
         .trim();
-      const today = new Date().toISOString().slice(0, 10);
 
-      // Detect timestamp or directive date (e.g., #24-1115, 2024.11.15 // 01:14, 2026-12-06)
-      const tsMatch = plain.match(/(?:CURRENT\s*TIMESTAMP|평가\s*일시|기록\s*일시|일시)\s*[:：]\s*([0-9]{4}[-./][0-9]{1,2}[-./][0-9]{1,2}(?:\s*(?:\/\/)?\s*[0-9]{1,2}:[0-9]{2})?)/i)
-        || plain.match(/(20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?:\s*(?:\/\/)?\s*\d{1,2}:\d{2})?)/);
-      const directiveDateMatch = plain.match(/DIRECTIVE\s*#(\d{2})[-.](\d{2})(\d{2})/i);
-      const detectedDate = tsMatch
-        ? tsMatch[1].replace(/\s+/g, ' ').trim()
-        : (directiveDateMatch ? `20${directiveDateMatch[1]}.${directiveDateMatch[2]}.${directiveDateMatch[3]}` : today);
+      const detectedTs = extractTimestampFromText(plain) || new Date().toISOString().slice(0, 10);
 
-      // Extract quotes cleanly
-      const quoteMatches = (plain.match(/["“]([^"”\n]{4,180})["”]/g) || [])
-        .filter(q => !/background-color|font-family|border|padding/i.test(q));
-      const quotes = Array.from(new Set(quoteMatches)).slice(0, 3);
+      // Extract quoted dialogue
+      const quoteMatches = plain.match(/["“]([^"”\n]{4,180})["”]/g) || [];
+      const bracketQuotes = plain.match(/「([^」\n]{4,180})」/g) || [];
+      const allQuotes = [...quoteMatches, ...bracketQuotes].slice(0, 3);
 
-      // If destination is Excerpt, keep full text with unwrapped HTML intact
+      // If destination is Excerpt, keep full clean narrative & unwrapped HTML intact
       if (targetSec === 'excerpt') {
-        const titleGuess = plain.split('\n').map(l => l.trim()).find(l => l.length > 3 && !/^ISOC\s*\/\//i.test(l)) || '장면 발췌';
-        document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${titleGuess.slice(0, 36)}`;
-        document.getElementById('ingestSummaryOut').value = raw;
-        document.getElementById('ingestQuoteOut').value = quotes.join('\n');
-        showToast('발췌 탭용으로 원문과 HTML 서식을 손실 없이 보존했습니다.');
+        if (!document.getElementById('ingestHeaderOut').value.trim()) {
+          const callMatch = plain.match(/ASSIGNED\s*CALLSIGN\s*[:：]\s*([A-Z0-9가-힣\s()/-]+?)(?=\s*(?:—|DIRECT|ISSUED|$))/i);
+          const titleHint = callMatch ? `콜사인 ${callMatch[1].trim()} 임관 및 장면 발췌` : '장면 원문 발췌';
+          document.getElementById('ingestHeaderOut').value = `${detectedTs} // ${titleHint}`;
+        }
+        document.getElementById('ingestSummaryOut').value = unwrapped;
+        document.getElementById('ingestQuoteOut').value = allQuotes.join('\n');
+        showToast('발췌 탭용으로 장문 원문과 HTML 서식을 손실 없이 보존했습니다.');
         return;
       }
 
-      // Case 1: Official Commissioning Order / Directive HTML
-      if (/COMMISSIONING\s*ORDER|ASSIGNED\s*CALLSIGN|SERIAL\s*ID\s*:/i.test(plain)) {
-        const callMatch = plain.match(/ASSIGNED\s*CALLSIGN\s*[:：]\s*([^\n]+?)(?=\s*(?:DIRECT\s*SUPERVISOR|ISSUED\s*GEAR|$))/i);
-        const rankMatch = plain.match(/RANK\s*(?:&|&amp;)?\s*ROLE\s*[:：]\s*([^\n]+?)(?=\s*(?:ASSIGNED\s*CALLSIGN|$))/i);
-        const serialMatch = plain.match(/SERIAL\s*ID\s*[:：]\s*([^\n]+?)(?=\s*(?:RANK|$))/i);
-        const supMatch = plain.match(/DIRECT\s*SUPERVISOR\s*[:：]\s*([^\n|]+)/i);
-        const gearMatch = plain.match(/ISSUED\s*GEAR\s*[:：]\s*([^\n]+)/i);
-
-        const callStr = callMatch ? callMatch[1].trim() : '정식 콜사인 부여';
-        document.getElementById('ingestHeaderOut').value = `${detectedDate} // 임관 명령서 (${callStr.slice(0, 26)})`;
+      // Case A: ISOC Official Commissioning Order
+      if (/COMMISSIONING\s*ORDER|ASSIGNED\s*CALLSIGN/i.test(plain)) {
+        const serialM = plain.match(/SERIAL\s*ID\s*[:：]\s*([^\n]+?)(?=\s*(?:RANK|$))/i);
+        const rankM = plain.match(/RANK\s*(?:&|&amp;)?\s*ROLE\s*[:：]\s*([^\n]+?)(?=\s*(?:ASSIGNED|$))/i);
+        const callM = plain.match(/ASSIGNED\s*CALLSIGN\s*[:：]\s*([^\n]+?)(?=\s*(?:DIRECT|ISSUED|$))/i);
+        const supM = plain.match(/DIRECT\s*SUPERVISOR\s*[:：]\s*([^\n|]+)/i);
+        const gearM = plain.match(/ISSUED\s*GEAR\s*[:：]\s*([^\n]+)/i);
 
         const lines = [];
-        if (serialMatch) lines.push(`• [군번 갱신] ${serialMatch[1].trim()}`);
-        if (rankMatch) lines.push(`• [계급·보직] ${rankMatch[1].trim()}`);
-        if (callMatch) lines.push(`• [부여 콜사인] ${callStr}`);
-        if (supMatch) lines.push(`• [직속 상관] ${supMatch[1].trim()}`);
-        if (gearMatch) lines.push(`• [지급 장비] ${gearMatch[1].trim()}`);
+        if (callM) lines.push(`• 부여 콜사인: ${callM[1].trim()}`);
+        if (serialM) lines.push(`• 정식 군번: ${serialM[1].trim()}`);
+        if (rankM) lines.push(`• 임관 계급/보직: ${rankM[1].trim()}`);
+        if (supM) lines.push(`• 직속 상관: ${supM[1].trim()}`);
+        if (gearM) lines.push(`• 지급 장비: ${gearM[1].trim()}`);
 
-        document.getElementById('ingestSummaryOut').value = lines.join('\n');
-        document.getElementById('ingestQuoteOut').value = quotes.join('\n');
-        showToast('ISOC 정식 임관 명령서 핵심 항목을 정리했습니다.');
+        if (!document.getElementById('ingestHeaderOut').value.trim()) {
+          const shortCall = callM ? callM[1].split(/[—–-]/)[0].trim() : '정식 임관';
+          document.getElementById('ingestHeaderOut').value = `${detectedTs} // 정식 임관 및 콜사인 [${shortCall}] 부여`;
+        }
+        document.getElementById('ingestSummaryOut').value = lines.join('\n') || plain;
+        document.getElementById('ingestQuoteOut').value = allQuotes.join('\n');
+        showToast('임관 명령서 핵심 항목을 깔끔하게 추출했습니다.');
         return;
       }
 
-      // Case 2: ISOC Tactical Summary Dossier (!요약, !노트 등)
-      if (isHtmlInput && /(?:MISSION\s*&\s*NARRATIVE|CHRONOLOGICAL\s*OPERATION|현재\s*위치\s*:|■\s*Phase)/i.test(plain)) {
-        const structuredLines = [];
-        const locMatch = plain.match(/현재\s*위치\s*[:：]\s*([^\n]+?)(?=\s*(?:신분\s*상태|당면\s*일정|$))/);
-        const statusMatch = plain.match(/신분\s*상태\s*[:：]\s*([^\n]+?)(?=\s*(?:당면\s*일정|\[01\.|$))/);
-        const schedMatch = plain.match(/당면\s*일정\s*[:：]\s*([^\n]+?)(?=\s*(?:\[01\.|■|$))/);
+      // Case B: ISOC Chronicle / !요약 HTML Dossier
+      const hasPhases = /■\s*Phase\s*\d/i.test(plain) || /현재\s*위치\s*[:：]/.test(plain);
+      if (hasPhases) {
+        const locM = plain.match(/현재\s*위치\s*[:：]\s*([^\n]+?)(?=\s*(?:신분\s*상태|당면\s*일정|\[01|$))/);
+        const statM = plain.match(/신분\s*상태\s*[:：]\s*([^\n]+?)(?=\s*(?:당면\s*일정|\[01|$))/);
+        const schedM = plain.match(/당면\s*일정\s*[:：]\s*([^\n]+?)(?=\s*(?:\[01|■|$))/);
 
-        if (locMatch) structuredLines.push(`• [위치] ${locMatch[1].trim()}`);
-        if (statusMatch) structuredLines.push(`• [상태] ${statusMatch[1].trim()}`);
-        if (schedMatch) structuredLines.push(`• [일정] ${schedMatch[1].trim()}`);
+        const summaryLines = [];
+        if (locM) summaryLines.push(`• 현재 위치: ${locM[1].trim()}`);
+        if (statM) summaryLines.push(`• 신분 상태: ${statM[1].trim()}`);
+        if (schedM) summaryLines.push(`• 당면 일정: ${schedM[1].trim()}`);
 
-        const blockEls = Array.from(doc.body.querySelectorAll('div, p, li')).filter(el => {
-          const t = (el.textContent || '').trim();
-          return /^(?:■|●|▶)/.test(t) && el.children.length <= 5 && t.length <= 420;
-        });
+        const phaseRegex = /■\s*(Phase\s*\d+[^■\n]*)/gi;
+        let m;
+        const phaseHeaders = [];
+        while ((m = phaseRegex.exec(plain)) !== null) {
+          phaseHeaders.push({ title: m[1].trim(), idx: m.index + m[0].length });
+        }
+        for (let i = 0; i < phaseHeaders.length; i++) {
+          const start = phaseHeaders[i].idx;
+          const end = (i + 1 < phaseHeaders.length) ? phaseHeaders[i + 1].idx - phaseHeaders[i + 1].title.length - 3 : plain.indexOf('[02.');
+          const sliceEnd = end > start ? end : plain.length;
+          const chunk = plain.slice(start, sliceEnd).trim();
+          const firstSentence = (chunk.split(/(?<=[.다])\s+/)[0] || chunk).slice(0, 110);
+          summaryLines.push(`• [${phaseHeaders[i].title}] ${firstSentence}`);
+        }
 
-        const seen = new Set();
-        blockEls.forEach(el => {
-          const cleanBlock = decodeHtmlEntities(el.textContent || '').replace(/\s+/g, ' ').trim();
-          if (cleanBlock && !seen.has(cleanBlock)) {
-            seen.add(cleanBlock);
-            structuredLines.push(cleanBlock);
+        if (!document.getElementById('ingestHeaderOut').value.trim()) {
+          const locShort = locM ? locM[1].split('—')[0].trim().slice(0, 26) : '작전 경과 요약';
+          document.getElementById('ingestHeaderOut').value = `${detectedTs} // ${locShort}`;
+        }
+        document.getElementById('ingestSummaryOut').value = summaryLines.join('\n');
+        document.getElementById('ingestQuoteOut').value = allQuotes.join('\n');
+        showToast('전황 요약 도시에의 일시·위치·Phase 흐름을 정리했습니다.');
+        return;
+      }
+
+      // Case C: General RP Chat Log
+      const cleanLines = plain
+        .split('\n')
+        .map(l => l.replace(/^\*+|\*+$/g, '').trim())
+        .filter(l => l.length >= 10 && !/^\[?ISOC/i.test(l) && !/^[A-Za-z0-9\s.,'"!?|()-]+$/.test(l));
+
+      const distilled = [];
+      for (const line of cleanLines) {
+        if (/^["“]/.test(line)) continue;
+        const sentences = line.split(/(?<=[.!?다요])\s+/).filter(s => s.trim().length >= 10);
+        for (const s of sentences) {
+          const cleanS = s.replace(/^\*+|\*+$/g, '').trim();
+          if (cleanS && !/^["“]/.test(cleanS)) {
+            distilled.push(`• ${cleanS}`);
+            if (distilled.length >= 4) break;
           }
-        });
-
-        const headerTopic = locMatch ? locMatch[1].trim().slice(0, 30) : '작전 및 전황 브리핑 요약';
-        document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${headerTopic}`;
-        document.getElementById('ingestSummaryOut').value = structuredLines.join('\n');
-        document.getElementById('ingestQuoteOut').value = quotes.join('\n');
-        showToast('ISOC 전황 요약 도시에의 핵심 항목을 깔끔하게 추출했습니다.');
-        return;
+        }
+        if (distilled.length >= 4) break;
       }
 
-      // Case 3: General RP Chat Log (Separate narration/events vs dialogue cleanly)
-      const cleanedNarrative = plain
-        .replace(/\[ISOC[^\]]*\]/g, '')
-        .replace(/\*([^*]+)\*/g, '$1')
-        .replace(/["“][^"”\n]+["”]/g, ' ')
-        .replace(/\([^()]{35,}\)/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      const narrativeSentences = cleanedNarrative
-        .split(/(?<=[.!?다요])\s+/)
-        .map(s => s.trim())
-        .filter(s => s.length >= 12 && !/^[A-Za-z0-9\s|,.;:'"()-]+$/.test(s));
-
-      const uniqueNarration = Array.from(new Set(narrativeSentences)).slice(0, 4);
-      const summaryLines = uniqueNarration.map(s => `• ${s}`);
-
-      if (quotes.length > 0) {
-        summaryLines.push(`• [핵심 교신·대사] ${quotes[0]}`);
+      if (!document.getElementById('ingestHeaderOut').value.trim()) {
+        const topic = (distilled[0] || '작전 및 교신 기록').replace(/^•\s*/, '').slice(0, 32);
+        document.getElementById('ingestHeaderOut').value = `${detectedTs} // ${topic}`;
       }
-
-      const titleTopic = uniqueNarration[0]
-        ? uniqueNarration[0].replace(/^(?:아이기스가|모크가|살브가)\s*/, '').slice(0, 32)
-        : '작전 기록 요약';
-      document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${titleTopic}`;
-      document.getElementById('ingestSummaryOut').value = summaryLines.length > 0 ? summaryLines.join('\n') : plain.slice(0, 400);
-      document.getElementById('ingestQuoteOut').value = quotes.join('\n');
-      showToast('대화 로그의 핵심 사건과 대사를 구분하여 요약했습니다.');
+      document.getElementById('ingestSummaryOut').value = distilled.length > 0 ? distilled.join('\n') : plain.slice(0, 420);
+      document.getElementById('ingestQuoteOut').value = allQuotes.join('\n');
+      showToast('핵심 서사와 대사를 분리하여 깔끔하게 정리했습니다.');
     }
 
     function saveIngestedEntry() {
@@ -3189,7 +3409,7 @@
       const section = document.getElementById('ingestTargetSection').value;
       const inkColor = document.getElementById('ingestInkColor').value;
       const header = document.getElementById('ingestHeaderOut').value.trim() || `${new Date().toISOString().slice(0, 10)} // FIELD LOG`;
-      const body = document.getElementById('ingestSummaryOut').value.trim();
+      const body = unwrapCodeFences(document.getElementById('ingestSummaryOut').value.trim());
       const quote = document.getElementById('ingestQuoteOut').value.trim();
 
       if (!body) {
@@ -3229,11 +3449,11 @@
     }
 
     /* =========================================================================
-       AI CHAT EXCERPT STUDIO
+       ISOC EXCERPT STUDIO
     ========================================================================= */
     function openExcerptStudioEmpty() {
-      document.getElementById('exStudioTitle').value = 'NEW EXCERPT // 장면 발췌';
-      document.getElementById('exStudioSub').value = `${state.profile.callsign} · ${new Date().toISOString().slice(0, 10)}`;
+      document.getElementById('exStudioTitle').value = '';
+      document.getElementById('exStudioSub').value = `${state.profile.callsign} // ISOC ARCHIVE`;
       document.getElementById('exStudioBody').value = '';
       document.getElementById('exStudioTheme').value = 'tactical';
       document.getElementById('exStudioFont').value = 'serif';
@@ -3246,9 +3466,10 @@
       if (!entry) return;
       document.getElementById('exStudioTitle').value = entry.header;
       document.getElementById('exStudioSub').value = `${state.profile.callsign} // ISOC ARCHIVE`;
-      document.getElementById('exStudioBody').value = entry.body + (entry.quote ? `\n\n${entry.quote}` : '');
+      document.getElementById('exStudioBody').value = unwrapCodeFences(entry.body) + (entry.quote ? `\n\n${entry.quote}` : '');
       document.getElementById('exStudioTheme').value = 'tactical';
       document.getElementById('exStudioFont').value = 'serif';
+      autoDetectExcerptMeta(document.getElementById('exStudioBody').value);
       renderExcerptStudioPreview();
       document.getElementById('excerptStudioModal').classList.remove('hidden');
     }
@@ -3272,70 +3493,92 @@
       showToast('입력란에 Ctrl+V 로 붙여넣어 주세요.');
     }
 
-    function handleExcerptStudioBodyInput() {
-      const raw = document.getElementById('exStudioBody').value.trim();
-      if (raw) {
-        const unwrapped = unwrapCodeFences(raw);
-        const doc = new DOMParser().parseFromString(unwrapped, 'text/html');
-        const plain = decodeHtmlEntities(doc.body.textContent || unwrapped);
+    function autoDetectExcerptMeta(rawBody) {
+      if (!rawBody || !rawBody.trim()) return;
+      const unwrapped = unwrapCodeFences(rawBody);
+      const doc = new DOMParser().parseFromString(unwrapped, 'text/html');
+      const plain = decodeHtmlEntities(doc.body.textContent || unwrapped).replace(/\s+/g, ' ').trim();
 
-        const tsMatch = plain.match(/(?:CURRENT\s*TIMESTAMP|평가\s*일시|기록\s*일시)\s*[:：]\s*([0-9]{4}[-./][0-9]{1,2}[-./][0-9]{1,2}(?:\s*(?:\/\/)?\s*[0-9]{1,2}:[0-9]{2})?)/i)
-          || plain.match(/(20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?:\s*(?:\/\/)?\s*\d{1,2}:\d{2})?)/);
-        const directiveDateMatch = plain.match(/DIRECTIVE\s*#(\d{2})[-.](\d{2})(\d{2})/i);
-        const foundDate = tsMatch
-          ? tsMatch[1].replace(/\s+/g, ' ').trim()
-          : (directiveDateMatch ? `20${directiveDateMatch[1]}.${directiveDateMatch[2]}.${directiveDateMatch[3]}` : '');
-
-        const callMatch = plain.match(/ASSIGNED\s*CALLSIGN\s*[:：]\s*([^\n—(]+)/i);
-        const curTitle = document.getElementById('exStudioTitle').value.trim();
-        if (foundDate && (!curTitle || curTitle.startsWith('NEW EXCERPT') || curTitle.includes('FIELD LOG'))) {
-          const topic = callMatch ? `COMMISSIONING // ${callMatch[1].trim()}` : 'CLASSIFIED LOG EXCERPT';
-          document.getElementById('exStudioTitle').value = `${foundDate} // ${topic}`;
-        }
-        if (foundDate) {
-          document.getElementById('exStudioSub').value = `${state.profile.callsign} · ${foundDate}`;
-        }
+      const detectedTs = extractTimestampFromText(plain);
+      const titleInput = document.getElementById('exStudioTitle');
+      if (titleInput && (!titleInput.value.trim() || /^\d{4}-\d{2}-\d{2}\s*\/\/\s*FIELD LOG$/i.test(titleInput.value.trim()))) {
+        const callM = plain.match(/ASSIGNED\s*CALLSIGN\s*[:：]\s*([A-Z0-9가-힣\s()/-]+?)(?=\s*(?:—|DIRECT|ISSUED|$))/i);
+        const headerM = plain.match(/\[ISOC[^\]]+\]/i);
+        const label = callM
+          ? `COMMISSIONING // ${callM[1].trim()}`
+          : (headerM ? headerM[0] : 'ISOC FIELD EXCERPT');
+        titleInput.value = detectedTs ? `${detectedTs} // ${label}` : label;
       }
+
+      const subInput = document.getElementById('exStudioSub');
+      const serialM = plain.match(/ISOC-[A-Z0-9-]+/i);
+      if (subInput && serialM) {
+        subInput.value = `${state.profile.callsign} · ${serialM[0].toUpperCase()}`;
+      }
+    }
+
+    function handleExcerptStudioBodyInput() {
+      autoDetectExcerptMeta(document.getElementById('exStudioBody').value);
       renderExcerptStudioPreview();
     }
 
+    function getExcerptThemePalette(themeKey) {
+      return {
+        tactical: {
+          bg: '#08101a', panelBg: '#0e1926', border: '#4c79a6', accent: '#88c0d0',
+          ember: '#ebcb8b', title: '#ffffff', sub: '#88c0d0', text: '#d8e1ea',
+          italicText: '#9fb5c9', quoteText: '#88c0d0', dark: true, badge: 'ZERO-SECTOR // CLASSIFIED'
+        },
+        isob: {
+          bg: '#120a0d', panelBg: '#1b0f14', border: '#9e4756', accent: '#e06c75',
+          ember: '#ebcb8b', title: '#ffffff', sub: '#e06c75', text: '#eadce0',
+          italicText: '#bfa7ae', quoteText: '#f2c97d', dark: true, badge: 'ISOB // INTERNAL AUDIT'
+        },
+        parchment: {
+          bg: '#dfd4b8', panelBg: '#d2c4a1', border: '#7c6946', accent: '#5a221b',
+          ember: '#7c4a03', title: '#1c1710', sub: '#5a221b', text: '#241e14',
+          italicText: '#574b37', quoteText: '#13315c', dark: false, badge: 'FIELD ARCHIVE // DOSSIER'
+        },
+        paper: {
+          bg: '#f4f7fa', panelBg: '#e6ecf2', border: '#64748b', accent: '#1e3a5f',
+          ember: '#92400e', title: '#0f172a', sub: '#1e3a5f', text: '#1e293b',
+          italicText: '#475569', quoteText: '#1d4ed8', dark: false, badge: 'OFFICIAL RECORD // VERIFIED'
+        }
+      }[themeKey] || {};
+    }
+
     function renderExcerptStudioPreview() {
-      const title = document.getElementById('exStudioTitle').value.trim() || 'UNTITLED SCENE';
-      const sub = document.getElementById('exStudioSub').value.trim() || 'ISOC ARCHIVE';
-      const body = document.getElementById('exStudioBody').value.trim() || '발췌할 대화나 지문을 왼쪽 입력란에 붙여넣어 주세요.';
+      const title = document.getElementById('exStudioTitle').value.trim() || 'ISOC // CLASSIFIED SCENE';
+      const sub = document.getElementById('exStudioSub').value.trim() || `${state.profile.callsign} // ISOC ARCHIVE`;
+      const rawBody = document.getElementById('exStudioBody').value.trim() || '발췌할 대화나 지문, HTML 명령서를 왼쪽 입력란에 붙여넣어 주세요.';
+      const unwrappedBody = unwrapCodeFences(rawBody);
       const theme = document.getElementById('exStudioTheme').value;
       const font = document.getElementById('exStudioFont').value;
 
-      const styles = {
-        tactical: { bg: '#09111a', border: '#4c79a6', accent: '#88c0d0', title: '#ffffff', sub: '#88c0d0', text: '#d8e1ea', dark: true },
-        parchment: { bg: '#dfd4b8', border: '#8c7a58', accent: '#821810', title: '#1f1a12', sub: '#821810', text: '#241e14', dark: false },
-        crimson: { bg: '#160b0f', border: '#9e4756', accent: '#e06c75', title: '#f8fafc', sub: '#e06c75', text: '#e8dce0', dark: true },
-        paper: { bg: '#f1f4f7', border: '#64748b', accent: '#1e3a5f', title: '#0f172a', sub: '#1e3a5f', text: '#1e293b', dark: false }
-      }[theme];
-
+      const styles = getExcerptThemePalette(theme);
       const fontCls = font === 'serif' ? 'font-hand' : (font === 'mono' ? 'font-mono-tech' : '');
 
       document.getElementById('exStudioPreviewBox').innerHTML = `
         <div style="background:${styles.bg};border:1.5px solid ${styles.border};color:${styles.text};" class="p-5 sm:p-6 rounded-xl shadow-2xl space-y-3.5 relative overflow-hidden">
-          <!-- ISOC Top Accent Bar & Corner Crosshair Markers -->
-          <div style="background:${styles.accent};" class="absolute top-0 left-0 right-0 h-1"></div>
-          <div class="absolute right-3 bottom-3 opacity-10 pointer-events-none">${getEmblemSvg(92)}</div>
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,${styles.accent},${styles.ember},${styles.accent});"></div>
 
-          <div class="border-b pb-3 flex items-center justify-between gap-2" style="border-color:${styles.border}66;">
-            <div class="min-w-0">
-              <div class="font-mono-tech text-[9.5px] tracking-[0.2em] uppercase font-bold flex items-center gap-1.5" style="color:${styles.sub};">
-                <span>◆ ISOC // ${escapeHTML(sub)}</span>
+          <div class="flex items-start justify-between gap-3 border-b pb-3" style="border-color:${styles.border}66;">
+            <div class="space-y-1 min-w-0">
+              <div class="flex items-center gap-2 font-mono-tech text-[9.5px] tracking-widest uppercase font-bold" style="color:${styles.sub};">
+                <span>${styles.badge}</span>
+                <span>·</span>
+                <span class="truncate">${escapeHTML(sub)}</span>
               </div>
-              <div class="text-base sm:text-lg font-black mt-1 tracking-tight break-words" style="color:${styles.title};">${escapeHTML(title)}</div>
+              <div class="text-base sm:text-lg font-black leading-snug" style="color:${styles.title};">${escapeHTML(title)}</div>
             </div>
-            <div class="shrink-0 opacity-85">${getEmblemSvg(30)}</div>
+            <div class="shrink-0 opacity-90">${getEmblemSvg(36)}</div>
           </div>
 
-          <div class="${fontCls} text-[13.5px] leading-[1.85] whitespace-pre-line relative z-10">${formatRichArchiveBody(body, styles.dark)}</div>
+          <div class="${fontCls} text-[13.5px] leading-[1.85] whitespace-pre-line relative z-10">${formatRichArchiveBody(unwrappedBody, styles.dark)}</div>
 
-          <div class="pt-2.5 border-t flex justify-between items-center font-mono-tech text-[9.5px] opacity-80 relative z-10" style="border-color:${styles.border}66;">
+          <div class="pt-2.5 border-t flex justify-between items-center font-mono-tech text-[9.5px]" style="border-color:${styles.border}66;color:${styles.sub};">
             <span>NO FLAGS. NO NAMES. ONLY COORDINATES.</span>
-            <span style="color:${styles.sub};font-weight:700;">${escapeHTML(state.profile.serial)}</span>
+            <span>${escapeHTML(state.profile.serial)}</span>
           </div>
         </div>
       `;
@@ -3363,155 +3606,180 @@
       jumpToSpread(3);
     }
 
-    function parseExcerptRenderBlocks(rawBody) {
+    function parseExcerptBlocksForCanvas(rawBody, palette) {
       const unwrapped = unwrapCodeFences(rawBody);
       const blocks = [];
-      const hasHtml = /<\/?[a-z][\s\S]*>/i.test(unwrapped);
 
-      if (!hasHtml) {
-        decodeHtmlEntities(unwrapped).split('\n').forEach(line => {
+      const htmlBlockRegex = /<div\b[^>]*>[\s\S]*?<\/div>/gi;
+      let lastIndex = 0;
+      let match;
+
+      const pushTextSegment = (segment) => {
+        const cleanSeg = decodeHtmlEntities(segment.replace(/<br\s*\/?>/gi, '\n').replace(/<[^>]*>/g, '')).trim();
+        if (!cleanSeg) return;
+        cleanSeg.split('\n').forEach(line => {
           const t = line.trim();
           if (!t) {
             blocks.push({ type: 'spacer' });
-          } else if (/^\*[^*]+\*$/.test(t)) {
-            blocks.push({ type: 'narration', text: t.slice(1, -1) });
-          } else if (/^["“]/.test(t)) {
-            blocks.push({ type: 'quote', text: t });
+            return;
+          }
+          if (/^\*[^*]+\*$/.test(t)) {
+            blocks.push({ type: 'italic', text: t.replace(/^\*+|\*+$/g, '').trim(), color: palette.italicText });
+          } else if (/^["“「]/.test(t)) {
+            blocks.push({ type: 'quote', text: t, color: palette.quoteText });
           } else {
-            blocks.push({ type: 'text', text: t });
+            blocks.push({ type: 'normal', text: t, color: palette.text });
           }
         });
-        return blocks;
-      }
+      };
 
-      // Split mixed narrative + HTML blocks cleanly
-      const parts = unwrapped.split(/(<div[\s\S]*?<\/div>)/gi).filter(p => p && p.trim());
-      parts.forEach(part => {
-        if (/^<div/i.test(part.trim())) {
-          const doc = new DOMParser().parseFromString(part, 'text/html');
-          const rootDiv = doc.body.firstElementChild;
-          const cardLines = [];
-          if (rootDiv) {
-            // Walk child blocks/lines inside the HTML box
-            const rawInner = rootDiv.innerHTML
-              .replace(/<br\s*\/?>/gi, '\n')
-              .replace(/<\/div>/gi, '\n')
-              .replace(/<\/p>/gi, '\n');
-            const tmpDoc = new DOMParser().parseFromString(rawInner, 'text/html');
-            const fullText = decodeHtmlEntities(tmpDoc.body.textContent || '');
-            fullText.split('\n').forEach(l => {
-              const trimmed = l.trim();
-              if (trimmed) cardLines.push(trimmed);
-            });
-          }
-          if (cardLines.length > 0) {
-            blocks.push({ type: 'htmlBox', lines: cardLines });
-          }
-        } else {
-          const doc = new DOMParser().parseFromString(part, 'text/html');
-          const plainPart = decodeHtmlEntities(doc.body.textContent || part);
-          plainPart.split('\n').forEach(l => {
-            const t = l.trim();
-            if (!t) {
-              blocks.push({ type: 'spacer' });
-            } else if (/^\*[^*]+\*$/.test(t)) {
-              blocks.push({ type: 'narration', text: t.slice(1, -1) });
-            } else if (/^["“]/.test(t)) {
-              blocks.push({ type: 'quote', text: t });
-            } else {
-              blocks.push({ type: 'text', text: t });
-            }
+      while ((match = htmlBlockRegex.exec(unwrapped)) !== null) {
+        if (match.index > lastIndex) {
+          pushTextSegment(unwrapped.slice(lastIndex, match.index));
+        }
+        const divHtml = match[0];
+        const bgM = divHtml.match(/background(?:-color)?\s*:\s*([^;"]+)/i);
+        const borderLeftM = divHtml.match(/border-left\s*:\s*[^;"]*?(#[0-9a-f]{3,6}|rgba?\([^)]+\))/i);
+        const withNewlines = divHtml
+          .replace(/<br\s*\/?>/gi, '\n')
+          .replace(/<\/div>/gi, '\n')
+          .replace(/<[^>]*>/g, '');
+        const boxLines = decodeHtmlEntities(withNewlines)
+          .split('\n')
+          .map(l => l.trim())
+          .filter(Boolean);
+
+        if (boxLines.length > 0) {
+          blocks.push({
+            type: 'htmlBox',
+            bg: bgM ? bgM[1].trim() : palette.panelBg,
+            accentBorder: borderLeftM ? borderLeftM[1].trim() : palette.ember,
+            lines: boxLines
           });
         }
-      });
+        lastIndex = match.index + divHtml.length;
+      }
+
+      if (lastIndex < unwrapped.length) {
+        pushTextSegment(unwrapped.slice(lastIndex));
+      }
 
       return blocks;
     }
 
+    function drawMiniIsocEmblemOnCanvas(ctx, cx, cy, r, primary, ember) {
+      ctx.save();
+      ctx.strokeStyle = primary;
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const ang = (Math.PI / 3) * i - Math.PI / 2;
+        const px = cx + r * 0.68 * Math.cos(ang);
+        const py = cy + r * 0.68 * Math.sin(ang);
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.closePath();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(cx - r * 1.15, cy); ctx.lineTo(cx - r * 0.3, cy);
+      ctx.moveTo(cx + r * 0.3, cy); ctx.lineTo(cx + r * 1.15, cy);
+      ctx.moveTo(cx, cy - r * 1.15); ctx.lineTo(cx, cy - r * 0.3);
+      ctx.moveTo(cx, cy + r * 0.3); ctx.lineTo(cx, cy + r * 1.15);
+      ctx.stroke();
+
+      ctx.fillStyle = ember;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - r * 0.22);
+      ctx.lineTo(cx + r * 0.22, cy);
+      ctx.lineTo(cx, cy + r * 0.22);
+      ctx.lineTo(cx - r * 0.22, cy);
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
     function exportExcerptPng() {
-      const title = document.getElementById('exStudioTitle').value.trim() || 'ISOC EXCERPT';
-      const sub = document.getElementById('exStudioSub').value.trim() || 'ISOC ARCHIVE';
+      const title = document.getElementById('exStudioTitle').value.trim() || 'ISOC // CLASSIFIED SCENE';
+      const sub = document.getElementById('exStudioSub').value.trim() || `${state.profile.callsign} // ISOC ARCHIVE`;
       const rawBody = document.getElementById('exStudioBody').value.trim() || '';
       const theme = document.getElementById('exStudioTheme').value;
+      const palette = getExcerptThemePalette(theme);
 
-      const palette = {
-        tactical: {
-          bg: '#09111a', bg2: '#0f1c2b', border: '#4c79a6', accent: '#88c0d0', core: '#ebcb8b',
-          title: '#ffffff', sub: '#88c0d0', text: '#d8e1ea', narration: '#9fb2c4', quote: '#88c0d0',
-          boxBg: '#111924', boxBorder: '#2c435c', boxAccent: '#38bdf8'
-        },
-        parchment: {
-          bg: '#dfd4b8', bg2: '#d2c39f', border: '#8c7a58', accent: '#821810', core: '#13315c',
-          title: '#1f1a12', sub: '#821810', text: '#241e14', narration: '#59503f', quote: '#13315c',
-          boxBg: '#cfc1a1', boxBorder: '#8a764e', boxAccent: '#821810'
-        },
-        crimson: {
-          bg: '#160b0f', bg2: '#241117', border: '#9e4756', accent: '#e06c75', core: '#f2c97d',
-          title: '#ffffff', sub: '#e06c75', text: '#e8dce0', narration: '#c4adb4', quote: '#f2c97d',
-          boxBg: '#211015', boxBorder: '#6e3240', boxAccent: '#e06c75'
-        },
-        paper: {
-          bg: '#f1f4f7', bg2: '#e2e8f0', border: '#64748b', accent: '#1e3a5f', core: '#0f172a',
-          title: '#0f172a', sub: '#1e3a5f', text: '#1e293b', narration: '#475569', quote: '#1d4ed8',
-          boxBg: '#e2e8f0', boxBorder: '#94a3b8', boxAccent: '#1e3a5f'
-        }
-      }[theme];
+      const blocks = parseExcerptBlocksForCanvas(rawBody, palette);
 
       const W = 760;
-      const pad = 48;
+      const pad = 46;
       const maxW = W - pad * 2;
       const tempCanvas = document.createElement('canvas');
       const tctx = tempCanvas.getContext('2d');
 
-      function wrapLinesForWidth(text, fontSpec, widthLimit) {
+      const wrapStr = (str, widthLimit, fontSpec) => {
         tctx.font = fontSpec;
         const out = [];
         let line = '';
-        for (let i = 0; i < text.length; i++) {
-          const ch = text[i];
-          const test = line + ch;
+        for (let i = 0; i < str.length; i++) {
+          const test = line + str[i];
           if (tctx.measureText(test).width > widthLimit && line.length > 0) {
             out.push(line);
-            line = ch;
+            line = str[i];
           } else {
             line = test;
           }
         }
         if (line) out.push(line);
         return out;
-      }
+      };
 
-      const rawBlocks = parseExcerptRenderBlocks(rawBody);
-      const layoutItems = [];
-      const lineH = 29;
+      const renderPlan = [];
+      let totalH = 165;
 
-      rawBlocks.forEach(blk => {
+      blocks.forEach(blk => {
         if (blk.type === 'spacer') {
-          layoutItems.push({ kind: 'spacer', h: 14 });
+          renderPlan.push({ type: 'spacer', h: 16 });
+          totalH += 16;
         } else if (blk.type === 'htmlBox') {
-          const boxPadX = 18;
-          const boxPadY = 14;
-          const boxInnerW = maxW - boxPadX * 2;
+          const boxInnerW = maxW - 36;
           const wrappedBoxLines = [];
-          blk.lines.forEach((bl, idx) => {
-            const isHeaderLine = idx === 0 || /^\[ISOC|^[A-Z\s&]+:/.test(bl);
-            const fSpec = isHeaderLine ? '700 13.5px "JetBrains Mono", monospace' : '500 13.5px "Malgun Gothic", sans-serif';
-            const subLines = wrapLinesForWidth(bl, fSpec, boxInnerW);
-            subLines.forEach(sl => wrappedBoxLines.push({ text: sl, isHeader: isHeaderLine, font: fSpec }));
+          blk.lines.forEach((l, idx) => {
+            const fSpec = idx === 0
+              ? '700 14.5px "JetBrains Mono", "Malgun Gothic", monospace'
+              : '500 13.5px "JetBrains Mono", "Malgun Gothic", monospace';
+            const subLines = wrapStr(l, boxInnerW, fSpec);
+            subLines.forEach(sl => wrappedBoxLines.push({ text: sl, isFirst: idx === 0, font: fSpec }));
           });
-          const boxH = boxPadY * 2 + wrappedBoxLines.length * 22;
-          layoutItems.push({ kind: 'htmlBox', lines: wrappedBoxLines, h: boxH + 12, boxH, boxPadX, boxPadY });
+          const boxH = 26 + wrappedBoxLines.length * 23;
+          renderPlan.push({
+            type: 'htmlBox',
+            bg: blk.bg,
+            accentBorder: blk.accentBorder,
+            lines: wrappedBoxLines,
+            h: boxH
+          });
+          totalH += boxH + 14;
         } else {
-          const fSpec = blk.type === 'quote'
+          const fontSpec = blk.type === 'quote'
             ? '700 17.5px "Malgun Gothic", sans-serif'
-            : (blk.type === 'narration' ? 'italic 16.5px "Malgun Gothic", sans-serif' : '400 17px "Malgun Gothic", sans-serif');
-          const lines = wrapLinesForWidth(blk.text, fSpec, maxW);
-          lines.forEach(l => layoutItems.push({ kind: blk.type, text: l, font: fSpec, h: lineH }));
+            : (blk.type === 'italic' ? 'italic 16.5px "Malgun Gothic", sans-serif' : '400 17px "Malgun Gothic", sans-serif');
+          const lines = wrapStr(blk.text, maxW - (blk.type === 'quote' ? 16 : 0), fontSpec);
+          const blockH = lines.length * 28 + 8;
+          renderPlan.push({
+            type: blk.type,
+            color: blk.color,
+            font: fontSpec,
+            lines,
+            h: blockH
+          });
+          totalH += blockH;
         }
       });
 
-      const contentH = layoutItems.reduce((acc, it) => acc + it.h, 0);
-      const H = Math.max(420, 210 + contentH);
+      const H = Math.max(400, totalH + 64);
       const scale = 2;
       const canvas = document.createElement('canvas');
       canvas.width = W * scale;
@@ -3519,138 +3787,121 @@
       const ctx = canvas.getContext('2d');
       ctx.scale(scale, scale);
 
-      // Background Gradient
-      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
-      bgGrad.addColorStop(0, palette.bg);
-      bgGrad.addColorStop(1, palette.bg2);
-      ctx.fillStyle = bgGrad;
+      // Background & Tactical Grid
+      ctx.fillStyle = palette.bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Subtle Tactical Grid Lines
-      ctx.strokeStyle = 'rgba(136, 192, 208, 0.045)';
+      ctx.strokeStyle = palette.dark ? 'rgba(136, 192, 208, 0.045)' : 'rgba(15, 23, 42, 0.045)';
       ctx.lineWidth = 1;
-      for (let gx = 24; gx < W; gx += 24) {
+      for (let gx = 0; gx < W; gx += 24) {
         ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
       }
-      for (let gy = 24; gy < H; gy += 24) {
+      for (let gy = 0; gy < H; gy += 24) {
         ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
       }
 
-      // Top ISOC Command Stripe
+      // Outer Frame + Top Accent Bar + 4 Corner Crosshair Brackets
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(14, 14, W - 28, H - 28);
+
       ctx.fillStyle = palette.accent;
       ctx.fillRect(14, 14, W - 28, 4);
 
-      // Outer Frame & 4 Corner Crosshair Brackets
-      ctx.strokeStyle = palette.border;
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(14, 14, W - 28, H - 28);
-
-      ctx.strokeStyle = palette.accent;
+      const bLen = 16;
+      ctx.strokeStyle = palette.ember;
       ctx.lineWidth = 2.5;
-      const bLen = 18;
-      // Top-Left, Top-Right, Bottom-Left, Bottom-Right brackets
-      ctx.beginPath();
-      ctx.moveTo(14, 14 + bLen); ctx.lineTo(14, 14); ctx.lineTo(14 + bLen, 14);
-      ctx.moveTo(W - 14 - bLen, 14); ctx.lineTo(W - 14, 14); ctx.lineTo(W - 14, 14 + bLen);
-      ctx.moveTo(14, H - 14 - bLen); ctx.lineTo(14, H - 14); ctx.lineTo(14 + bLen, H - 14);
-      ctx.moveTo(W - 14 - bLen, H - 14); ctx.lineTo(W - 14, H - 14); ctx.lineTo(W - 14, H - 14 - bLen);
-      ctx.stroke();
+      // Top-Left
+      ctx.beginPath(); ctx.moveTo(14, 14 + bLen); ctx.lineTo(14, 14); ctx.lineTo(14 + bLen, 14); ctx.stroke();
+      // Top-Right
+      ctx.beginPath(); ctx.moveTo(W - 14 - bLen, 14); ctx.lineTo(W - 14, 14); ctx.lineTo(W - 14, 14 + bLen); ctx.stroke();
+      // Bottom-Left
+      ctx.beginPath(); ctx.moveTo(14, H - 14 - bLen); ctx.lineTo(14, H - 14); ctx.lineTo(14 + bLen, H - 14); ctx.stroke();
+      // Bottom-Right
+      ctx.beginPath(); ctx.moveTo(W - 14 - bLen, H - 14); ctx.lineTo(W - 14, H - 14); ctx.lineTo(W - 14, H - 14 - bLen); ctx.stroke();
 
-      // ISOC Reticle Watermark in Bottom Right
-      ctx.save();
-      ctx.globalAlpha = 0.09;
-      const wmX = W - 115, wmY = H - 115, wmR = 72;
-      ctx.strokeStyle = palette.accent;
-      ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.arc(wmX, wmY, wmR, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.arc(wmX, wmY, wmR * 0.65, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(wmX - wmR * 1.15, wmY); ctx.lineTo(wmX + wmR * 1.15, wmY);
-      ctx.moveTo(wmX, wmY - wmR * 1.15); ctx.lineTo(wmX, wmY + wmR * 1.15);
-      ctx.stroke();
-      ctx.restore();
+      // Header & ISOC Emblem
+      drawMiniIsocEmblemOnCanvas(ctx, W - pad - 20, 66, 18, palette.accent, palette.ember);
 
-      // Header Tag & Title
       ctx.fillStyle = palette.sub;
-      ctx.font = '700 12px "JetBrains Mono", monospace';
-      ctx.fillText(`◆ ISOC // ${sub.toUpperCase()}`, pad, 56);
+      ctx.font = '700 11.5px "JetBrains Mono", monospace';
+      ctx.fillText(`${palette.badge}  //  ${sub.toUpperCase()}`, pad, 54, maxW - 56);
 
       ctx.fillStyle = palette.title;
       ctx.font = '800 22px "Malgun Gothic", sans-serif';
-      ctx.fillText(title, pad, 88, maxW);
+      ctx.fillText(title, pad, 86, maxW - 56);
 
-      // Header Divider
       ctx.strokeStyle = palette.border;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(pad, 108);
-      ctx.lineTo(W - pad, 108);
+      ctx.moveTo(pad, 106);
+      ctx.lineTo(W - pad, 106);
       ctx.stroke();
 
-      // Render Body Items
-      let curY = 144;
-      layoutItems.forEach(item => {
-        if (item.kind === 'spacer') {
+      // Body Blocks
+      let curY = 140;
+      renderPlan.forEach(item => {
+        if (item.type === 'spacer') {
           curY += item.h;
           return;
         }
-        if (item.kind === 'htmlBox') {
-          const bx = pad;
-          const by = curY - 14;
-          ctx.fillStyle = palette.boxBg;
-          ctx.fillRect(bx, by, maxW, item.boxH);
-          ctx.strokeStyle = palette.boxBorder;
-          ctx.lineWidth = 1.2;
-          ctx.strokeRect(bx, by, maxW, item.boxH);
-          // Left accent bar inside HTML box
-          ctx.fillStyle = palette.boxAccent;
-          ctx.fillRect(bx, by, 4, item.boxH);
+        if (item.type === 'htmlBox') {
+          ctx.fillStyle = item.bg || palette.panelBg;
+          ctx.fillRect(pad, curY - 14, maxW, item.h);
+          ctx.strokeStyle = palette.border;
+          ctx.lineWidth = 1;
+          ctx.strokeRect(pad, curY - 14, maxW, item.h);
 
-          let innerY = by + item.boxPadY + 14;
+          ctx.fillStyle = item.accentBorder || palette.ember;
+          ctx.fillRect(pad, curY - 14, 4, item.h);
+
+          let boxY = curY + 8;
           item.lines.forEach(bl => {
-            ctx.fillStyle = bl.isHeader ? palette.boxAccent : palette.text;
+            ctx.fillStyle = bl.isFirst ? palette.ember : (palette.dark ? '#e2e8f0' : '#1e293b');
             ctx.font = bl.font;
-            ctx.fillText(bl.text, bx + item.boxPadX, innerY);
-            innerY += 22;
+            ctx.fillText(bl.text, pad + 16, boxY);
+            boxY += 23;
           });
-          curY += item.h;
+          curY += item.h + 14;
           return;
         }
 
-        if (item.kind === 'quote') {
-          ctx.fillStyle = palette.quote;
-        } else if (item.kind === 'narration') {
-          ctx.fillStyle = palette.narration;
-        } else {
-          ctx.fillStyle = palette.text;
+        if (item.type === 'quote') {
+          ctx.fillStyle = palette.accent;
+          ctx.fillRect(pad, curY - 16, 3, item.lines.length * 28 - 4);
         }
+
+        ctx.fillStyle = item.color;
         ctx.font = item.font;
-        ctx.fillText(item.text, pad, curY);
-        curY += item.h;
+        const xOffset = item.type === 'quote' ? pad + 14 : pad;
+        item.lines.forEach(lineStr => {
+          ctx.fillText(lineStr, xOffset, curY);
+          curY += 28;
+        });
+        curY += 8;
       });
 
-      // Footer Divider & ISOC Motto / Serial
+      // Footer
       ctx.strokeStyle = palette.border;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(pad, H - 56);
-      ctx.lineTo(W - pad, H - 56);
+      ctx.moveTo(pad, H - 50);
+      ctx.lineTo(W - pad, H - 50);
       ctx.stroke();
 
-      ctx.fillStyle = palette.narration;
-      ctx.font = '600 11px "JetBrains Mono", monospace';
-      ctx.fillText('NO FLAGS. NO NAMES. ONLY COORDINATES.', pad, H - 32);
-
       ctx.fillStyle = palette.sub;
+      ctx.font = '700 11px "JetBrains Mono", monospace';
+      ctx.fillText('NO FLAGS. NO NAMES. ONLY COORDINATES.', pad, H - 28);
+
       ctx.textAlign = 'right';
-      ctx.fillText(`ISOC ARCHIVE // ${state.profile.serial}`, W - pad, H - 32);
+      ctx.fillText(`ISOC ARCHIVE // ${state.profile.serial}`, W - pad, H - 28);
       ctx.textAlign = 'left';
 
       const link = document.createElement('a');
-      link.download = `ISOC_EXCERPT_${Date.now()}.png`;
+      link.download = `ISOC_DOSSIER_${Date.now()}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
-      showToast('ISOC 기밀 발췌 카드가 고해상도 PNG 이미지로 저장되었습니다.');
+      showToast('ISOC 기밀 발췌 카드가 고해상도 PNG로 저장되었습니다.');
     }
 
     /* =========================================================================
@@ -3682,7 +3933,11 @@
             return;
           }
           if (!imported.profile.paperTheme) imported.profile.paperTheme = 'cream';
+          if (!imported.callsignRecord) {
+            imported.callsignRecord = { callsign: '', commissionedDate: '', serialAndDept: '', grantor: '', meaning: '' };
+          }
           if (!Array.isArray(imported.oocZettels)) imported.oocZettels = [];
+          if (!Array.isArray(imported.evaluations)) imported.evaluations = [];
           state = imported;
           state.initialized = true;
           persistState(false);
@@ -3741,7 +3996,7 @@
 
       document.addEventListener('keydown', (e) => {
         if (!isNotebookOpen) return;
-        const modalsOpen = ['ingestModal', 'excerptStudioModal', 'oocZettelModal', 'evalModal', 'detachedCardModal', 'confirmModal']
+        const modalsOpen = ['ingestModal', 'excerptStudioModal', 'oocZettelModal', 'evalModal', 'callsignRecordModal', 'detachedCardModal', 'confirmModal']
           .some(id => !document.getElementById(id).classList.contains('hidden'));
         if (modalsOpen) return;
         if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
