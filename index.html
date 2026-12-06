@@ -795,7 +795,7 @@
                 붙여넣기
               </button>
             </div>
-            <textarea id="exStudioBody" rows="9" oninput="renderExcerptStudioPreview()" placeholder="AI 채팅 로그의 서사와 대사(&quot;...&quot;)를 그대로 붙여넣으세요. HTML 색상 태그도 자동 반영됩니다."
+            <textarea id="exStudioBody" rows="9" oninput="handleExcerptStudioBodyInput()" placeholder="AI 채팅 로그의 서사와 대사(&quot;...&quot;)를 그대로 붙여넣으세요. HTML 코드 블록과 날짜도 자동 인식됩니다."
               class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -1223,13 +1223,28 @@
         .replace(/'/g, '&#39;');
     }
 
+    function unwrapCodeFences(raw) {
+      if (!raw) return '';
+      let text = String(raw).trim();
+      text = text.replace(/```(?:html|xml|markdown|md|text)?\s*\n?([\s\S]*?)```/gi, '$1');
+      return text.trim();
+    }
+
+    function decodeHtmlEntities(str) {
+      if (!str) return '';
+      const ta = document.createElement('textarea');
+      ta.innerHTML = str;
+      return ta.value;
+    }
+
     function renderSafeRichHTML(raw) {
       if (!raw) return '';
-      const hasHtmlTags = /<\/?[a-z][\s\S]*>/i.test(raw);
+      const unwrapped = unwrapCodeFences(raw);
+      const hasHtmlTags = /<\/?[a-z][\s\S]*>/i.test(unwrapped);
       if (!hasHtmlTags) {
-        return escapeHTML(raw).replace(/\n/g, '<br />');
+        return escapeHTML(decodeHtmlEntities(unwrapped)).replace(/\n/g, '<br />');
       }
-      const doc = new DOMParser().parseFromString(raw, 'text/html');
+      const doc = new DOMParser().parseFromString(unwrapped, 'text/html');
       doc.querySelectorAll('script, iframe, object, embed, link, meta, style').forEach(el => el.remove());
       doc.querySelectorAll('*').forEach(el => {
         Array.from(el.attributes).forEach(attr => {
@@ -1249,7 +1264,6 @@
       const doc = new DOMParser().parseFromString(cleaned, 'text/html');
       doc.querySelectorAll('[style]').forEach(el => {
         const bg = (el.style.backgroundColor || el.style.background || '').trim();
-        // If the element itself has a dark card background, keep its light text intact
         if (bg && /#0|#1|#2|rgb\(\s*[0-4]\d/i.test(bg)) return;
         const col = (el.style.color || '').toLowerCase().replace(/\s+/g, '');
         if (!col) return;
@@ -1271,10 +1285,11 @@
 
     function formatRichArchiveBody(raw, darkMode = false) {
       if (!raw) return '';
-      if (/<(div|table|section|article|blockquote|ul|ol|h[1-6]|p|span|font|b|strong)\b/i.test(raw)) {
-        return renderPaperAdaptiveHTML(raw, darkMode);
+      const unwrapped = unwrapCodeFences(raw);
+      if (/<(div|table|section|article|blockquote|ul|ol|h[1-6]|p|span|font|b|strong)\b/i.test(unwrapped)) {
+        return renderPaperAdaptiveHTML(unwrapped, darkMode);
       }
-      const lines = String(raw).split('\n');
+      const lines = String(unwrapped).split('\n');
       return lines.map(line => {
         const trimmed = line.trim();
         if (trimmed === '---' || trimmed === '***') {
@@ -1287,6 +1302,10 @@
         if (/^-\s+\*\*/.test(trimmed)) {
           return `<div class="pl-2 my-0.5">${renderInlineMarkdownOrHtml(trimmed)}</div>`;
         }
+        if (/^\*[^*]+\*$/.test(trimmed)) {
+          const inner = trimmed.slice(1, -1);
+          return `<div class="italic my-1 ${darkMode ? 'text-[#9fb2c4]' : 'text-[#475569]'}">${escapeHTML(decodeHtmlEntities(inner))}</div>`;
+        }
         if (/^["“].*["”]$/.test(trimmed)) {
           return `<div class="my-1.5 pl-2.5 border-l-2 ${darkMode ? 'border-[#88c0d0] text-white font-semibold' : 'border-[#13315c] ink-fountain'}">${renderInlineMarkdownOrHtml(line)}</div>`;
         }
@@ -1298,7 +1317,7 @@
       if (/<\/?(span|font|b|strong|i|em|u|mark|br)\b/i.test(text)) {
         return renderSafeRichHTML(text);
       }
-      let safe = escapeHTML(text);
+      let safe = escapeHTML(decodeHtmlEntities(text));
       safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
       safe = safe.replace(/\*([^*]+)\*/g, '<em>$1</em>');
       return safe;
@@ -3037,103 +3056,132 @@
     }
 
     function runAutoSummarize() {
-      const raw = document.getElementById('ingestRawInput').value.trim();
+      const rawInput = document.getElementById('ingestRawInput').value.trim();
       const targetSec = document.getElementById('ingestTargetSection').value;
-      if (!raw) {
+      if (!rawInput) {
         showToast('먼저 로그나 HTML 코드를 붙여넣어 주세요.');
         return;
       }
 
+      const raw = unwrapCodeFences(rawInput);
       const isHtmlInput = /<\/?[a-z][\s\S]*>/i.test(raw);
       const doc = new DOMParser().parseFromString(raw, 'text/html');
       doc.querySelectorAll('script, style').forEach(el => el.remove());
 
-      const plain = (doc.body.textContent || raw)
+      const plain = decodeHtmlEntities(doc.body.textContent || raw)
         .replace(/\u00a0/g, ' ')
         .replace(/\r\n/g, '\n')
         .trim();
       const today = new Date().toISOString().slice(0, 10);
 
-      // Extract timestamp if present (e.g., CURRENT TIMESTAMP: 2024.11.15 // 01:14 or 평가 일시:)
+      // Detect timestamp or directive date (e.g., #24-1115, 2024.11.15 // 01:14, 2026-12-06)
       const tsMatch = plain.match(/(?:CURRENT\s*TIMESTAMP|평가\s*일시|기록\s*일시|일시)\s*[:：]\s*([0-9]{4}[-./][0-9]{1,2}[-./][0-9]{1,2}(?:\s*(?:\/\/)?\s*[0-9]{1,2}:[0-9]{2})?)/i)
-        || plain.match(/(20\d{2}[-./]\d{1,2}[-./]\d{1,2}\s*(?:\/\/)?\s*\d{1,2}:\d{2})/);
-      const detectedDate = tsMatch ? tsMatch[1].replace(/\s+/g, ' ').trim() : today;
+        || plain.match(/(20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?:\s*(?:\/\/)?\s*\d{1,2}:\d{2})?)/);
+      const directiveDateMatch = plain.match(/DIRECTIVE\s*#(\d{2})[-.](\d{2})(\d{2})/i);
+      const detectedDate = tsMatch
+        ? tsMatch[1].replace(/\s+/g, ' ').trim()
+        : (directiveDateMatch ? `20${directiveDateMatch[1]}.${directiveDateMatch[2]}.${directiveDateMatch[3]}` : today);
 
-      // Check if this is an ISOC structured dossier (!요약, !노트, !무전, !사건 등)
-      const isStructuredDossier = isHtmlInput && /(?:MISSION\s*&\s*NARRATIVE|TACTICAL\s*ARCHIVE|CHRONOLOGICAL\s*OPERATION|현재\s*위치\s*:|■\s*Phase|KEY\s*PERSONNEL|ISOC\s*\/\/)/i.test(plain);
+      // Extract quotes cleanly
+      const quoteMatches = (plain.match(/["“]([^"”\n]{4,180})["”]/g) || [])
+        .filter(q => !/background-color|font-family|border|padding/i.test(q));
+      const quotes = Array.from(new Set(quoteMatches)).slice(0, 3);
 
+      // If destination is Excerpt, keep full text with unwrapped HTML intact
       if (targetSec === 'excerpt') {
-        if (!document.getElementById('ingestHeaderOut').value.trim()) {
-          const titleGuess = plain.split('\n').map(l => l.trim()).find(l => l.length > 3 && !/^ISOC\s*\/\//i.test(l)) || '장면 발췌';
-          document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${titleGuess.slice(0, 36)}`;
-        }
-        document.getElementById('ingestSummaryOut').value = isHtmlInput ? raw : plain;
-        const quoteMatches = plain.match(/["“]([^"”\n]{4,180})["”]/g) || [];
-        document.getElementById('ingestQuoteOut').value = quoteMatches.slice(0, 3).join('\n');
-        showToast('발췌 탭용으로 원문 전체와 서식을 손실 없이 보존했습니다.');
+        const titleGuess = plain.split('\n').map(l => l.trim()).find(l => l.length > 3 && !/^ISOC\s*\/\//i.test(l)) || '장면 발췌';
+        document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${titleGuess.slice(0, 36)}`;
+        document.getElementById('ingestSummaryOut').value = raw;
+        document.getElementById('ingestQuoteOut').value = quotes.join('\n');
+        showToast('발췌 탭용으로 원문과 HTML 서식을 손실 없이 보존했습니다.');
         return;
       }
 
-      if (isStructuredDossier) {
+      // Case 1: Official Commissioning Order / Directive HTML
+      if (/COMMISSIONING\s*ORDER|ASSIGNED\s*CALLSIGN|SERIAL\s*ID\s*:/i.test(plain)) {
+        const callMatch = plain.match(/ASSIGNED\s*CALLSIGN\s*[:：]\s*([^\n]+?)(?=\s*(?:DIRECT\s*SUPERVISOR|ISSUED\s*GEAR|$))/i);
+        const rankMatch = plain.match(/RANK\s*(?:&|&amp;)?\s*ROLE\s*[:：]\s*([^\n]+?)(?=\s*(?:ASSIGNED\s*CALLSIGN|$))/i);
+        const serialMatch = plain.match(/SERIAL\s*ID\s*[:：]\s*([^\n]+?)(?=\s*(?:RANK|$))/i);
+        const supMatch = plain.match(/DIRECT\s*SUPERVISOR\s*[:：]\s*([^\n|]+)/i);
+        const gearMatch = plain.match(/ISSUED\s*GEAR\s*[:：]\s*([^\n]+)/i);
+
+        const callStr = callMatch ? callMatch[1].trim() : '정식 콜사인 부여';
+        document.getElementById('ingestHeaderOut').value = `${detectedDate} // 임관 명령서 (${callStr.slice(0, 26)})`;
+
+        const lines = [];
+        if (serialMatch) lines.push(`• [군번 갱신] ${serialMatch[1].trim()}`);
+        if (rankMatch) lines.push(`• [계급·보직] ${rankMatch[1].trim()}`);
+        if (callMatch) lines.push(`• [부여 콜사인] ${callStr}`);
+        if (supMatch) lines.push(`• [직속 상관] ${supMatch[1].trim()}`);
+        if (gearMatch) lines.push(`• [지급 장비] ${gearMatch[1].trim()}`);
+
+        document.getElementById('ingestSummaryOut').value = lines.join('\n');
+        document.getElementById('ingestQuoteOut').value = quotes.join('\n');
+        showToast('ISOC 정식 임관 명령서 핵심 항목을 정리했습니다.');
+        return;
+      }
+
+      // Case 2: ISOC Tactical Summary Dossier (!요약, !노트 등)
+      if (isHtmlInput && /(?:MISSION\s*&\s*NARRATIVE|CHRONOLOGICAL\s*OPERATION|현재\s*위치\s*:|■\s*Phase)/i.test(plain)) {
         const structuredLines = [];
-        const locMatch = plain.match(/현재\s*위치\s*[:：]\s*([^\n]+)/);
-        const statusMatch = plain.match(/신분\s*상태\s*[:：]\s*([^\n]+)/);
-        const schedMatch = plain.match(/당면\s*일정\s*[:：]\s*([^\n]+)/);
+        const locMatch = plain.match(/현재\s*위치\s*[:：]\s*([^\n]+?)(?=\s*(?:신분\s*상태|당면\s*일정|$))/);
+        const statusMatch = plain.match(/신분\s*상태\s*[:：]\s*([^\n]+?)(?=\s*(?:당면\s*일정|\[01\.|$))/);
+        const schedMatch = plain.match(/당면\s*일정\s*[:：]\s*([^\n]+?)(?=\s*(?:\[01\.|■|$))/);
 
         if (locMatch) structuredLines.push(`• [위치] ${locMatch[1].trim()}`);
         if (statusMatch) structuredLines.push(`• [상태] ${statusMatch[1].trim()}`);
         if (schedMatch) structuredLines.push(`• [일정] ${schedMatch[1].trim()}`);
 
-        // Extract Phase / Section blocks cleanly
         const blockEls = Array.from(doc.body.querySelectorAll('div, p, li')).filter(el => {
           const t = (el.textContent || '').trim();
-          return /^(?:■|●|▶|\[0\d\.)/.test(t) && el.children.length <= 5 && t.length <= 420;
+          return /^(?:■|●|▶)/.test(t) && el.children.length <= 5 && t.length <= 420;
         });
 
         const seen = new Set();
         blockEls.forEach(el => {
-          const cleanBlock = (el.textContent || '').replace(/\s+/g, ' ').trim();
-          if (cleanBlock && !seen.has(cleanBlock) && !/^\[0\d\./.test(cleanBlock)) {
+          const cleanBlock = decodeHtmlEntities(el.textContent || '').replace(/\s+/g, ' ').trim();
+          if (cleanBlock && !seen.has(cleanBlock)) {
             seen.add(cleanBlock);
             structuredLines.push(cleanBlock);
           }
         });
 
-        if (!document.getElementById('ingestHeaderOut').value.trim()) {
-          const headerTopic = locMatch
-            ? locMatch[1].trim().slice(0, 32)
-            : '작전 및 전황 요약 보고';
-          document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${headerTopic}`;
-        }
-
-        document.getElementById('ingestSummaryOut').value = structuredLines.length >= 2
-          ? structuredLines.join('\n')
-          : plain.split('\n').map(l => l.trim()).filter(Boolean).map(l => `• ${l}`).join('\n');
-        document.getElementById('ingestQuoteOut').value = '';
-        showToast('ISOC 브리핑·요약 로그의 핵심 항목과 일시를 깔끔하게 추출했습니다.');
+        const headerTopic = locMatch ? locMatch[1].trim().slice(0, 30) : '작전 및 전황 브리핑 요약';
+        document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${headerTopic}`;
+        document.getElementById('ingestSummaryOut').value = structuredLines.join('\n');
+        document.getElementById('ingestQuoteOut').value = quotes.join('\n');
+        showToast('ISOC 전황 요약 도시에의 핵심 항목을 깔끔하게 추출했습니다.');
         return;
       }
 
-      // General narrative RP log summarization
-      if (!document.getElementById('ingestHeaderOut').value.trim()) {
-        const firstLine = plain.split('\n').map(l => l.trim()).find(l => l.length > 2) || '작전 기록';
-        document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${firstLine.slice(0, 34)}`;
+      // Case 3: General RP Chat Log (Separate narration/events vs dialogue cleanly)
+      const cleanedNarrative = plain
+        .replace(/\[ISOC[^\]]*\]/g, '')
+        .replace(/\*([^*]+)\*/g, '$1')
+        .replace(/["“][^"”\n]+["”]/g, ' ')
+        .replace(/\([^()]{35,}\)/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      const narrativeSentences = cleanedNarrative
+        .split(/(?<=[.!?다요])\s+/)
+        .map(s => s.trim())
+        .filter(s => s.length >= 12 && !/^[A-Za-z0-9\s|,.;:'"()-]+$/.test(s));
+
+      const uniqueNarration = Array.from(new Set(narrativeSentences)).slice(0, 4);
+      const summaryLines = uniqueNarration.map(s => `• ${s}`);
+
+      if (quotes.length > 0) {
+        summaryLines.push(`• [핵심 교신·대사] ${quotes[0]}`);
       }
 
-      const quoteMatches = plain.match(/["“]([^"”\n]{4,180})["”]/g) || [];
-      const quotes = quoteMatches.slice(0, 3);
-
-      const sentences = plain
-        .split(/(?<=[.!?다요])\s+|\n+/)
-        .map(s => s.trim())
-        .filter(s => s.length >= 10 && !/^["“]/.test(s));
-
-      const picked = sentences.slice(0, 6);
-      document.getElementById('ingestSummaryOut').value = picked.length > 0
-        ? picked.map(s => `• ${s}`).join('\n')
-        : plain;
+      const titleTopic = uniqueNarration[0]
+        ? uniqueNarration[0].replace(/^(?:아이기스가|모크가|살브가)\s*/, '').slice(0, 32)
+        : '작전 기록 요약';
+      document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${titleTopic}`;
+      document.getElementById('ingestSummaryOut').value = summaryLines.length > 0 ? summaryLines.join('\n') : plain.slice(0, 400);
       document.getElementById('ingestQuoteOut').value = quotes.join('\n');
-      showToast('대화 로그 핵심 서사 요약과 대사 추출이 완료되었습니다.');
+      showToast('대화 로그의 핵심 사건과 대사를 구분하여 요약했습니다.');
     }
 
     function saveIngestedEntry() {
@@ -3215,13 +3263,40 @@
           const text = await navigator.clipboard.readText();
           if (text) {
             document.getElementById('exStudioBody').value = text;
-            renderExcerptStudioPreview();
+            handleExcerptStudioBodyInput();
             return;
           }
         }
       } catch (e) {}
       document.getElementById('exStudioBody').focus();
       showToast('입력란에 Ctrl+V 로 붙여넣어 주세요.');
+    }
+
+    function handleExcerptStudioBodyInput() {
+      const raw = document.getElementById('exStudioBody').value.trim();
+      if (raw) {
+        const unwrapped = unwrapCodeFences(raw);
+        const doc = new DOMParser().parseFromString(unwrapped, 'text/html');
+        const plain = decodeHtmlEntities(doc.body.textContent || unwrapped);
+
+        const tsMatch = plain.match(/(?:CURRENT\s*TIMESTAMP|평가\s*일시|기록\s*일시)\s*[:：]\s*([0-9]{4}[-./][0-9]{1,2}[-./][0-9]{1,2}(?:\s*(?:\/\/)?\s*[0-9]{1,2}:[0-9]{2})?)/i)
+          || plain.match(/(20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?:\s*(?:\/\/)?\s*\d{1,2}:\d{2})?)/);
+        const directiveDateMatch = plain.match(/DIRECTIVE\s*#(\d{2})[-.](\d{2})(\d{2})/i);
+        const foundDate = tsMatch
+          ? tsMatch[1].replace(/\s+/g, ' ').trim()
+          : (directiveDateMatch ? `20${directiveDateMatch[1]}.${directiveDateMatch[2]}.${directiveDateMatch[3]}` : '');
+
+        const callMatch = plain.match(/ASSIGNED\s*CALLSIGN\s*[:：]\s*([^\n—(]+)/i);
+        const curTitle = document.getElementById('exStudioTitle').value.trim();
+        if (foundDate && (!curTitle || curTitle.startsWith('NEW EXCERPT') || curTitle.includes('FIELD LOG'))) {
+          const topic = callMatch ? `COMMISSIONING // ${callMatch[1].trim()}` : 'CLASSIFIED LOG EXCERPT';
+          document.getElementById('exStudioTitle').value = `${foundDate} // ${topic}`;
+        }
+        if (foundDate) {
+          document.getElementById('exStudioSub').value = `${state.profile.callsign} · ${foundDate}`;
+        }
+      }
+      renderExcerptStudioPreview();
     }
 
     function renderExcerptStudioPreview() {
@@ -3232,24 +3307,35 @@
       const font = document.getElementById('exStudioFont').value;
 
       const styles = {
-        tactical: { bg: '#0b121b', border: '#3a5673', title: '#ffffff', sub: '#88c0d0', text: '#d8e1ea', dark: true },
-        parchment: { bg: '#dfd4b8', border: '#8c7a58', title: '#1f1a12', sub: '#5a221b', text: '#241e14', dark: false },
-        crimson: { bg: '#1a0d11', border: '#753844', title: '#f8fafc', sub: '#e06c75', text: '#e2d5d8', dark: true },
-        paper: { bg: '#f8fafc', border: '#cbd5e1', title: '#0f172a', sub: '#475569', text: '#1e293b', dark: false }
+        tactical: { bg: '#09111a', border: '#4c79a6', accent: '#88c0d0', title: '#ffffff', sub: '#88c0d0', text: '#d8e1ea', dark: true },
+        parchment: { bg: '#dfd4b8', border: '#8c7a58', accent: '#821810', title: '#1f1a12', sub: '#821810', text: '#241e14', dark: false },
+        crimson: { bg: '#160b0f', border: '#9e4756', accent: '#e06c75', title: '#f8fafc', sub: '#e06c75', text: '#e8dce0', dark: true },
+        paper: { bg: '#f1f4f7', border: '#64748b', accent: '#1e3a5f', title: '#0f172a', sub: '#1e3a5f', text: '#1e293b', dark: false }
       }[theme];
 
       const fontCls = font === 'serif' ? 'font-hand' : (font === 'mono' ? 'font-mono-tech' : '');
 
       document.getElementById('exStudioPreviewBox').innerHTML = `
-        <div style="background:${styles.bg};border:1.5px solid ${styles.border};color:${styles.text};" class="p-5 sm:p-6 rounded-xl shadow-xl space-y-3">
-          <div class="border-b pb-2.5" style="border-color:${styles.border}66;">
-            <div class="font-mono-tech text-[10px] tracking-widest uppercase font-bold" style="color:${styles.sub};">${escapeHTML(sub)}</div>
-            <div class="text-base sm:text-lg font-black mt-0.5" style="color:${styles.title};">${escapeHTML(title)}</div>
+        <div style="background:${styles.bg};border:1.5px solid ${styles.border};color:${styles.text};" class="p-5 sm:p-6 rounded-xl shadow-2xl space-y-3.5 relative overflow-hidden">
+          <!-- ISOC Top Accent Bar & Corner Crosshair Markers -->
+          <div style="background:${styles.accent};" class="absolute top-0 left-0 right-0 h-1"></div>
+          <div class="absolute right-3 bottom-3 opacity-10 pointer-events-none">${getEmblemSvg(92)}</div>
+
+          <div class="border-b pb-3 flex items-center justify-between gap-2" style="border-color:${styles.border}66;">
+            <div class="min-w-0">
+              <div class="font-mono-tech text-[9.5px] tracking-[0.2em] uppercase font-bold flex items-center gap-1.5" style="color:${styles.sub};">
+                <span>◆ ISOC // ${escapeHTML(sub)}</span>
+              </div>
+              <div class="text-base sm:text-lg font-black mt-1 tracking-tight break-words" style="color:${styles.title};">${escapeHTML(title)}</div>
+            </div>
+            <div class="shrink-0 opacity-85">${getEmblemSvg(30)}</div>
           </div>
-          <div class="${fontCls} text-[13.5px] leading-[1.85] whitespace-pre-line">${formatRichArchiveBody(body, styles.dark)}</div>
-          <div class="pt-2 border-t flex justify-between items-center font-mono-tech text-[9.5px] opacity-70" style="border-color:${styles.border}66;">
-            <span>ISOC // EXCERPT ARCHIVE</span>
-            <span>${escapeHTML(state.profile.serial)}</span>
+
+          <div class="${fontCls} text-[13.5px] leading-[1.85] whitespace-pre-line relative z-10">${formatRichArchiveBody(body, styles.dark)}</div>
+
+          <div class="pt-2.5 border-t flex justify-between items-center font-mono-tech text-[9.5px] opacity-80 relative z-10" style="border-color:${styles.border}66;">
+            <span>NO FLAGS. NO NAMES. ONLY COORDINATES.</span>
+            <span style="color:${styles.sub};font-weight:700;">${escapeHTML(state.profile.serial)}</span>
           </div>
         </div>
       `;
@@ -3257,7 +3343,7 @@
 
     function saveExcerptFromStudio() {
       const title = document.getElementById('exStudioTitle').value.trim() || '장면 발췌';
-      const body = document.getElementById('exStudioBody').value.trim();
+      const body = unwrapCodeFences(document.getElementById('exStudioBody').value.trim());
       if (!body) {
         showToast('저장할 발췌 본문을 입력해 주세요.');
         return;
@@ -3277,49 +3363,155 @@
       jumpToSpread(3);
     }
 
+    function parseExcerptRenderBlocks(rawBody) {
+      const unwrapped = unwrapCodeFences(rawBody);
+      const blocks = [];
+      const hasHtml = /<\/?[a-z][\s\S]*>/i.test(unwrapped);
+
+      if (!hasHtml) {
+        decodeHtmlEntities(unwrapped).split('\n').forEach(line => {
+          const t = line.trim();
+          if (!t) {
+            blocks.push({ type: 'spacer' });
+          } else if (/^\*[^*]+\*$/.test(t)) {
+            blocks.push({ type: 'narration', text: t.slice(1, -1) });
+          } else if (/^["“]/.test(t)) {
+            blocks.push({ type: 'quote', text: t });
+          } else {
+            blocks.push({ type: 'text', text: t });
+          }
+        });
+        return blocks;
+      }
+
+      // Split mixed narrative + HTML blocks cleanly
+      const parts = unwrapped.split(/(<div[\s\S]*?<\/div>)/gi).filter(p => p && p.trim());
+      parts.forEach(part => {
+        if (/^<div/i.test(part.trim())) {
+          const doc = new DOMParser().parseFromString(part, 'text/html');
+          const rootDiv = doc.body.firstElementChild;
+          const cardLines = [];
+          if (rootDiv) {
+            // Walk child blocks/lines inside the HTML box
+            const rawInner = rootDiv.innerHTML
+              .replace(/<br\s*\/?>/gi, '\n')
+              .replace(/<\/div>/gi, '\n')
+              .replace(/<\/p>/gi, '\n');
+            const tmpDoc = new DOMParser().parseFromString(rawInner, 'text/html');
+            const fullText = decodeHtmlEntities(tmpDoc.body.textContent || '');
+            fullText.split('\n').forEach(l => {
+              const trimmed = l.trim();
+              if (trimmed) cardLines.push(trimmed);
+            });
+          }
+          if (cardLines.length > 0) {
+            blocks.push({ type: 'htmlBox', lines: cardLines });
+          }
+        } else {
+          const doc = new DOMParser().parseFromString(part, 'text/html');
+          const plainPart = decodeHtmlEntities(doc.body.textContent || part);
+          plainPart.split('\n').forEach(l => {
+            const t = l.trim();
+            if (!t) {
+              blocks.push({ type: 'spacer' });
+            } else if (/^\*[^*]+\*$/.test(t)) {
+              blocks.push({ type: 'narration', text: t.slice(1, -1) });
+            } else if (/^["“]/.test(t)) {
+              blocks.push({ type: 'quote', text: t });
+            } else {
+              blocks.push({ type: 'text', text: t });
+            }
+          });
+        }
+      });
+
+      return blocks;
+    }
+
     function exportExcerptPng() {
       const title = document.getElementById('exStudioTitle').value.trim() || 'ISOC EXCERPT';
       const sub = document.getElementById('exStudioSub').value.trim() || 'ISOC ARCHIVE';
       const rawBody = document.getElementById('exStudioBody').value.trim() || '';
-      const plainBody = rawBody.replace(/<[^>]*>/g, '');
       const theme = document.getElementById('exStudioTheme').value;
 
       const palette = {
-        tactical: { bg: '#0b121b', border: '#4c79a6', title: '#ffffff', sub: '#88c0d0', text: '#d8e1ea', quote: '#88c0d0' },
-        parchment: { bg: '#dfd4b8', border: '#8c7a58', title: '#1f1a12', sub: '#821810', text: '#241e14', quote: '#13315c' },
-        crimson: { bg: '#1a0d11', border: '#9e4756', title: '#ffffff', sub: '#e06c75', text: '#e8dce0', quote: '#f2c97d' },
-        paper: { bg: '#f8fafc', border: '#94a3b8', title: '#0f172a', sub: '#334155', text: '#1e293b', quote: '#1d4ed8' }
+        tactical: {
+          bg: '#09111a', bg2: '#0f1c2b', border: '#4c79a6', accent: '#88c0d0', core: '#ebcb8b',
+          title: '#ffffff', sub: '#88c0d0', text: '#d8e1ea', narration: '#9fb2c4', quote: '#88c0d0',
+          boxBg: '#111924', boxBorder: '#2c435c', boxAccent: '#38bdf8'
+        },
+        parchment: {
+          bg: '#dfd4b8', bg2: '#d2c39f', border: '#8c7a58', accent: '#821810', core: '#13315c',
+          title: '#1f1a12', sub: '#821810', text: '#241e14', narration: '#59503f', quote: '#13315c',
+          boxBg: '#cfc1a1', boxBorder: '#8a764e', boxAccent: '#821810'
+        },
+        crimson: {
+          bg: '#160b0f', bg2: '#241117', border: '#9e4756', accent: '#e06c75', core: '#f2c97d',
+          title: '#ffffff', sub: '#e06c75', text: '#e8dce0', narration: '#c4adb4', quote: '#f2c97d',
+          boxBg: '#211015', boxBorder: '#6e3240', boxAccent: '#e06c75'
+        },
+        paper: {
+          bg: '#f1f4f7', bg2: '#e2e8f0', border: '#64748b', accent: '#1e3a5f', core: '#0f172a',
+          title: '#0f172a', sub: '#1e3a5f', text: '#1e293b', narration: '#475569', quote: '#1d4ed8',
+          boxBg: '#e2e8f0', boxBorder: '#94a3b8', boxAccent: '#1e3a5f'
+        }
       }[theme];
 
-      const W = 720;
-      const pad = 44;
+      const W = 760;
+      const pad = 48;
       const maxW = W - pad * 2;
       const tempCanvas = document.createElement('canvas');
       const tctx = tempCanvas.getContext('2d');
-      tctx.font = '500 18px "Malgun Gothic", sans-serif';
 
-      const wrappedLines = [];
-      plainBody.split('\n').forEach(para => {
-        if (!para.trim()) {
-          wrappedLines.push({ text: '', isQuote: false });
-          return;
-        }
-        const isQuote = /^["“]/.test(para.trim());
+      function wrapLinesForWidth(text, fontSpec, widthLimit) {
+        tctx.font = fontSpec;
+        const out = [];
         let line = '';
-        for (let i = 0; i < para.length; i++) {
-          const test = line + para[i];
-          if (tctx.measureText(test).width > maxW && line.length > 0) {
-            wrappedLines.push({ text: line, isQuote });
-            line = para[i];
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const test = line + ch;
+          if (tctx.measureText(test).width > widthLimit && line.length > 0) {
+            out.push(line);
+            line = ch;
           } else {
             line = test;
           }
         }
-        if (line) wrappedLines.push({ text: line, isQuote });
+        if (line) out.push(line);
+        return out;
+      }
+
+      const rawBlocks = parseExcerptRenderBlocks(rawBody);
+      const layoutItems = [];
+      const lineH = 29;
+
+      rawBlocks.forEach(blk => {
+        if (blk.type === 'spacer') {
+          layoutItems.push({ kind: 'spacer', h: 14 });
+        } else if (blk.type === 'htmlBox') {
+          const boxPadX = 18;
+          const boxPadY = 14;
+          const boxInnerW = maxW - boxPadX * 2;
+          const wrappedBoxLines = [];
+          blk.lines.forEach((bl, idx) => {
+            const isHeaderLine = idx === 0 || /^\[ISOC|^[A-Z\s&]+:/.test(bl);
+            const fSpec = isHeaderLine ? '700 13.5px "JetBrains Mono", monospace' : '500 13.5px "Malgun Gothic", sans-serif';
+            const subLines = wrapLinesForWidth(bl, fSpec, boxInnerW);
+            subLines.forEach(sl => wrappedBoxLines.push({ text: sl, isHeader: isHeaderLine, font: fSpec }));
+          });
+          const boxH = boxPadY * 2 + wrappedBoxLines.length * 22;
+          layoutItems.push({ kind: 'htmlBox', lines: wrappedBoxLines, h: boxH + 12, boxH, boxPadX, boxPadY });
+        } else {
+          const fSpec = blk.type === 'quote'
+            ? '700 17.5px "Malgun Gothic", sans-serif'
+            : (blk.type === 'narration' ? 'italic 16.5px "Malgun Gothic", sans-serif' : '400 17px "Malgun Gothic", sans-serif');
+          const lines = wrapLinesForWidth(blk.text, fSpec, maxW);
+          lines.forEach(l => layoutItems.push({ kind: blk.type, text: l, font: fSpec, h: lineH }));
+        }
       });
 
-      const lineH = 30;
-      const H = Math.max(360, 190 + wrappedLines.length * lineH);
+      const contentH = layoutItems.reduce((acc, it) => acc + it.h, 0);
+      const H = Math.max(420, 210 + contentH);
       const scale = 2;
       const canvas = document.createElement('canvas');
       canvas.width = W * scale;
@@ -3327,48 +3519,138 @@
       const ctx = canvas.getContext('2d');
       ctx.scale(scale, scale);
 
-      ctx.fillStyle = palette.bg;
+      // Background Gradient
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, palette.bg);
+      bgGrad.addColorStop(1, palette.bg2);
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = palette.border;
-      ctx.lineWidth = 3;
-      ctx.strokeRect(12, 12, W - 24, H - 24);
 
+      // Subtle Tactical Grid Lines
+      ctx.strokeStyle = 'rgba(136, 192, 208, 0.045)';
+      ctx.lineWidth = 1;
+      for (let gx = 24; gx < W; gx += 24) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, H); ctx.stroke();
+      }
+      for (let gy = 24; gy < H; gy += 24) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
+      }
+
+      // Top ISOC Command Stripe
+      ctx.fillStyle = palette.accent;
+      ctx.fillRect(14, 14, W - 28, 4);
+
+      // Outer Frame & 4 Corner Crosshair Brackets
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(14, 14, W - 28, H - 28);
+
+      ctx.strokeStyle = palette.accent;
+      ctx.lineWidth = 2.5;
+      const bLen = 18;
+      // Top-Left, Top-Right, Bottom-Left, Bottom-Right brackets
+      ctx.beginPath();
+      ctx.moveTo(14, 14 + bLen); ctx.lineTo(14, 14); ctx.lineTo(14 + bLen, 14);
+      ctx.moveTo(W - 14 - bLen, 14); ctx.lineTo(W - 14, 14); ctx.lineTo(W - 14, 14 + bLen);
+      ctx.moveTo(14, H - 14 - bLen); ctx.lineTo(14, H - 14); ctx.lineTo(14 + bLen, H - 14);
+      ctx.moveTo(W - 14 - bLen, H - 14); ctx.lineTo(W - 14, H - 14); ctx.lineTo(W - 14, H - 14 - bLen);
+      ctx.stroke();
+
+      // ISOC Reticle Watermark in Bottom Right
+      ctx.save();
+      ctx.globalAlpha = 0.09;
+      const wmX = W - 115, wmY = H - 115, wmR = 72;
+      ctx.strokeStyle = palette.accent;
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(wmX, wmY, wmR, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(wmX, wmY, wmR * 0.65, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(wmX - wmR * 1.15, wmY); ctx.lineTo(wmX + wmR * 1.15, wmY);
+      ctx.moveTo(wmX, wmY - wmR * 1.15); ctx.lineTo(wmX, wmY + wmR * 1.15);
+      ctx.stroke();
+      ctx.restore();
+
+      // Header Tag & Title
       ctx.fillStyle = palette.sub;
-      ctx.font = '700 13px "JetBrains Mono", monospace';
-      ctx.fillText(sub.toUpperCase(), pad, 56);
+      ctx.font = '700 12px "JetBrains Mono", monospace';
+      ctx.fillText(`◆ ISOC // ${sub.toUpperCase()}`, pad, 56);
 
       ctx.fillStyle = palette.title;
-      ctx.font = '800 24px "Malgun Gothic", sans-serif';
-      ctx.fillText(title, pad, 90, maxW);
+      ctx.font = '800 22px "Malgun Gothic", sans-serif';
+      ctx.fillText(title, pad, 88, maxW);
 
+      // Header Divider
       ctx.strokeStyle = palette.border;
       ctx.lineWidth = 1;
       ctx.beginPath();
-      ctx.moveTo(pad, 110);
-      ctx.lineTo(W - pad, 110);
+      ctx.moveTo(pad, 108);
+      ctx.lineTo(W - pad, 108);
       ctx.stroke();
 
-      let curY = 148;
-      wrappedLines.forEach(item => {
-        if (!item.text) {
-          curY += lineH * 0.65;
+      // Render Body Items
+      let curY = 144;
+      layoutItems.forEach(item => {
+        if (item.kind === 'spacer') {
+          curY += item.h;
           return;
         }
-        ctx.fillStyle = item.isQuote ? palette.quote : palette.text;
-        ctx.font = `${item.isQuote ? '700' : '400'} 18px "Malgun Gothic", sans-serif`;
+        if (item.kind === 'htmlBox') {
+          const bx = pad;
+          const by = curY - 14;
+          ctx.fillStyle = palette.boxBg;
+          ctx.fillRect(bx, by, maxW, item.boxH);
+          ctx.strokeStyle = palette.boxBorder;
+          ctx.lineWidth = 1.2;
+          ctx.strokeRect(bx, by, maxW, item.boxH);
+          // Left accent bar inside HTML box
+          ctx.fillStyle = palette.boxAccent;
+          ctx.fillRect(bx, by, 4, item.boxH);
+
+          let innerY = by + item.boxPadY + 14;
+          item.lines.forEach(bl => {
+            ctx.fillStyle = bl.isHeader ? palette.boxAccent : palette.text;
+            ctx.font = bl.font;
+            ctx.fillText(bl.text, bx + item.boxPadX, innerY);
+            innerY += 22;
+          });
+          curY += item.h;
+          return;
+        }
+
+        if (item.kind === 'quote') {
+          ctx.fillStyle = palette.quote;
+        } else if (item.kind === 'narration') {
+          ctx.fillStyle = palette.narration;
+        } else {
+          ctx.fillStyle = palette.text;
+        }
+        ctx.font = item.font;
         ctx.fillText(item.text, pad, curY);
-        curY += lineH;
+        curY += item.h;
       });
 
+      // Footer Divider & ISOC Motto / Serial
+      ctx.strokeStyle = palette.border;
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(pad, H - 56);
+      ctx.lineTo(W - pad, H - 56);
+      ctx.stroke();
+
+      ctx.fillStyle = palette.narration;
+      ctx.font = '600 11px "JetBrains Mono", monospace';
+      ctx.fillText('NO FLAGS. NO NAMES. ONLY COORDINATES.', pad, H - 32);
+
       ctx.fillStyle = palette.sub;
-      ctx.font = '600 12px "JetBrains Mono", monospace';
-      ctx.fillText(`ISOC // EXCERPT ARCHIVE · ${state.profile.serial}`, pad, H - 32);
+      ctx.textAlign = 'right';
+      ctx.fillText(`ISOC ARCHIVE // ${state.profile.serial}`, W - pad, H - 32);
+      ctx.textAlign = 'left';
 
       const link = document.createElement('a');
       link.download = `ISOC_EXCERPT_${Date.now()}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
-      showToast('발췌 카드가 고해상도 PNG 이미지로 저장되었습니다.');
+      showToast('ISOC 기밀 발췌 카드가 고해상도 PNG 이미지로 저장되었습니다.');
     }
 
     /* =========================================================================
