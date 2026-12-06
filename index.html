@@ -99,7 +99,7 @@
       box-shadow: -3px 0 8px rgba(0, 0, 0, 0.75), 3px 0 8px rgba(0, 0, 0, 0.75);
     }
 
-    /* Field Waterproof Paper */
+    /* Field Waterproof Paper (Default Cream) */
     .field-paper {
       background-color: #d9cfb4;
       background-image:
@@ -175,17 +175,6 @@
     }
     .id-card-pulled-portrait {
       transform: translateY(-16px) scale(1.02) !important;
-      z-index: 35 !important;
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.88), 0 0 0 1.5px rgba(136, 192, 208, 0.65) !important;
-    }
-    .id-card-slide.portrait-card {
-      transform: translateY(82px);
-    }
-    .id-card-slide.portrait-card:hover {
-      transform: translateY(64px);
-    }
-    .id-card-pulled-portrait {
-      transform: translateY(-22px) scale(1.02) !important;
       z-index: 35 !important;
       box-shadow: 0 22px 44px rgba(0, 0, 0, 0.88), 0 0 0 1.5px rgba(136, 192, 208, 0.65) !important;
     }
@@ -281,12 +270,12 @@
   <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4 sm:py-6">
 
     <!-- =====================================================================
-         VIEW 0: INITIAL CUSTOMIZATION WIZARD (첫 접속 커스터마이징)
+         VIEW 0: CUSTOMIZATION WIZARD (수첩 꾸미기)
     ====================================================================== -->
     <section id="setupWizardView" class="hidden w-full max-w-3xl bg-[#0c141f] border border-[#2c4257] rounded-2xl p-5 sm:p-8 shadow-2xl space-y-6 my-auto">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#223447] pb-4">
         <div>
-          <div class="font-mono-tech text-[11px] text-[#88c0d0] tracking-widest font-bold">INITIALIZATION // PERSONAL FIELD NOTEBOOK</div>
+          <div class="font-mono-tech text-[11px] text-[#88c0d0] tracking-widest font-bold">CUSTOMIZATION // PERSONAL FIELD NOTEBOOK</div>
           <h1 class="text-lg sm:text-2xl font-black text-white mt-0.5">ISOC 개인 작전수첩 커스터마이징</h1>
         </div>
         <span class="font-mono-tech text-[10px] px-2.5 py-1 rounded bg-[#132233] border border-[#3d6080] text-[#ebcb8b]">
@@ -317,60 +306,78 @@
         </div>
       </div>
 
-      <!-- Cover Leather & Elastic Band Selection -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+      <!-- Cover Leather, Elastic Band & Inner Paper Selection -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
         <div>
-          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">01. 가죽 커버 외피 색상 (COVER LEATHER)</label>
-          <div class="grid grid-cols-5 gap-1.5">
+          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">01. 가죽 커버 색상</label>
+          <div class="grid grid-cols-5 gap-1">
             <button type="button" onclick="selectWizardCover('obsidian')" data-cov="obsidian" class="cov-btn p-2 rounded-lg border border-[#88c0d0] bg-[#11161d] text-center cursor-pointer">
-              <span class="block w-4 h-4 rounded-full bg-[#11161d] border border-white/30 mx-auto mb-1"></span>
-              <span class="font-mono-tech text-[9.5px] text-white font-bold">블랙</span>
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#11161d] border border-white/30 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-white font-bold">블랙</span>
             </button>
             <button type="button" onclick="selectWizardCover('navy')" data-cov="navy" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#0d1b2a] text-center cursor-pointer">
-              <span class="block w-4 h-4 rounded-full bg-[#13283d] border border-[#88c0d0]/50 mx-auto mb-1"></span>
-              <span class="font-mono-tech text-[9.5px] text-[#c5d3e0]">네이비</span>
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#13283d] border border-[#88c0d0]/50 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">네이비</span>
             </button>
             <button type="button" onclick="selectWizardCover('olive')" data-cov="olive" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#161d14] text-center cursor-pointer">
-              <span class="block w-4 h-4 rounded-full bg-[#202b1d] border border-[#8fa876]/50 mx-auto mb-1"></span>
-              <span class="font-mono-tech text-[9.5px] text-[#c5d3e0]">올리브</span>
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#202b1d] border border-[#8fa876]/50 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">올리브</span>
             </button>
             <button type="button" onclick="selectWizardCover('crimson')" data-cov="crimson" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#211115] text-center cursor-pointer">
-              <span class="block w-4 h-4 rounded-full bg-[#2e171d] border border-[#e06c75]/50 mx-auto mb-1"></span>
-              <span class="font-mono-tech text-[9.5px] text-[#c5d3e0]">크림슨</span>
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#2e171d] border border-[#e06c75]/50 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">크림슨</span>
             </button>
             <button type="button" onclick="selectWizardCover('white')" data-cov="white" class="cov-btn p-2 rounded-lg border border-[#26394d] bg-[#e9edf2] text-center cursor-pointer">
-              <span class="block w-4 h-4 rounded-full bg-white border border-slate-400 mx-auto mb-1"></span>
-              <span class="font-mono-tech text-[9.5px] text-slate-900 font-bold">화이트</span>
+              <span class="block w-3.5 h-3.5 rounded-full bg-white border border-slate-400 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-slate-900 font-bold">화이트</span>
             </button>
           </div>
         </div>
 
         <div>
-          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">02. 고정 고무밴드 색상 (ELASTIC BAND)</label>
-          <div class="grid grid-cols-6 gap-1.5">
-            <button type="button" onclick="selectWizardBand('black')" data-band="black" class="band-btn p-2 rounded-lg border border-[#88c0d0] bg-[#091018] text-center cursor-pointer" title="전술 블랙">
-              <span class="block w-4 h-4 rounded-full bg-[#11161d] border border-white/30 mx-auto mb-1"></span>
+          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">02. 고무밴드 색상</label>
+          <div class="grid grid-cols-3 gap-1">
+            <button type="button" onclick="selectWizardBand('black')" data-band="black" class="band-btn p-1.5 rounded-lg border border-[#88c0d0] bg-[#091018] text-center cursor-pointer">
+              <span class="block w-3 h-3 rounded-full bg-[#11161d] border border-white/30 mx-auto mb-0.5"></span>
               <span class="font-mono-tech text-[9px] text-white">흑색</span>
             </button>
-            <button type="button" onclick="selectWizardBand('ice')" data-band="ice" class="band-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="해무 아이스">
-              <span class="block w-4 h-4 rounded-full bg-[#88c0d0] mx-auto mb-1"></span>
+            <button type="button" onclick="selectWizardBand('ice')" data-band="ice" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer">
+              <span class="block w-3 h-3 rounded-full bg-[#88c0d0] mx-auto mb-0.5"></span>
               <span class="font-mono-tech text-[9px] text-[#c5d3e0]">빙청</span>
             </button>
-            <button type="button" onclick="selectWizardBand('olive')" data-band="olive" class="band-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="전술 올리브">
-              <span class="block w-4 h-4 rounded-full bg-[#6d8556] mx-auto mb-1"></span>
+            <button type="button" onclick="selectWizardBand('olive')" data-band="olive" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer">
+              <span class="block w-3 h-3 rounded-full bg-[#6d8556] mx-auto mb-0.5"></span>
               <span class="font-mono-tech text-[9px] text-[#c5d3e0]">녹색</span>
             </button>
-            <button type="button" onclick="selectWizardBand('crimson')" data-band="crimson" class="band-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="야간 크림슨">
-              <span class="block w-4 h-4 rounded-full bg-[#b84a54] mx-auto mb-1"></span>
+            <button type="button" onclick="selectWizardBand('crimson')" data-band="crimson" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer">
+              <span class="block w-3 h-3 rounded-full bg-[#b84a54] mx-auto mb-0.5"></span>
               <span class="font-mono-tech text-[9px] text-[#c5d3e0]">적색</span>
             </button>
-            <button type="button" onclick="selectWizardBand('gold')" data-band="gold" class="band-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="엠버 골드">
-              <span class="block w-4 h-4 rounded-full bg-[#d9b873] mx-auto mb-1"></span>
+            <button type="button" onclick="selectWizardBand('gold')" data-band="gold" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer">
+              <span class="block w-3 h-3 rounded-full bg-[#d9b873] mx-auto mb-0.5"></span>
               <span class="font-mono-tech text-[9px] text-[#c5d3e0]">금색</span>
             </button>
-            <button type="button" onclick="selectWizardBand('white')" data-band="white" class="band-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="아크틱 화이트">
-              <span class="block w-4 h-4 rounded-full bg-[#f1f5f9] border border-slate-400 mx-auto mb-1"></span>
+            <button type="button" onclick="selectWizardBand('white')" data-band="white" class="band-btn p-1.5 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer">
+              <span class="block w-3 h-3 rounded-full bg-[#f1f5f9] border border-slate-400 mx-auto mb-0.5"></span>
               <span class="font-mono-tech text-[9px] text-[#c5d3e0]">백색</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block font-mono-tech text-[11px] text-[#8fa4b8] mb-2">03. 속지 컬러 (INNER PAPER)</label>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="selectWizardPaper('cream')" data-paper="cream" class="paper-btn p-2 rounded-lg border border-[#88c0d0] bg-[#091018] text-center cursor-pointer" title="기본 미색 방수지">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#d9cfb4] border border-[#6b5d3f] mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-white font-bold">미색지</span>
+            </button>
+            <button type="button" onclick="selectWizardPaper('ivory')" data-paper="ivory" class="paper-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="밝은 문서 백지">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#f1f4f7] border border-slate-400 mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">백지</span>
+            </button>
+            <button type="button" onclick="selectWizardPaper('slate')" data-paper="slate" class="paper-btn p-2 rounded-lg border border-[#26394d] bg-[#091018] text-center cursor-pointer" title="저반사 전술 그레이지">
+              <span class="block w-3.5 h-3.5 rounded-full bg-[#1c2530] border border-[#546e87] mx-auto mb-1"></span>
+              <span class="font-mono-tech text-[9px] text-[#c5d3e0]">전술지</span>
             </button>
           </div>
         </div>
@@ -430,7 +437,7 @@
 
       <div class="pt-4 border-t border-[#223447] flex justify-end gap-2">
         <button type="button" onclick="completeSetupWizard()" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#88c0d0] hover:bg-[#9fd2e0] text-[#071019] font-extrabold text-xs tracking-wide shadow-lg transition cursor-pointer">
-          설정 적용 및 작전수첩 생성 →
+          설정 적용 및 작전수첩 저장 →
         </button>
       </div>
     </section>
@@ -450,11 +457,8 @@
       <div id="closedFrontCoverBox" onclick="openNotebook()" role="button" tabindex="0" aria-label="작전수첩 펼치기"
            class="cover-obsidian leather-shell relative w-full aspect-[3/4.35] rounded-r-2xl rounded-l-md p-6 sm:p-8 flex flex-col justify-between cursor-pointer group select-none border border-[#2b3f54] hover:border-[#88c0d0]/70 transition-all">
 
-        <!-- Spine Creases -->
         <div class="absolute top-0 bottom-0 left-3.5 w-[2px] bg-black/75 shadow-[1px_0_0_rgba(255,255,255,0.08)]"></div>
         <div class="absolute top-0 bottom-0 left-5 w-[1px] bg-white/10"></div>
-
-        <!-- Elastic Band -->
         <div id="closedElasticBand" class="elastic-band absolute top-0 bottom-0 right-9 sm:right-11 w-5 sm:w-6 z-10 pointer-events-none"></div>
 
         <div class="leather-stitch w-full h-full rounded-r-xl rounded-l-sm p-5 sm:p-6 flex flex-col justify-between relative">
@@ -500,15 +504,13 @@
         </div>
       </div>
 
-      <!-- BACK OUTER COVER (뒷표지 겉면) -->
+      <!-- BACK OUTER COVER -->
       <div id="closedBackCoverBox" onclick="openNotebook()" role="button" tabindex="0" aria-label="뒷표지에서 수첩 펼치기"
            class="hidden cover-obsidian leather-shell relative w-full aspect-[3/4.35] rounded-l-2xl rounded-r-md p-6 sm:p-8 flex flex-col justify-between cursor-pointer group select-none border border-[#2b3f54] hover:border-[#88c0d0]/70 transition-all">
 
-        <!-- Right Spine Creases (Reversed for Back Cover) -->
         <div class="absolute top-0 bottom-0 right-3.5 w-[2px] bg-black/75 shadow-[-1px_0_0_rgba(255,255,255,0.08)]"></div>
         <div class="absolute top-0 bottom-0 right-5 w-[1px] bg-white/10"></div>
 
-        <!-- Elastic Band Rear Strap & Rivets -->
         <div id="closedBackElasticBand" class="elastic-band absolute top-0 bottom-0 left-9 sm:left-11 w-5 sm:w-6 z-10 pointer-events-none flex flex-col justify-between py-6 items-center">
           <span class="w-2 h-2 rounded-full bg-[#334155] border border-black/60"></span>
           <span class="w-2 h-2 rounded-full bg-[#334155] border border-black/60"></span>
@@ -521,7 +523,6 @@
             </span>
           </div>
 
-          <!-- Debossed Center Seal -->
           <div class="my-auto flex flex-col items-center space-y-3 opacity-80">
             <div id="backCoverEmblemMount" class="w-20 h-20 opacity-75"></div>
             <div id="backCoverMotto" class="font-mono-tech text-[10px] tracking-[0.2em] text-[#6d849c] max-w-[210px] leading-relaxed">
@@ -529,7 +530,6 @@
             </div>
           </div>
 
-          <!-- Bottom Debossed Serial & Barcode Stamp -->
           <div class="w-full pl-8 flex items-end justify-between text-left">
             <div>
               <div id="backCoverSerialStamp" class="font-mono-tech text-[10px] font-bold tracking-[0.16em] text-[#6d849c]">
@@ -563,7 +563,7 @@
 00. 표지안쪽 · ID슬롯
           </button>
           <button type="button" onclick="jumpToSpread(1)" data-tab="1" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
-1. 수칙 · 인사기록부
+01. 수칙 · 인사기록부
           </button>
           <button type="button" onclick="jumpToSpread(2)" data-tab="2" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
 02. 작전일지 · 메모
@@ -589,7 +589,7 @@
         </div>
       </div>
 
-      <!-- Random Active Agent Overdue Evaluation Sticky Note (Shown when !평가 is overdue by time or new logs) -->
+      <!-- Random Active Agent Overdue Evaluation Sticky Note -->
       <div id="isobEvalStickyNote" style="background-color:#1a0e12;border-color:rgba(248,113,113,0.8);" class="hidden w-full border-2 rounded-xl px-4 py-3 shadow-2xl relative overflow-hidden">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-start gap-3">
@@ -602,7 +602,7 @@
                 <span id="isobStickyReason" class="text-[#fca5a5] font-bold">평가 갱신 주기 초과</span>
               </div>
               <p id="stickyAgentMessage" class="text-xs text-[#e2e8f0] leading-relaxed">
-                「작전 및 기록이 누적되었음에도 <b class="text-white">!평가</b> 인사기록이 갱신되지 않았다. 규정에 따라 최신 실전 평가 로그를 제출하고 수첩에 기록할 것. — <b class="text-[#f87171]">Capt. Moq (ISOB 수석 감찰관)</b>」
+                「작전 및 기록이 누적되었음에도 <b class="text-white">!평가</b> 인사기록이 갱신되지 않았다. 규정에 따라 최신 실전 평가 로그를 제출하고 수첩에 기록할 것. — <b style="color:#f87171;">Capt. Moq (ISOB 수석 감찰관)</b>」
               </p>
             </div>
           </div>
@@ -682,7 +682,6 @@
       <div class="p-4 space-y-3 text-xs max-h-[82vh] overflow-y-auto page-scroll">
         <input type="hidden" id="ingestEditId" />
 
-        <!-- Raw Log Paste Box -->
         <div class="bg-[#091018] border border-[#24374a] rounded-xl p-3 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <span class="text-[11px] font-bold text-[#88c0d0]">1단계: 케이브덕 로그 또는 HTML 소스 붙여넣기</span>
@@ -699,7 +698,6 @@
             class="w-full bg-[#060a0f] border border-[#1d2c3c] rounded-lg p-2.5 text-xs text-[#d8e1ea] placeholder-[#556c82] outline-none leading-relaxed"></textarea>
         </div>
 
-        <!-- Destination, Ink Color, Photo Attachment -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
           <div>
             <label class="block text-[10.5px] text-[#8fa4b8] mb-1">저장 위치 (탭)</label>
@@ -764,7 +762,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 2: AI CHAT EXCERPT STUDIO (장문 발췌기 & 고해상도 PNG 저장)
+       MODAL 2: AI CHAT EXCERPT STUDIO
   ====================================================================== -->
   <div id="excerptStudioModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="w-full max-w-4xl bg-[#0c141f] border border-[#355270] rounded-2xl shadow-2xl overflow-hidden font-mono-tech my-auto">
@@ -779,7 +777,6 @@
       </div>
 
       <div class="p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 max-h-[84vh] overflow-y-auto page-scroll">
-        <!-- Left Input -->
         <div class="lg:col-span-6 space-y-3 text-xs">
           <div>
             <label class="block text-[10.5px] text-[#8fa4b8] mb-1">장면 제목 / 에피소드</label>
@@ -798,7 +795,7 @@
                 붙여넣기
               </button>
             </div>
-            <textarea id="exStudioBody" rows="9" oninput="renderExcerptStudioPreview()" placeholder="AI 채팅 로그의 서사와 대사("...")를 그대로 붙여넣으세요. HTML 색상 태그도 자동 반영됩니다."
+            <textarea id="exStudioBody" rows="9" oninput="renderExcerptStudioPreview()" placeholder="AI 채팅 로그의 서사와 대사(&quot;...&quot;)를 그대로 붙여넣으세요. HTML 색상 태그도 자동 반영됩니다."
               class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
           </div>
           <div class="grid grid-cols-2 gap-2">
@@ -822,7 +819,6 @@
           </div>
         </div>
 
-        <!-- Right Live Card Preview -->
         <div class="lg:col-span-6 flex flex-col justify-between bg-[#070b11] border border-[#223447] rounded-xl p-3.5">
           <div class="text-[10px] text-[#7c94ab] mb-2 flex justify-between">
             <span>LIVE EXCERPT CARD PREVIEW</span>
@@ -886,9 +882,6 @@
           </div>
           <textarea id="oocZettelOutput" rows="8" required placeholder="AI가 출력한 결과물이나 케이브덕 HTML 태그(<div style=&quot;...&quot;>, <span style=&quot;...&quot;>)를 그대로 붙여넣으세요..."
             class="w-full bg-[#070c12] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
-          <p class="text-[10px] text-[#7c94ab] mt-1">
-            ※ HTML 태그가 포함되어 있으면 인라인 스타일과 색상이 그대로 렌더링되며, 일반 텍스트/마크다운은 구조화 서식으로 표시됩니다.
-          </p>
         </div>
 
         <div class="pt-3 border-t border-[#223447] flex justify-end gap-2">
@@ -936,7 +929,7 @@
 
         <div>
           <div class="flex items-center justify-between mb-1">
-            <label class="text-[10px] text-[#f87171] font-bold">!평가 HTML 코드 또는 출력 원문 붙여넣기</label>
+            <label class="text-[10.5px] text-[#f87171] font-bold">!평가 HTML 코드 또는 출력 원문 붙여넣기</label>
             <button type="button" onclick="pasteToEvalHtml()" class="px-2.5 py-0.5 rounded bg-[#29151b] border border-[#6e3240] text-[10px] text-[#fca5a5] cursor-pointer">
               <i class="fa-regular fa-paste mr-1"></i>클립보드 붙여넣기
             </button>
@@ -961,7 +954,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 4: DETACHED ID CARD VIEWER (포켓에서 완전히 꺼내어 확대/전환)
+       MODAL 4: DETACHED ID CARD VIEWER
   ====================================================================== -->
   <div id="detachedCardModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="w-full max-w-lg bg-[#0c141f] border border-[#355270] rounded-2xl p-5 shadow-2xl space-y-4 font-mono-tech">
@@ -1124,6 +1117,7 @@
       profile: {
         coverTheme: 'obsidian',
         bandColor: 'black',
+        paperTheme: 'cream',
         bureau: 'UNASSIGNED',
         palette: 'ice',
         engraving: 'ZERO-COORDINATE;',
@@ -1229,7 +1223,6 @@
         .replace(/'/g, '&#39;');
     }
 
-    /* Safe HTML renderer that preserves inline colors/styles while stripping scripts */
     function renderSafeRichHTML(raw) {
       if (!raw) return '';
       const hasHtmlTags = /<\/?[a-z][\s\S]*>/i.test(raw);
@@ -1249,7 +1242,6 @@
       return doc.body.innerHTML;
     }
 
-    /* Formats both HTML snippets and Markdown-styled OOC/Excerpt text cleanly */
     function formatRichArchiveBody(raw, darkMode = false) {
       if (!raw) return '';
       if (/<(div|table|section|article|blockquote|ul|ol|h[1-6]|p)\b/i.test(raw)) {
@@ -1342,6 +1334,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && parsed.profile && Array.isArray(parsed.entries)) {
+            if (!parsed.profile.paperTheme) parsed.profile.paperTheme = 'cream';
             if (!Array.isArray(parsed.oocZettels)) parsed.oocZettels = [];
             if (!Array.isArray(parsed.evaluations)) parsed.evaluations = JSON.parse(JSON.stringify(DEFAULT_STATE.evaluations));
             if (!parsed.evalTracker) {
@@ -1468,6 +1461,39 @@
       });
     }
 
+    function selectWizardPaper(paper) {
+      state.profile.paperTheme = paper;
+      document.querySelectorAll('.paper-btn').forEach(btn => {
+        if (btn.dataset.paper === paper) {
+          btn.style.borderColor = '#88c0d0';
+          btn.style.boxShadow = '0 0 0 1px #88c0d0';
+        } else {
+          btn.style.borderColor = '#26394d';
+          btn.style.boxShadow = 'none';
+        }
+      });
+    }
+
+    function getPaperSurfaceStyle() {
+      const p = (state && state.profile && state.profile.paperTheme) || 'cream';
+      if (p === 'ivory') {
+        return {
+          isDark: false,
+          style: 'background-color:#f1f4f7;background-image:linear-gradient(rgba(100,116,139,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(100,116,139,0.08) 1px,transparent 1px);background-size:22px 22px;color:#1e293b;box-shadow:inset 0 0 26px rgba(148,163,184,0.28);'
+        };
+      }
+      if (p === 'slate') {
+        return {
+          isDark: true,
+          style: 'background-color:#1c2530;background-image:linear-gradient(rgba(148,163,184,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,0.06) 1px,transparent 1px);background-size:22px 22px;color:#dce5ef;box-shadow:inset 0 0 30px rgba(0,0,0,0.55);'
+        };
+      }
+      return {
+        isDark: false,
+        style: ''
+      };
+    }
+
     function openSetupWizard() {
       isNotebookOpen = false;
       document.getElementById('closedCoverView').classList.add('hidden');
@@ -1481,6 +1507,7 @@
       const p = state.profile;
       selectWizardCover(p.coverTheme || 'obsidian');
       selectWizardBand(p.bandColor || 'black');
+      selectWizardPaper(p.paperTheme || 'cream');
       document.getElementById('wizBureau').value = p.bureau || 'UNASSIGNED';
       document.getElementById('wizPalette').value = p.palette || 'ice';
       document.getElementById('wizEngraving').value = p.engraving || 'ZERO-COORDINATE;';
@@ -1612,7 +1639,7 @@
         const bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
         const decoder = new TextDecoder();
-        let offset = 8; // skip PNG signature
+        let offset = 8;
         while (offset + 12 <= bytes.length) {
           const len = (bytes[offset] << 24) | (bytes[offset + 1] << 16) | (bytes[offset + 2] << 8) | bytes[offset + 3];
           const type = String.fromCharCode(bytes[offset + 4], bytes[offset + 5], bytes[offset + 6], bytes[offset + 7]);
@@ -1984,7 +2011,6 @@
 
       return `
         <div class="${covClass} w-full h-full p-4 sm:p-5 flex flex-col justify-between select-none relative">
-          <!-- Top Custom Zone -->
           <div class="space-y-1.5 z-10">
             <div class="flex items-center justify-between gap-1 font-mono-tech text-[10px]">
               <span class="${isWhite ? 'text-slate-600 font-bold' : 'text-[#7c94ab]'}">CUSTOM ZONE // 여백 꾸미기</span>
@@ -2000,10 +2026,8 @@
             </div>
           </div>
 
-          <!-- Bottom Diary Leather ID Card Pocket -->
           <div class="mt-auto pt-3 flex flex-col items-center relative">
             <div class="w-full relative h-[265px] flex items-end justify-center overflow-hidden rounded-b-xl">
-              <!-- Sliding ID Card Inside Pocket -->
               <div onclick="toggleIdCardPull()" role="button" tabindex="0"
                 class="id-card-slide ${isPort ? 'portrait-card w-[156px] h-[242px]' : 'w-[285px] sm:w-[310px] h-[188px]'} ${pulledCls} absolute bottom-2 z-10 rounded-xl cursor-pointer overflow-hidden border border-[#4c79a6]/80 bg-[#0b131d] shadow-xl flex items-center justify-center">
                 ${activeCardImg
@@ -2028,7 +2052,6 @@
                   `}
               </div>
 
-              <!-- Front Stitched Leather Pocket Lip -->
               <div onclick="toggleIdCardPull()" class="diary-leather-pocket w-full h-[116px] rounded-b-xl relative z-20 cursor-pointer flex flex-col justify-between p-3">
                 <div class="diary-pocket-stitch w-full h-full rounded-b-lg flex flex-col justify-between px-3 py-2">
                   <div class="flex justify-between items-center font-mono-tech text-[9px] ${isWhite ? 'text-slate-600' : 'text-[#7c94ab]'}">
@@ -2042,7 +2065,6 @@
               </div>
             </div>
 
-            <!-- Pocket Action Buttons -->
             <div class="w-full pt-2.5 flex flex-wrap items-center justify-between gap-1.5 font-mono-tech text-[10px] z-30">
               <div class="flex items-center gap-1.5">
                 <label class="px-2.5 py-1.5 rounded-lg bg-[#182c40] hover:bg-[#223d59] border border-[#3d6080] text-white cursor-pointer">
@@ -2101,24 +2123,25 @@
     }
 
     /* =========================================================================
-       NOTEBOOK INNER PAGES (01. DOSSIER & ROSTER, 02. JOURNAL & MEMO, 03. EXCERPT, 04. OOC)
+       NOTEBOOK INNER PAGES (01. DOSSIER & ROSTER, 02. JOURNAL & MEMO, 03. EXCERPT)
     ========================================================================= */
     function renderDossierPageHTML() {
       const p = state.profile;
       const bInfo = BUREAU_INFO[p.bureau] || BUREAU_INFO.UNASSIGNED;
+      const paper = getPaperSurfaceStyle();
       const checksHtml = state.checklist.map(c => `
-        <label onclick="toggleChecklistItem('${c.id}')" class="flex items-start gap-2.5 p-2 rounded hover:bg-[#cfc2a3]/65 transition cursor-pointer select-none">
-          <span class="mt-0.5 w-4 h-4 rounded-xs border border-[#4a402e] flex items-center justify-center text-[10px] shrink-0 ${c.checked ? 'bg-[#182635] text-[#88c0d0]' : 'bg-transparent'}">
+        <label onclick="toggleChecklistItem('${c.id}')" class="flex items-start gap-2.5 p-2 rounded ${paper.isDark ? 'hover:bg-white/5' : 'hover:bg-black/5'} transition cursor-pointer select-none">
+          <span class="mt-0.5 w-4 h-4 rounded-xs border ${paper.isDark ? 'border-[#64748b]' : 'border-[#4a402e]'} flex items-center justify-center text-[10px] shrink-0 ${c.checked ? 'bg-[#182635] text-[#88c0d0]' : 'bg-transparent'}">
             ${c.checked ? '<i class="fa-solid fa-check"></i>' : ''}
           </span>
-          <span class="font-hand text-[13.5px] leading-snug ${c.checked ? 'text-[#1c1710] font-semibold' : 'text-[#635846]'}">
+          <span class="font-hand text-[13.5px] leading-snug ${c.checked ? (paper.isDark ? 'text-white font-semibold' : 'text-[#1c1710] font-semibold') : (paper.isDark ? 'text-[#94a3b8]' : 'text-[#635846]')}">
             ${escapeHTML(c.text)}
           </span>
         </label>
       `).join('');
 
       return `
-        <div class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px] leading-relaxed">
+        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px] leading-relaxed">
           <div class="bg-[#101c2a] text-[#d8e1ea] px-3.5 py-2.5 rounded-xs border-b-2 border-[#88c0d0] mb-4 flex items-center justify-between">
             <div>
               <div class="text-[10px] text-[#88c0d0] tracking-widest font-bold">ISOC // PERSONNEL DOSSIER</div>
@@ -2130,15 +2153,15 @@
             </div>
           </div>
 
-          <div class="p-3 rounded-xs bg-[#cfc2a3]/85 border-l-4 border-[#182635] mb-4 space-y-1 text-[11.5px]">
+          <div class="p-3 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border-l-4 border-[#88c0d0]' : 'bg-[#cfc2a3]/85 border-l-4 border-[#182635]'} mb-4 space-y-1 text-[11.5px]">
             <div><strong>소속 부서:</strong> ${escapeHTML(bInfo.label)}</div>
             <div><strong>계급 / 신체:</strong> ${escapeHTML(p.rankBlood)}</div>
-            <div><strong>작전 신조:</strong> <span class="ink-fountain">"${escapeHTML(p.motto)}"</span></div>
+            <div><strong>작전 신조:</strong> <span class="${paper.isDark ? 'text-[#88c0d0] font-bold' : 'ink-fountain'}">"${escapeHTML(p.motto)}"</span></div>
           </div>
 
-          <div class="border-b border-dashed border-[#6b5d3f] pb-2 mb-2 flex items-center justify-between">
+          <div class="border-b border-dashed ${paper.isDark ? 'border-[#475569]' : 'border-[#6b5d3f]'} pb-2 mb-2 flex items-center justify-between">
             <span class="font-bold">[ SEITE 01 · FIELD CHECKLIST ]</span>
-            <span class="text-[10px] text-[#59503f]">출동 전 상시 점검 수칙</span>
+            <span class="text-[10px] ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#59503f]'}">출동 전 상시 점검 수칙</span>
           </div>
           <div class="space-y-1">${checksHtml}</div>
         </div>
@@ -2146,6 +2169,7 @@
     }
 
     function renderRosterPageHTML() {
+      const paper = getPaperSurfaceStyle();
       const operators = [
         { code: 'ORCA [KIA]', bureau: 'SRSD', desc: '「팀 아셀」 전설적 팀장. 공식 기록상 전사 처리.' },
         { code: 'SALVE', bureau: 'SRSD', desc: '프랑스 구호관. 사선 위에서 결코 생명의 끈을 놓지 않음.' },
@@ -2158,26 +2182,26 @@
       ];
 
       return `
-        <div class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
-          <div class="flex items-center justify-between border-b border-dashed border-[#6b5d3f] pb-2 mb-3">
+        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
+          <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : 'border-[#6b5d3f]'} pb-2 mb-3">
             <span class="font-bold">[ SEITE 02 · ISOC ROSTER &amp; RULES ]</span>
-            <span class="text-[10px] text-[#59503f]">사령부 요원 색인</span>
+            <span class="text-[10px] ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#59503f]'}">사령부 요원 색인</span>
           </div>
 
           <div class="space-y-2 mb-4">
             ${operators.map(op => `
-              <div class="p-2.5 rounded-xs bg-[#d4c8aa]/80 border-l-3 border-[#4d4433]">
+              <div class="p-2.5 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border-l-3 border-[#64748b]' : 'bg-[#d4c8aa]/80 border-l-3 border-[#4d4433]'}">
                 <div class="flex justify-between text-[11px] font-bold">
-                  <span class="${op.code.includes('WANTED') || op.code.includes('KIA') ? 'ink-crimson' : 'text-[#1c1710]'}">${op.code}</span>
-                  <span class="text-[#59503f]">${op.bureau}</span>
+                  <span class="${op.code.includes('WANTED') || op.code.includes('KIA') ? 'ink-crimson' : (paper.isDark ? 'text-white' : 'text-[#1c1710]')}">${op.code}</span>
+                  <span class="${paper.isDark ? 'text-[#94a3b8]' : 'text-[#59503f]'}">${op.bureau}</span>
                 </div>
-                <div class="text-[11px] text-[#3d3528] mt-0.5">${op.desc}</div>
+                <div class="text-[11px] ${paper.isDark ? 'text-[#cbd5e1]' : 'text-[#3d3528]'} mt-0.5">${op.desc}</div>
               </div>
             `).join('')}
           </div>
 
-          <div class="p-3 rounded-xs bg-[#cfc1a1]/90 border border-[#8a764e] text-[11px] leading-relaxed">
-            <div class="font-bold ink-crimson mb-1">[DOG-TAG &amp; CALLSIGN RULE]</div>
+          <div class="p-3 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border border-[#475569]' : 'bg-[#cfc1a1]/90 border border-[#8a764e]'} text-[11px] leading-relaxed">
+            <div class="font-bold ${paper.isDark ? 'text-[#f87171]' : 'ink-crimson'} mb-1">[DOG-TAG &amp; CALLSIGN RULE]</div>
             임관 시 2장 1세트의 인식표를 수여받으며, 살아있는 상대에게 1장을 건네는 행위는 목숨의 절반을 맡기는 생환과 신뢰의 맹세로 존중받습니다.
           </div>
         </div>
@@ -2207,42 +2231,44 @@
 
     function renderEntryCardHTML(entry, darkMode = false) {
       const inkKey = entry.inkColor || (entry.fountain ? 'fountain' : 'default');
+      const paperIsDark = !darkMode && getPaperSurfaceStyle().isDark;
+      const useLightText = darkMode || paperIsDark;
       const inkMap = {
-        default: darkMode ? 'text-[#d8e1ea]' : 'text-[#1c1710]',
-        fountain: darkMode ? 'text-[#88c0d0] font-semibold' : 'ink-fountain',
-        crimson: darkMode ? 'text-[#e06c75] font-semibold' : 'ink-crimson',
-        olive: darkMode ? 'text-[#a3be8c] font-semibold' : 'ink-olive',
-        amber: darkMode ? 'text-[#ebcb8b] font-semibold' : 'ink-amber'
+        default: useLightText ? 'text-[#e2e8f0]' : 'text-[#1c1710]',
+        fountain: useLightText ? 'text-[#88c0d0] font-semibold' : 'ink-fountain',
+        crimson: useLightText ? 'text-[#f87171] font-semibold' : 'ink-crimson',
+        olive: useLightText ? 'text-[#a3be8c] font-semibold' : 'ink-olive',
+        amber: useLightText ? 'text-[#ebcb8b] font-semibold' : 'ink-amber'
       };
       const bodyCls = inkMap[inkKey] || inkMap.default;
 
       return `
-        <article class="p-3.5 rounded-lg ${darkMode ? 'bg-[#101a27] border border-[#263b52]' : 'bg-[#d4c8aa]/85 border-l-3 border-[#4d4433]'} relative group">
+        <article class="p-3.5 rounded-lg ${darkMode ? 'bg-[#101a27] border border-[#263b52]' : (paperIsDark ? 'bg-[#131b24]/90 border-l-3 border-[#88c0d0]' : 'bg-[#d4c8aa]/85 border-l-3 border-[#4d4433]')} relative group">
           <div class="flex items-start justify-between gap-2 mb-1.5">
-            <div class="font-bold text-[11.5px] ${darkMode ? 'text-[#88c0d0]' : 'text-[#1f1a12]'}">${escapeHTML(entry.header)}</div>
+            <div class="font-bold text-[11.5px] ${useLightText ? 'text-[#88c0d0]' : 'text-[#1f1a12]'}">${escapeHTML(entry.header)}</div>
             <div class="flex items-center gap-1 opacity-90 sm:opacity-80 group-hover:opacity-100 shrink-0">
-              <button type="button" onclick="openExcerptStudioWithEntry('${entry.id}')" title="발췌 카드 스튜디오 (이미지 저장)" class="text-[10px] px-2 py-0.5 rounded ${darkMode ? 'bg-[#2b2419] text-[#ebcb8b]' : 'bg-[#182635] text-[#ebcb8b]'} font-bold cursor-pointer">
+              <button type="button" onclick="openExcerptStudioWithEntry('${entry.id}')" title="발췌 카드 스튜디오 (이미지 저장)" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#ebcb8b] font-bold cursor-pointer">
                 <i class="fa-solid fa-quote-left mr-0.5"></i>카드화
               </button>
-              <button type="button" onclick="copyEntryText('${entry.id}')" title="발췌 복사" class="text-[10px] px-1.5 py-0.5 rounded ${darkMode ? 'bg-[#1a2b3d] text-[#88c0d0]' : 'bg-[#bfb191] text-[#1f1b15]'} cursor-pointer">
+              <button type="button" onclick="copyEntryText('${entry.id}')" title="발췌 복사" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#1a2b3d] text-[#88c0d0]' : 'bg-[#bfb191] text-[#1f1b15]'} cursor-pointer">
                 <i class="fa-regular fa-copy"></i>
               </button>
-              <button type="button" onclick="openEditEntryModal('${entry.id}')" title="수정" class="text-[10px] px-1.5 py-0.5 rounded ${darkMode ? 'bg-[#1a2b3d] text-white' : 'bg-[#bfb191] text-[#1f1b15]'} cursor-pointer">
+              <button type="button" onclick="openEditEntryModal('${entry.id}')" title="수정" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#1a2b3d] text-white' : 'bg-[#bfb191] text-[#1f1b15]'} cursor-pointer">
                 <i class="fa-solid fa-pen"></i>
               </button>
-              <button type="button" onclick="deleteEntry('${entry.id}')" title="삭제" class="text-[10px] px-1.5 py-0.5 rounded ${darkMode ? 'bg-[#361b20] text-[#e06c75]' : 'bg-[#c9a99f] text-[#4a1610]'} cursor-pointer">
+              <button type="button" onclick="deleteEntry('${entry.id}')" title="삭제" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#361b20] text-[#e06c75]' : 'bg-[#c9a99f] text-[#4a1610]'} cursor-pointer">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </div>
           </div>
           ${entry.photo ? `
-            <div class="my-2 rounded-md overflow-hidden border ${darkMode ? 'border-white/15 bg-black/40' : 'border-[#7a6d54]/50 bg-[#bfb191]/30'}">
+            <div class="my-2 rounded-md overflow-hidden border ${useLightText ? 'border-white/15 bg-black/40' : 'border-[#7a6d54]/50 bg-[#bfb191]/30'}">
               <img src="${entry.photo}" alt="Attached Record Photo" class="w-full max-h-48 object-contain block mx-auto" />
             </div>
           ` : ''}
-          <div class="${bodyCls} text-[12.5px] leading-[1.75] whitespace-pre-line">${formatRichArchiveBody(entry.body, darkMode)}</div>
+          <div class="${bodyCls} text-[12.5px] leading-[1.75] whitespace-pre-line">${formatRichArchiveBody(entry.body, useLightText)}</div>
           ${entry.quote ? `
-            <div class="mt-2 pt-1.5 border-t border-dashed ${darkMode ? 'border-white/15 text-[#ebcb8b]' : 'border-[#7a6d54]/60 ink-crimson'} font-hand text-[12px] italic">
+            <div class="mt-2 pt-1.5 border-t border-dashed ${useLightText ? 'border-white/15 text-[#ebcb8b]' : 'border-[#7a6d54]/60 ink-crimson'} font-hand text-[12px] italic">
               ${renderSafeRichHTML(entry.quote)}
             </div>
           ` : ''}
@@ -2251,12 +2277,13 @@
     }
 
     function renderJournalPageHTML(entries, pageNum) {
+      const paper = getPaperSurfaceStyle();
       const listHtml = entries.length === 0
-        ? `<div class="py-12 text-center text-[#635846] text-xs italic">일치하는 작전 일지가 없습니다.</div>`
+        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#635846]'} text-xs italic">일치하는 작전 일지가 없습니다.</div>`
         : entries.map(e => renderEntryCardHTML(e, false)).join('');
       return `
-        <div class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
-          <div class="flex items-center justify-between border-b border-dashed border-[#6b5d3f] pb-2 mb-3">
+        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
+          <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : 'border-[#6b5d3f]'} pb-2 mb-3">
             <span class="font-bold">[ SEITE ${String(pageNum).padStart(2, '0')} · FELDLOG ]</span>
             <button type="button" onclick="openIngestModal('journal')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 로그 자동요약</button>
           </div>
@@ -2266,12 +2293,13 @@
     }
 
     function renderMemoPageHTML(memos) {
+      const paper = getPaperSurfaceStyle();
       const listHtml = memos.length === 0
-        ? `<div class="py-12 text-center text-[#635846] text-xs italic">기록된 전술 메모가 없습니다.</div>`
+        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#635846]'} text-xs italic">기록된 전술 메모가 없습니다.</div>`
         : memos.map(e => renderEntryCardHTML(e, false)).join('');
       return `
-        <div class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
-          <div class="flex items-center justify-between border-b border-dashed border-[#6b5d3f] pb-2 mb-3">
+        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
+          <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : 'border-[#6b5d3f]'} pb-2 mb-3">
             <span class="font-bold">[ SEITE 04 · TACTICAL MEMO ]</span>
             <button type="button" onclick="openIngestModal('memo')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 메모 기입</button>
           </div>
@@ -2281,19 +2309,20 @@
     }
 
     function renderExcerptPageHTML(excerpts) {
+      const paper = getPaperSurfaceStyle();
       const listHtml = excerpts.length === 0
-        ? `<div class="py-12 text-center text-[#635846] text-xs italic">발췌된 명대사/별지가 없습니다.<br/>상단 <b>[+ 장문 발췌 스튜디오]</b>로 채팅 로그를 통째로 발췌해 보세요.</div>`
+        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#635846]'} text-xs italic">발췌된 명대사/별지가 없습니다.<br/>상단 <b>[+ 장문 발췌 스튜디오]</b>로 채팅 로그를 통째로 발췌해 보세요.</div>`
         : excerpts.map(e => renderEntryCardHTML(e, false)).join('');
       return `
-        <div class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
-          <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-dashed border-[#6b5d3f] pb-2 mb-2.5">
+        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
+          <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-dashed ${paper.isDark ? 'border-[#475569]' : 'border-[#6b5d3f]'} pb-2 mb-2.5">
             <span class="font-bold">[ 03. EXCERPT &amp; ZETTEL · 발췌기 ]</span>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="openExcerptStudioEmpty()" class="text-[10px] px-2.5 py-1 rounded bg-[#182635] text-[#ebcb8b] font-bold cursor-pointer">+ 장문 발췌 스튜디오</button>
               <button type="button" onclick="openIngestModal('excerpt')" class="text-[10px] px-2 py-1 rounded bg-[#5a221b] text-[#f5ece6] font-bold cursor-pointer">+ 로그 붙여넣기</button>
             </div>
           </div>
-          <div class="text-[10.5px] text-[#59503f] mb-3 leading-relaxed">
+          <div class="text-[10.5px] ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#59503f]'} mb-3 leading-relaxed">
             AI 채팅의 지문과 대사를 자르지 않고 한 페이지 분량으로 보존합니다. 각 카드의 <b>[카드화]</b>를 누르면 고해상도 PNG 발췌 이미지로 저장할 수 있습니다.
           </div>
           <div class="space-y-3.5">${listHtml}</div>
@@ -2321,7 +2350,7 @@
             <div class="rounded-xl border ${isOpen ? 'border-[#88c0d0]/70 bg-[#0e1824]' : 'border-[#25394f] bg-[#0d1621] hover:border-[#3d5d80]'} transition overflow-hidden">
               <div onclick="toggleOocZettel('${z.id}')" role="button" tabindex="0"
                 class="px-3.5 py-3 flex items-center justify-between gap-2 cursor-pointer select-none">
-                <div class="flex items-center gap-2.5 min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-2 min-w-0">
                   <span class="px-2 py-0.5 rounded bg-[#182c40] text-[#ebcb8b] text-[10px] font-bold shrink-0">
                     ZETTEL #${String(idx + 1).padStart(2, '0')}
                   </span>
@@ -2529,8 +2558,8 @@
                   <span class="px-2 py-0.5 rounded bg-[#2b1218] border border-[#f87171]/50 text-[#f87171] text-[10px] font-bold shrink-0">
                     EVAL #${String(list.length - idx).padStart(2, '0')}
                   </span>
-                  <span class="font-bold text-xs text-white truncate">${escapeHTML(ev.title)}</span>
-                  ${ev.badge ? `<span class="text-[10px] px-2 py-0.5 rounded bg-[#111827] text-[#4ade80] truncate">${escapeHTML(ev.badge)}</span>` : ''}
+                  <span class="font-bold text-xs text-white break-words">${escapeHTML(ev.title)}</span>
+                  ${ev.badge ? `<span class="text-[10px] px-2 py-0.5 rounded bg-[#111827] text-[#4ade80] break-words">${escapeHTML(ev.badge)}</span>` : ''}
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button type="button" onclick="openEditEvalModal(event, '${ev.id}')" title="수정" class="px-2 py-1 rounded bg-[#162536] hover:bg-[#223952] text-[10px] text-[#88c0d0] cursor-pointer">
@@ -2660,7 +2689,7 @@
             .replace(/[<>]/g, '')
             .split(/(?:「|■|\[ISOB|\[SRSD|\[SCIB|\[EDB|\[MTSB|\[UDSB)/)[0]
             .trim()
-            .slice(0, 22);
+            .slice(0, 28);
           if (cleanBadge) {
             document.getElementById('evalBadgeInput').value = cleanBadge;
           }
@@ -3290,6 +3319,7 @@
             showToast('유효한 ISOC 작전수첩 백업 파일이 아닙니다.');
             return;
           }
+          if (!imported.profile.paperTheme) imported.profile.paperTheme = 'cream';
           if (!Array.isArray(imported.oocZettels)) imported.oocZettels = [];
           state = imported;
           state.initialized = true;
