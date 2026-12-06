@@ -1479,17 +1479,20 @@
       if (p === 'ivory') {
         return {
           isDark: false,
+          isIvory: true,
           style: 'background-color:#f1f4f7;background-image:linear-gradient(rgba(100,116,139,0.08) 1px,transparent 1px),linear-gradient(90deg,rgba(100,116,139,0.08) 1px,transparent 1px);background-size:22px 22px;color:#1e293b;box-shadow:inset 0 0 26px rgba(148,163,184,0.28);'
         };
       }
       if (p === 'slate') {
         return {
           isDark: true,
+          isIvory: false,
           style: 'background-color:#1c2530;background-image:linear-gradient(rgba(148,163,184,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,0.06) 1px,transparent 1px);background-size:22px 22px;color:#dce5ef;box-shadow:inset 0 0 30px rgba(0,0,0,0.55);'
         };
       }
       return {
         isDark: false,
+        isIvory: false,
         style: ''
       };
     }
@@ -2153,15 +2156,15 @@
             </div>
           </div>
 
-          <div class="p-3 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border-l-4 border-[#88c0d0]' : 'bg-[#cfc2a3]/85 border-l-4 border-[#182635]'} mb-4 space-y-1 text-[11.5px]">
+          <div class="p-3 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border-l-4 border-[#88c0d0]' : (paper.isIvory ? 'bg-[#e2e8f0]/80 border-l-4 border-[#1e293b]' : 'bg-[#cfc2a3]/85 border-l-4 border-[#182635]')} mb-4 space-y-1 text-[11.5px]">
             <div><strong>소속 부서:</strong> ${escapeHTML(bInfo.label)}</div>
             <div><strong>계급 / 신체:</strong> ${escapeHTML(p.rankBlood)}</div>
             <div><strong>작전 신조:</strong> <span class="${paper.isDark ? 'text-[#88c0d0] font-bold' : 'ink-fountain'}">"${escapeHTML(p.motto)}"</span></div>
           </div>
 
-          <div class="border-b border-dashed ${paper.isDark ? 'border-[#475569]' : 'border-[#6b5d3f]'} pb-2 mb-2 flex items-center justify-between">
+          <div class="border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-2 flex items-center justify-between">
             <span class="font-bold">[ SEITE 01 · FIELD CHECKLIST ]</span>
-            <span class="text-[10px] ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#59503f]'}">출동 전 상시 점검 수칙</span>
+            <span class="text-[10px] ${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#59503f]')}">출동 전 상시 점검 수칙</span>
           </div>
           <div class="space-y-1">${checksHtml}</div>
         </div>
@@ -2183,24 +2186,24 @@
 
       return `
         <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
-          <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : 'border-[#6b5d3f]'} pb-2 mb-3">
+          <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-3">
             <span class="font-bold">[ SEITE 02 · ISOC ROSTER &amp; RULES ]</span>
-            <span class="text-[10px] ${paper.isDark ? 'text-[#94a3b8]' : 'text-[#59503f]'}">사령부 요원 색인</span>
+            <span class="text-[10px] ${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#59503f]')}">사령부 요원 색인</span>
           </div>
 
           <div class="space-y-2 mb-4">
             ${operators.map(op => `
-              <div class="p-2.5 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border-l-3 border-[#64748b]' : 'bg-[#d4c8aa]/80 border-l-3 border-[#4d4433]'}">
+              <div class="p-2.5 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border-l-3 border-[#64748b]' : (paper.isIvory ? 'bg-[#e2e8f0]/75 border-l-3 border-[#475569]' : 'bg-[#d4c8aa]/80 border-l-3 border-[#4d4433]')}">
                 <div class="flex justify-between text-[11px] font-bold">
                   <span class="${op.code.includes('WANTED') || op.code.includes('KIA') ? 'ink-crimson' : (paper.isDark ? 'text-white' : 'text-[#1c1710]')}">${op.code}</span>
-                  <span class="${paper.isDark ? 'text-[#94a3b8]' : 'text-[#59503f]'}">${op.bureau}</span>
+                  <span class="${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#59503f]')}">${op.bureau}</span>
                 </div>
-                <div class="text-[11px] ${paper.isDark ? 'text-[#cbd5e1]' : 'text-[#3d3528]'} mt-0.5">${op.desc}</div>
+                <div class="text-[11px] ${paper.isDark ? 'text-[#cbd5e1]' : (paper.isIvory ? 'text-[#334155]' : 'text-[#3d3528]')} mt-0.5">${op.desc}</div>
               </div>
             `).join('')}
           </div>
 
-          <div class="p-3 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border border-[#475569]' : 'bg-[#cfc1a1]/90 border border-[#8a764e]'} text-[11px] leading-relaxed">
+          <div class="p-3 rounded-xs ${paper.isDark ? 'bg-[#131b24]/90 border border-[#475569]' : (paper.isIvory ? 'bg-[#e2e8f0]/85 border border-[#94a3b8]' : 'bg-[#cfc1a1]/90 border border-[#8a764e]')} text-[11px] leading-relaxed">
             <div class="font-bold ${paper.isDark ? 'text-[#f87171]' : 'ink-crimson'} mb-1">[DOG-TAG &amp; CALLSIGN RULE]</div>
             임관 시 2장 1세트의 인식표를 수여받으며, 살아있는 상대에게 1장을 건네는 행위는 목숨의 절반을 맡기는 생환과 신뢰의 맹세로 존중받습니다.
           </div>
@@ -2231,7 +2234,9 @@
 
     function renderEntryCardHTML(entry, darkMode = false) {
       const inkKey = entry.inkColor || (entry.fountain ? 'fountain' : 'default');
-      const paperIsDark = !darkMode && getPaperSurfaceStyle().isDark;
+      const paperStyle = getPaperSurfaceStyle();
+      const paperIsDark = !darkMode && paperStyle.isDark;
+      const paperIsIvory = !darkMode && paperStyle.isIvory;
       const useLightText = darkMode || paperIsDark;
       const inkMap = {
         default: useLightText ? 'text-[#e2e8f0]' : 'text-[#1c1710]',
@@ -2243,32 +2248,32 @@
       const bodyCls = inkMap[inkKey] || inkMap.default;
 
       return `
-        <article class="p-3.5 rounded-lg ${darkMode ? 'bg-[#101a27] border border-[#263b52]' : (paperIsDark ? 'bg-[#131b24]/90 border-l-3 border-[#88c0d0]' : 'bg-[#d4c8aa]/85 border-l-3 border-[#4d4433]')} relative group">
+        <article class="p-3.5 rounded-lg ${darkMode ? 'bg-[#101a27] border border-[#263b52]' : (paperIsDark ? 'bg-[#131b24]/90 border-l-3 border-[#88c0d0]' : (paperIsIvory ? 'bg-[#e2e8f0]/80 border-l-3 border-[#475569]' : 'bg-[#d4c8aa]/85 border-l-3 border-[#4d4433]'))} relative group">
           <div class="flex items-start justify-between gap-2 mb-1.5">
             <div class="font-bold text-[11.5px] ${useLightText ? 'text-[#88c0d0]' : 'text-[#1f1a12]'}">${escapeHTML(entry.header)}</div>
             <div class="flex items-center gap-1 opacity-90 sm:opacity-80 group-hover:opacity-100 shrink-0">
               <button type="button" onclick="openExcerptStudioWithEntry('${entry.id}')" title="발췌 카드 스튜디오 (이미지 저장)" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#ebcb8b] font-bold cursor-pointer">
                 <i class="fa-solid fa-quote-left mr-0.5"></i>카드화
               </button>
-              <button type="button" onclick="copyEntryText('${entry.id}')" title="발췌 복사" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#1a2b3d] text-[#88c0d0]' : 'bg-[#bfb191] text-[#1f1b15]'} cursor-pointer">
+              <button type="button" onclick="copyEntryText('${entry.id}')" title="발췌 복사" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#1a2b3d] text-[#88c0d0]' : (paperIsIvory ? 'bg-[#cbd5e1] text-[#1e293b]' : 'bg-[#bfb191] text-[#1f1b15]')} cursor-pointer">
                 <i class="fa-regular fa-copy"></i>
               </button>
-              <button type="button" onclick="openEditEntryModal('${entry.id}')" title="수정" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#1a2b3d] text-white' : 'bg-[#bfb191] text-[#1f1b15]'} cursor-pointer">
+              <button type="button" onclick="openEditEntryModal('${entry.id}')" title="수정" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#1a2b3d] text-white' : (paperIsIvory ? 'bg-[#cbd5e1] text-[#1e293b]' : 'bg-[#bfb191] text-[#1f1b15]')} cursor-pointer">
                 <i class="fa-solid fa-pen"></i>
               </button>
-              <button type="button" onclick="deleteEntry('${entry.id}')" title="삭제" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#361b20] text-[#e06c75]' : 'bg-[#c9a99f] text-[#4a1610]'} cursor-pointer">
+              <button type="button" onclick="deleteEntry('${entry.id}')" title="삭제" class="text-[10px] px-1.5 py-0.5 rounded ${useLightText ? 'bg-[#361b20] text-[#e06c75]' : (paperIsIvory ? 'bg-[#fecaca] text-[#991b1b]' : 'bg-[#c9a99f] text-[#4a1610]')} cursor-pointer">
                 <i class="fa-solid fa-trash"></i>
               </button>
             </div>
           </div>
           ${entry.photo ? `
-            <div class="my-2 rounded-md overflow-hidden border ${useLightText ? 'border-white/15 bg-black/40' : 'border-[#7a6d54]/50 bg-[#bfb191]/30'}">
+            <div class="my-2 rounded-md overflow-hidden border ${useLightText ? 'border-white/15 bg-black/40' : (paperIsIvory ? 'border-slate-300 bg-slate-200/50' : 'border-[#7a6d54]/50 bg-[#bfb191]/30')}">
               <img src="${entry.photo}" alt="Attached Record Photo" class="w-full max-h-48 object-contain block mx-auto" />
             </div>
           ` : ''}
           <div class="${bodyCls} text-[12.5px] leading-[1.75] whitespace-pre-line">${formatRichArchiveBody(entry.body, useLightText)}</div>
           ${entry.quote ? `
-            <div class="mt-2 pt-1.5 border-t border-dashed ${useLightText ? 'border-white/15 text-[#ebcb8b]' : 'border-[#7a6d54]/60 ink-crimson'} font-hand text-[12px] italic">
+            <div class="mt-2 pt-1.5 border-t border-dashed ${useLightText ? 'border-white/15 text-[#ebcb8b]' : (paperIsIvory ? 'border-slate-400/60 ink-crimson' : 'border-[#7a6d54]/60 ink-crimson')} font-hand text-[12px] italic">
               ${renderSafeRichHTML(entry.quote)}
             </div>
           ` : ''}
