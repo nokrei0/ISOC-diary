@@ -73,6 +73,42 @@
       background-size: 6px 6px, 100% 100%;
     }
 
+    /* Recessed / Debossed Leather Engraving per Cover Color */
+    .engraving-deboss {
+      letter-spacing: 0.12em;
+      user-select: none;
+    }
+    .engraving-obsidian {
+      color: #06090d;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.24),
+        0 -1px 1px rgba(0, 0, 0, 0.98);
+    }
+    .engraving-navy {
+      color: #050c14;
+      text-shadow:
+        0 1px 0 rgba(136, 192, 208, 0.32),
+        0 -1px 1px rgba(1, 5, 12, 0.98);
+    }
+    .engraving-olive {
+      color: #090d08;
+      text-shadow:
+        0 1px 0 rgba(182, 212, 155, 0.28),
+        0 -1px 1px rgba(2, 5, 2, 0.98);
+    }
+    .engraving-crimson {
+      color: #0d0507;
+      text-shadow:
+        0 1px 0 rgba(244, 143, 156, 0.28),
+        0 -1px 1px rgba(4, 1, 2, 0.98);
+    }
+    .engraving-white {
+      color: #94a3b8;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 1),
+        0 -1px 1px rgba(15, 23, 42, 0.55);
+    }
+
     .leather-shell {
       box-shadow:
         0 25px 50px -12px rgba(0, 0, 0, 0.9),
@@ -490,7 +526,7 @@
 
           <div class="pl-2 pr-8 flex items-end justify-between">
             <div>
-              <div id="coverEngravingText" class="font-mono-tech text-base sm:text-lg font-bold tracking-[0.1em] text-[#ebcb8b]">
+              <div id="coverEngravingText" class="font-mono-tech text-base sm:text-lg font-extrabold engraving-deboss engraving-obsidian">
                 ZERO-COORDINATE;
               </div>
               <div class="font-mono-tech text-[9px] text-[#637a91] mt-0.5">
@@ -561,25 +597,25 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 bg-[#0c141f] border border-[#243647] rounded-xl px-3 py-2">
         <div class="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0 font-mono-tech text-[11px] sm:text-xs">
           <button type="button" onclick="jumpToSpread(0)" data-tab="0" class="tab-btn px-2.5 py-1.5 rounded-lg bg-[#1d3247] text-white font-bold whitespace-nowrap cursor-pointer">
-00. 표지안쪽 · ID슬롯
+            00. 표지안쪽 · ID슬롯
           </button>
           <button type="button" onclick="jumpToSpread(1)" data-tab="1" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
-1. 수칙 · 인사기록부
+            01. 수칙 · 인사기록부
           </button>
           <button type="button" onclick="jumpToSpread(2)" data-tab="2" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
-02. 작전일지 · 메모
+            02. 작전일지 · 메모
           </button>
           <button type="button" onclick="jumpToSpread(3)" data-tab="3" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#ebcb8b] hover:text-white whitespace-nowrap cursor-pointer">
-03. 발췌기 (ZETTEL)
+            03. 발췌기 (ZETTEL)
           </button>
           <button type="button" onclick="jumpToSpread(4)" data-tab="4" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#88c0d0] hover:text-white whitespace-nowrap cursor-pointer">
-04. OOC 별지
+            04. OOC 별지
           </button>
           <button type="button" onclick="jumpToSpread(5)" data-tab="5" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#f87171] hover:text-white whitespace-nowrap cursor-pointer">
-05. !평가 · 감찰
+            05. !평가 · 감찰
           </button>
           <button type="button" onclick="jumpToBackInside()" data-tab="6" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
-06. 뒷표지 안쪽
+            06. 뒷표지 안쪽
           </button>
         </div>
 
@@ -792,7 +828,7 @@
           </div>
           <div>
             <div class="flex items-center justify-between mb-1">
-              <label class="text-[10.5px] text-[#8fa4b8]">발췌 본문 (지문·대사·HTML 도시에 코드 원문 지원)</label>
+              <label class="text-[10px] text-[#8fa4b8]">발췌 본문 (지문·대사·HTML 도시에 코드 원문 지원)</label>
               <button type="button" onclick="pasteToExcerptStudio()" class="text-[10px] px-2.5 py-0.5 rounded bg-[#182c40] text-[#88c0d0] cursor-pointer">
                 <i class="fa-regular fa-paste mr-1"></i>붙여넣기
               </button>
@@ -1028,8 +1064,8 @@
         </div>
 
         <div>
-          <label class="block text-[10.5px] text-[#8fa4b8] mb-1">콜사인 상징 및 중의적 의미 (외국어·한자어·서사 기록)</label>
-          <textarea id="csMeaningInput" rows="4" required placeholder="콜사인이 지닌 중의적 발음, 한자어 풀이, 부여 당시의 서사를 기록하세요..."
+          <label class="block text-[10.5px] text-[#8fa4b8] mb-1">콜사인의 의미 (외국어·한자어·서사 기록)</label>
+          <textarea id="csMeaningInput" rows="4" required placeholder="콜사인이 지닌 발음, 한자어 풀이, 부여 당시의 서사를 기록하세요..."
             class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
         </div>
 
@@ -1673,8 +1709,9 @@
 
     function applyCoverThemeToUI() {
       const p = state.profile;
-      const covClass = 'cover-' + (p.coverTheme || 'obsidian');
-      const isWhite = p.coverTheme === 'white';
+      const covKey = p.coverTheme || 'obsidian';
+      const covClass = 'cover-' + covKey;
+      const isWhite = covKey === 'white';
       const bInfo = BUREAU_INFO[p.bureau] || BUREAU_INFO.UNASSIGNED;
 
       document.getElementById('headerCallsignDisplay').textContent = p.callsign;
@@ -1710,7 +1747,7 @@
       document.getElementById('coverTopSpec').className = `font-mono-tech text-[10px] sm:text-[11px] tracking-[0.25em] uppercase font-bold ${isWhite ? 'text-[#1e3a5f]' : 'text-[#88c0d0]'}`;
       document.getElementById('coverSubSpec').className = `font-mono-tech text-[9.5px] tracking-[0.16em] ${isWhite ? 'text-[#475569]' : 'text-[#6d849c]'}`;
       document.getElementById('coverSerialText').className = `font-mono-tech text-[11px] mt-1 tracking-wider ${isWhite ? 'text-[#334155]' : 'text-[#7c94ab]'}`;
-      document.getElementById('coverEngravingText').className = `font-mono-tech text-base sm:text-lg font-bold tracking-[0.1em] ${isWhite ? 'text-[#78350f]' : 'text-[#ebcb8b]'}`;
+      document.getElementById('coverEngravingText').className = `font-mono-tech text-base sm:text-lg font-extrabold engraving-deboss engraving-${covKey}`;
       document.getElementById('backCoverTopSpec').className = `font-mono-tech text-[9px] tracking-[0.22em] ${isWhite ? 'text-slate-600' : 'text-[#5e768f]'}`;
       document.getElementById('backCoverMotto').className = `font-mono-tech text-[10px] tracking-[0.2em] max-w-[210px] leading-relaxed ${isWhite ? 'text-slate-700' : 'text-[#6d849c]'}`;
       document.getElementById('backCoverSerialStamp').className = `font-mono-tech text-[10px] font-bold tracking-[0.16em] ${isWhite ? 'text-slate-700' : 'text-[#6d849c]'}`;
