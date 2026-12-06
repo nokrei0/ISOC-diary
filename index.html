@@ -3135,42 +3135,6 @@
       document.getElementById('ingestQuoteOut').value = quotes.join('\n');
       showToast('대화 로그 핵심 서사 요약과 대사 추출이 완료되었습니다.');
     }
-      });
-
-      const plain = (doc.body.textContent || raw).replace(/\r\n/g, '\n').trim();
-      const today = new Date().toISOString().slice(0, 10);
-
-      if (!document.getElementById('ingestHeaderOut').value.trim()) {
-        const firstLine = plain.split('\n').map(l => l.trim()).find(l => l.length > 2) || '작전 기록';
-        document.getElementById('ingestHeaderOut').value = `${today} // ${firstLine.slice(0, 34)}`;
-      }
-
-      const quoteMatches = plain.match(/["“]([^"”\n]{4,180})["”]/g) || [];
-      const quotes = quoteMatches.slice(0, 3);
-
-      if (targetSec === 'excerpt') {
-        document.getElementById('ingestSummaryOut').value = preservedColoredLines.length > 0 && /</.test(raw)
-          ? raw
-          : plain;
-        document.getElementById('ingestQuoteOut').value = quotes.join('\n');
-        showToast('발췌 탭용으로 장문 원문과 색상 서식을 손실 없이 보존했습니다.');
-        return;
-      }
-
-      const sentences = plain
-        .split(/(?<=[.!?다요])\s+|\n+/)
-        .map(s => s.trim())
-        .filter(s => s.length >= 8 && !/^["“]/.test(s));
-
-      const picked = sentences.slice(0, 5);
-      let summaryResult = picked.map(s => `• ${s}`).join('\n');
-      if (preservedColoredLines.length > 0) {
-        summaryResult += `\n• [원문 색상 하이라이트] ${preservedColoredLines.slice(0, 4).join(' / ')}`;
-      }
-      document.getElementById('ingestSummaryOut').value = summaryResult || plain;
-      document.getElementById('ingestQuoteOut').value = quotes.join('\n');
-      showToast('로그 정제 및 HTML 색상 반영 정리가 완료되었습니다.');
-    }
 
     function saveIngestedEntry() {
       const editId = document.getElementById('ingestEditId').value.trim();
