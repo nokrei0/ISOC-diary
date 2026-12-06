@@ -2320,12 +2320,12 @@
           return `
             <div class="rounded-xl border ${isOpen ? 'border-[#88c0d0]/70 bg-[#0e1824]' : 'border-[#25394f] bg-[#0d1621] hover:border-[#3d5d80]'} transition overflow-hidden">
               <div onclick="toggleOocZettel('${z.id}')" role="button" tabindex="0"
-                class="px-3.5 py-3 flex items-center justify-between gap-2 cursor-pointer select-none">
-                <div class="flex items-center gap-2.5 min-w-0">
-                  <span class="px-2 py-0.5 rounded bg-[#182c40] text-[#ebcb8b] text-[10px] font-bold shrink-0">
-                    ZETTEL #${String(idx + 1).padStart(2, '0')}
+                <div class="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+                  <span class="px-2 py-0.5 rounded bg-[#2b1218] border border-[#f87171]/50 text-[#f87171] text-[10px] font-bold shrink-0">
+                    EVAL #${String(list.length - idx).padStart(2, '0')}
                   </span>
-                  <span class="font-bold text-xs text-white truncate">${escapeHTML(z.title)}</span>
+                  <span class="font-bold text-xs text-white break-words">${escapeHTML(ev.title)}</span>
+                  ${ev.badge ? `<span class="text-[10px] px-2 py-0.5 rounded bg-[#111827] text-[#4ade80] break-words">${escapeHTML(ev.badge)}</span>` : ''}
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
                   <button type="button" onclick="openEditOocZettelModal(event, '${z.id}')" title="수정" class="px-2 py-1 rounded bg-[#162536] hover:bg-[#223952] text-[10px] text-[#88c0d0] cursor-pointer">
@@ -2658,9 +2658,9 @@
           const cleanBadge = moqMatch[1]
             .replace(/<[^>]*>/g, '')
             .replace(/[<>]/g, '')
-            .split(/(?:■|\[ISOB|\[SRSD|\[SCIB|\[EDB|\[MTSB|\[UDSB)/)[0]
+            .split(/(?:「|■|\[ISOB|\[SRSD|\[SCIB|\[EDB|\[MTSB|\[UDSB)/)[0]
             .trim()
-            .slice(0, 32);
+            .slice(0, 22);
           if (cleanBadge) {
             document.getElementById('evalBadgeInput').value = cleanBadge;
           }
