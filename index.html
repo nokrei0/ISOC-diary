@@ -1242,10 +1242,37 @@
       return doc.body.innerHTML;
     }
 
+    /* Adjusts light-on-dark inline HTML colors so they remain crisp on light paper (cream/ivory) */
+    function renderPaperAdaptiveHTML(raw, isDarkPaper = false) {
+      const cleaned = renderSafeRichHTML(raw);
+      if (isDarkPaper || !/<[a-z][\s\S]*>/i.test(cleaned)) return cleaned;
+      const doc = new DOMParser().parseFromString(cleaned, 'text/html');
+      doc.querySelectorAll('[style]').forEach(el => {
+        const bg = (el.style.backgroundColor || el.style.background || '').trim();
+        // If the element itself has a dark card background, keep its light text intact
+        if (bg && /#0|#1|#2|rgb\(\s*[0-4]\d/i.test(bg)) return;
+        const col = (el.style.color || '').toLowerCase().replace(/\s+/g, '');
+        if (!col) return;
+        if (/^(#fff|#ffffff|#e6edf3|#c9d1d9|#d8e1ea|#cbd5e1|#e2e8f0|#8b949e|#94a3b8|white)$/.test(col)) {
+          el.style.color = '#1e293b';
+        } else if (/^(#58a6ff|#38bdf8|#88c0d0)$/.test(col)) {
+          el.style.color = '#0f3d6e';
+          el.style.fontWeight = '700';
+        } else if (/^(#3fb950|#4ade80)$/.test(col)) {
+          el.style.color = '#166534';
+          el.style.fontWeight = '700';
+        } else if (/^(#e3b341|#ebcb8b|#facc15)$/.test(col)) {
+          el.style.color = '#854d0e';
+          el.style.fontWeight = '700';
+        }
+      });
+      return doc.body.innerHTML;
+    }
+
     function formatRichArchiveBody(raw, darkMode = false) {
       if (!raw) return '';
-      if (/<(div|table|section|article|blockquote|ul|ol|h[1-6]|p)\b/i.test(raw)) {
-        return renderSafeRichHTML(raw);
+      if (/<(div|table|section|article|blockquote|ul|ol|h[1-6]|p|span|font|b|strong)\b/i.test(raw)) {
+        return renderPaperAdaptiveHTML(raw, darkMode);
       }
       const lines = String(raw).split('\n');
       return lines.map(line => {
@@ -3017,13 +3044,97 @@
         return;
       }
 
-      const preservedColoredLines = [];
+      const isHtmlInput = /<\/?[a-z][\s\S]*>/i.test(raw);
       const doc = new DOMParser().parseFromString(raw, 'text/html');
-      doc.querySelectorAll('[style*="color"], font[color]').forEach(el => {
-        const txt = (el.textContent || '').trim();
-        if (txt.length >= 2 && txt.length <= 160) {
-          preservedColoredLines.push(el.outerHTML);
+      doc.querySelectorAll('script, style').forEach(el => el.remove());
+
+      const plain = (doc.body.textContent || raw)
+        .replace(/\u00a0/g, ' ')
+        .replace(/\r\n/g, '\n')
+        .trim();
+      const today = new Date().toISOString().slice(0, 10);
+
+      // Extract timestamp if present (e.g., CURRENT TIMESTAMP: 2024.11.15 // 01:14 or 평가 일시:)
+      const tsMatch = plain.match(/(?:CURRENT\s*TIMESTAMP|평가\s*일시|기록\s*일시|일시)\s*[:：]\s*([0-9]{4}[-./][0-9]{1,2}[-./][0-9]{1,2}(?:\s*(?:\/\/)?\s*[0-9]{1,2}:[0-9]{2})?)/i)
+        || plain.match(/(20\d{2}[-./]\d{1,2}[-./]\d{1,2}\s*(?:\/\/)?\s*\d{1,2}:\d{2})/);
+      const detectedDate = tsMatch ? tsMatch[1].replace(/\s+/g, ' ').trim() : today;
+
+      // Check if this is an ISOC structured dossier (!요약, !노트, !무전, !사건 등)
+      const isStructuredDossier = isHtmlInput && /(?:MISSION\s*&\s*NARRATIVE|TACTICAL\s*ARCHIVE|CHRONOLOGICAL\s*OPERATION|현재\s*위치\s*:|■\s*Phase|KEY\s*PERSONNEL|ISOC\s*\/\/)/i.test(plain);
+
+      if (targetSec === 'excerpt') {
+        if (!document.getElementById('ingestHeaderOut').value.trim()) {
+          const titleGuess = plain.split('\n').map(l => l.trim()).find(l => l.length > 3 && !/^ISOC\s*\/\//i.test(l)) || '장면 발췌';
+          document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${titleGuess.slice(0, 36)}`;
         }
+        document.getElementById('ingestSummaryOut').value = isHtmlInput ? raw : plain;
+        const quoteMatches = plain.match(/["“]([^"”\n]{4,180})["”]/g) || [];
+        document.getElementById('ingestQuoteOut').value = quoteMatches.slice(0, 3).join('\n');
+        showToast('발췌 탭용으로 원문 전체와 서식을 손실 없이 보존했습니다.');
+        return;
+      }
+
+      if (isStructuredDossier) {
+        const structuredLines = [];
+        const locMatch = plain.match(/현재\s*위치\s*[:：]\s*([^\n]+)/);
+        const statusMatch = plain.match(/신분\s*상태\s*[:：]\s*([^\n]+)/);
+        const schedMatch = plain.match(/당면\s*일정\s*[:：]\s*([^\n]+)/);
+
+        if (locMatch) structuredLines.push(`• [위치] ${locMatch[1].trim()}`);
+        if (statusMatch) structuredLines.push(`• [상태] ${statusMatch[1].trim()}`);
+        if (schedMatch) structuredLines.push(`• [일정] ${schedMatch[1].trim()}`);
+
+        // Extract Phase / Section blocks cleanly
+        const blockEls = Array.from(doc.body.querySelectorAll('div, p, li')).filter(el => {
+          const t = (el.textContent || '').trim();
+          return /^(?:■|●|▶|\[0\d\.)/.test(t) && el.children.length <= 5 && t.length <= 420;
+        });
+
+        const seen = new Set();
+        blockEls.forEach(el => {
+          const cleanBlock = (el.textContent || '').replace(/\s+/g, ' ').trim();
+          if (cleanBlock && !seen.has(cleanBlock) && !/^\[0\d\./.test(cleanBlock)) {
+            seen.add(cleanBlock);
+            structuredLines.push(cleanBlock);
+          }
+        });
+
+        if (!document.getElementById('ingestHeaderOut').value.trim()) {
+          const headerTopic = locMatch
+            ? locMatch[1].trim().slice(0, 32)
+            : '작전 및 전황 요약 보고';
+          document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${headerTopic}`;
+        }
+
+        document.getElementById('ingestSummaryOut').value = structuredLines.length >= 2
+          ? structuredLines.join('\n')
+          : plain.split('\n').map(l => l.trim()).filter(Boolean).map(l => `• ${l}`).join('\n');
+        document.getElementById('ingestQuoteOut').value = '';
+        showToast('ISOC 브리핑·요약 로그의 핵심 항목과 일시를 깔끔하게 추출했습니다.');
+        return;
+      }
+
+      // General narrative RP log summarization
+      if (!document.getElementById('ingestHeaderOut').value.trim()) {
+        const firstLine = plain.split('\n').map(l => l.trim()).find(l => l.length > 2) || '작전 기록';
+        document.getElementById('ingestHeaderOut').value = `${detectedDate} // ${firstLine.slice(0, 34)}`;
+      }
+
+      const quoteMatches = plain.match(/["“]([^"”\n]{4,180})["”]/g) || [];
+      const quotes = quoteMatches.slice(0, 3);
+
+      const sentences = plain
+        .split(/(?<=[.!?다요])\s+|\n+/)
+        .map(s => s.trim())
+        .filter(s => s.length >= 10 && !/^["“]/.test(s));
+
+      const picked = sentences.slice(0, 6);
+      document.getElementById('ingestSummaryOut').value = picked.length > 0
+        ? picked.map(s => `• ${s}`).join('\n')
+        : plain;
+      document.getElementById('ingestQuoteOut').value = quotes.join('\n');
+      showToast('대화 로그 핵심 서사 요약과 대사 추출이 완료되었습니다.');
+    }
       });
 
       const plain = (doc.body.textContent || raw).replace(/\r\n/g, '\n').trim();
