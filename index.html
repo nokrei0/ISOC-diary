@@ -2620,33 +2620,50 @@
     function autoParseEvalMetaFromHtml(rawHtml) {
       if (!rawHtml || !rawHtml.trim()) return;
       try {
-        const doc = new DOMParser().parseFromString(rawHtml, 'text/html');
-        const txt = (doc.body.textContent || rawHtml).replace(/\s+/g, ' ');
+        const strippedRaw = String(rawHtml)
+          .replace(/<br\s*\/?>/gi, ' ')
+          .replace(/<[^>]*>/g, ' ');
+        const doc = new DOMParser().parseFromString(strippedRaw, 'text/html');
+        const txt = (doc.body.textContent || strippedRaw)
+          .replace(/\s+/g, ' ')
+          .trim();
 
-        const explicitDateMatch = txt.match(/평가\s*일시\s*[:：]\s*([^|]+?)(?:\s*\||피평가자|작전\s*구역|희망\s*배속|진행\s*단계|$)/);
+        const explicitDateMatch = txt.match(/평가\s*일시\s*[:：]\s*([^|]+?)(?=\s*(?:\||피평가자|희망\s*배속|작전\s*구역|진행\s*단계|■|$))/);
         const fallbackDateMatch = txt.match(/(20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?:\s+\d{1,2}:\d{2})?)/);
-        const datePrefix = (explicitDateMatch && explicitDateMatch[1])
+        const rawDate = (explicitDateMatch && explicitDateMatch[1])
           ? explicitDateMatch[1].trim()
           : (fallbackDateMatch && fallbackDateMatch[1] ? fallbackDateMatch[1].trim() : '');
+        const cleanDate = rawDate.replace(/[<>]/g, '').trim();
 
-        const sectorMatch = txt.match(/작전\s*구역\s*[:：]\s*([^|]+?)(?:\s*\||진행\s*단계|종합\s*전술|$)/);
-        const stageMatch = txt.match(/진행\s*단계\s*[:：]\s*([^|■]+?)(?:\s*\||■|$)/);
+        const sectorMatch = txt.match(/작전\s*구역\s*[:：]\s*([^|]+?)(?=\s*(?:\||진행\s*단계|희망\s*배속|피평가자|■|$))/);
+        const stageMatch = txt.match(/진행\s*단계\s*[:：]\s*([^|■]+?)(?=\s*(?:\||■|$))/);
         const count = (state.evaluations || []).length + 1;
 
         const currentTitle = document.getElementById('evalTitleInput').value.trim();
-        const finalDate = datePrefix || (currentTitle.split('//')[0] || new Date().toISOString().slice(0, 10)).trim();
+        const defaultDate = (currentTitle.split('//')[0] || new Date().toISOString().slice(0, 10)).replace(/[<>]/g, '').trim();
+        const finalDate = cleanDate || defaultDate;
 
         if (sectorMatch && sectorMatch[1]) {
-          document.getElementById('evalTitleInput').value = `${finalDate} // ${count}차 평가 (${sectorMatch[1].trim()})`;
+          const cleanSector = sectorMatch[1].replace(/[<>]/g, '').trim();
+          document.getElementById('evalTitleInput').value = `${finalDate} // ${count}차 평가 (${cleanSector})`;
         } else if (stageMatch && stageMatch[1]) {
-          document.getElementById('evalTitleInput').value = `${finalDate} // ${stageMatch[1].trim()}`;
-        } else if (datePrefix) {
+          const cleanStage = stageMatch[1].replace(/[<>]/g, '').trim();
+          document.getElementById('evalTitleInput').value = `${finalDate} // ${cleanStage}`;
+        } else if (cleanDate) {
           document.getElementById('evalTitleInput').value = `${finalDate} // ${count}차 실전 임관 평가`;
         }
 
         const moqMatch = txt.match(/감찰\s*판정\s*[:：]\s*([^」\n|]+)/);
         if (moqMatch && moqMatch[1]) {
-          document.getElementById('evalBadgeInput').value = moqMatch[1].trim().slice(0, 36);
+          const cleanBadge = moqMatch[1]
+            .replace(/<[^>]*>/g, '')
+            .replace(/[<>]/g, '')
+            .split(/(?:■|\[ISOB|\[SRSD|\[SCIB|\[EDB|\[MTSB|\[UDSB)/)[0]
+            .trim()
+            .slice(0, 32);
+          if (cleanBadge) {
+            document.getElementById('evalBadgeInput').value = cleanBadge;
+          }
         }
       } catch (e) {}
     }
