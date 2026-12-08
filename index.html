@@ -3101,9 +3101,9 @@
     }
 
     function buildSpreads() {
-      const journals = filterEntries(state.entries.filter(e => e.section === 'journal'));
-      const memos = filterEntries(state.entries.filter(e => e.section === 'memo'));
-      const excerpts = filterEntries(state.entries.filter(e => e.section === 'excerpt'));
+      const journals = filterEntries(state.entries.filter(e => e.section === 'journal')).slice().reverse();
+      const memos = filterEntries(state.entries.filter(e => e.section === 'memo')).slice().reverse();
+      const excerpts = filterEntries(state.entries.filter(e => e.section === 'excerpt')).slice().reverse();
 
       const journalChunks = paginateEntryList(journals, 440);
       const memoChunks = paginateEntryList(memos, 440);
@@ -3120,6 +3120,7 @@
           html: renderJournalPageHTML(chunk, pageCounter++, idx + 1, journalChunks.length)
         });
       });
+      const journalEndIdx = orderedPages.length - 1;
 
       const memoStartIdx = orderedPages.length;
       memoChunks.forEach((chunk, idx) => {
@@ -3129,6 +3130,7 @@
           html: renderMemoPageHTML(chunk, pageCounter++, idx + 1, memoChunks.length)
         });
       });
+      const memoEndIdx = orderedPages.length - 1;
 
       const excerptStartIdx = orderedPages.length;
       excerptChunks.forEach((chunk, idx) => {
@@ -3138,6 +3140,7 @@
           html: renderExcerptPageHTML(chunk, pageCounter++, idx + 1, excerptChunks.length)
         });
       });
+      const excerptEndIdx = orderedPages.length - 1;
 
       const oocStartIdx = orderedPages.length;
       orderedPages.push({
@@ -3200,7 +3203,13 @@
         3: toSpreadIdx(excerptStartIdx),
         4: toSpreadIdx(oocStartIdx),
         5: toSpreadIdx(evalStartIdx),
-        6: toSpreadIdx(backInsideIdx)
+        6: toSpreadIdx(backInsideIdx),
+        journalLatest: toSpreadIdx(journalEndIdx),
+        journalLatestOrdered: journalEndIdx,
+        memoLatest: toSpreadIdx(memoEndIdx),
+        memoLatestOrdered: memoEndIdx,
+        excerptLatest: toSpreadIdx(excerptEndIdx),
+        excerptLatestOrdered: excerptEndIdx
       };
 
       if (currentSpreadIndex >= spreads.length) {
@@ -3689,7 +3698,12 @@
       persistState(true);
       closeIngestModal();
       if (!isNotebookOpen) openNotebook();
-      jumpToSpread(section === 'excerpt' ? 3 : 2);
+      buildSpreads();
+      const targetKey = section === 'excerpt' ? 'excerptLatest' : (section === 'memo' ? 'memoLatest' : 'journalLatest');
+      const orderedKey = section === 'excerpt' ? 'excerptLatestOrdered' : (section === 'memo' ? 'memoLatestOrdered' : 'journalLatestOrdered');
+      currentSpreadIndex = Math.min(Math.max(0, tabSpreadMap[targetKey] || 2), spreads.length - 1);
+      currentMobilePageIndex = 4 + (tabSpreadMap[orderedKey] || 0);
+      renderNotebook(true);
     }
 
     function deleteEntry(id) {
@@ -3855,7 +3869,10 @@
       persistState(true);
       closeExcerptStudio();
       if (!isNotebookOpen) openNotebook();
-      jumpToSpread(3);
+      buildSpreads();
+      currentSpreadIndex = Math.min(Math.max(0, tabSpreadMap.excerptLatest || 3), spreads.length - 1);
+      currentMobilePageIndex = 4 + (tabSpreadMap.excerptLatestOrdered || 0);
+      renderNotebook(true);
     }
 
     function parseExcerptBlocksForCanvas(rawBody, palette) {
