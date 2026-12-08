@@ -1343,6 +1343,7 @@
     let currentMobilePageIndex = 0;
     let searchQuery = '';
     let spreads = [];
+    let tabSpreadMap = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 5 };
     let isCardPulledOut = false;
     let isCardFlipped = false;
     let detachedCardSide = 'front';
@@ -2185,76 +2186,58 @@
         <div class="${covClass} w-full h-full p-4 sm:p-5 flex flex-col justify-between select-none relative">
           <div class="space-y-1.5 z-10">
             <div class="flex items-center justify-between gap-1 font-mono-tech text-[10px]">
-              <span class="${isWhite ? 'text-slate-600 font-bold' : 'text-[#7c94ab]'}">CUSTOM ZONE // 여백 꾸미기</span>
+              <span class="${isWhite ? 'text-slate-600 font-bold' : 'text-[#88c0d0] font-bold'}">FRONT INNER COVER // CUSTOM ZONE</span>
               <div class="flex items-center gap-1">
-                <button type="button" onclick="setCustomZoneMode('memo')" class="px-2 py-0.5 rounded border text-[9.5px] cursor-pointer ${mode === 'memo' ? 'bg-[#88c0d0] text-[#071019] border-[#88c0d0] font-bold' : (isWhite ? 'border-slate-300 text-slate-600' : 'border-[#2c4156] text-[#9fb2c4]')}">메모</button>
-                <button type="button" onclick="setCustomZoneMode('photo')" class="px-2 py-0.5 rounded border text-[9.5px] cursor-pointer ${mode === 'photo' ? 'bg-[#88c0d0] text-[#071019] border-[#88c0d0] font-bold' : (isWhite ? 'border-slate-300 text-slate-600' : 'border-[#2c4156] text-[#9fb2c4]')}">사진</button>
-                <button type="button" onclick="setCustomZoneMode('patch')" class="px-2 py-0.5 rounded border text-[9.5px] cursor-pointer ${mode === 'patch' ? 'bg-[#88c0d0] text-[#071019] border-[#88c0d0] font-bold' : (isWhite ? 'border-slate-300 text-slate-600' : 'border-[#2c4156] text-[#9fb2c4]')}">관인패치</button>
+                <button type="button" onclick="setCustomZoneMode('memo')" class="px-2 py-0.5 rounded cursor-pointer ${mode === 'memo' ? 'bg-[#88c0d0] text-[#071019] font-bold' : (isWhite ? 'bg-slate-200 text-slate-700' : 'bg-[#152436] text-[#9fb2c4]')}">메모</button>
+                <button type="button" onclick="setCustomZoneMode('photo')" class="px-2 py-0.5 rounded cursor-pointer ${mode === 'photo' ? 'bg-[#88c0d0] text-[#071019] font-bold' : (isWhite ? 'bg-slate-200 text-slate-700' : 'bg-[#152436] text-[#9fb2c4]')}">사진</button>
+                <button type="button" onclick="setCustomZoneMode('patch')" class="px-2 py-0.5 rounded cursor-pointer ${mode === 'patch' ? 'bg-[#88c0d0] text-[#071019] font-bold' : (isWhite ? 'bg-slate-200 text-slate-700' : 'bg-[#152436] text-[#9fb2c4]')}">휘장</button>
               </div>
             </div>
-
-            <div class="h-28 rounded-xl border ${isWhite ? 'border-slate-300 bg-white/55' : 'border-white/10 bg-black/25'} p-2">
+            <div class="h-28 sm:h-32 rounded-xl border p-2 ${isWhite ? 'border-slate-300 bg-white/60' : 'border-white/10 bg-black/25'}">
               ${customZoneInner}
             </div>
           </div>
 
-          <div class="mt-auto pt-3 flex flex-col items-center relative">
-            <div class="w-full relative h-[265px] flex items-end justify-center overflow-hidden rounded-b-xl">
-              <div onclick="toggleIdCardPull()" role="button" tabindex="0"
-                class="id-card-slide ${isPort ? 'portrait-card w-[156px] h-[242px]' : 'w-[285px] sm:w-[310px] h-[188px]'} ${pulledCls} absolute bottom-2 z-10 rounded-xl cursor-pointer overflow-hidden border border-[#4c79a6]/80 bg-[#0b131d] shadow-xl flex items-center justify-center">
-                ${activeCardImg
-                  ? `<img src="${activeCardImg}" alt="ISOC ID Pass" class="w-full h-full object-contain bg-[#070c12]" />`
-                  : `
-                    <div class="w-full h-full p-4 flex flex-col justify-between text-left bg-gradient-to-br from-[#101c2a] to-[#080e16]">
-                      <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-2">
-                          ${getEmblemSvg(22)}
-                          <span class="font-mono-tech text-[10px] font-bold text-white tracking-wider">ISOC PASS</span>
-                        </div>
-                        <span class="font-mono-tech text-[8.5px] px-1.5 py-0.5 rounded border border-[#ebcb8b]/60 text-[#ebcb8b]">SLOT READY</span>
-                      </div>
-                      <div>
-                        <div class="font-mono-tech text-xs font-black text-white truncate">${escapeHTML(p.callsign)}</div>
-                        <div class="font-mono-tech text-[9.5px] text-[#88c0d0]">${escapeHTML(p.serial)}</div>
-                      </div>
-                      <div class="font-mono-tech text-[8.5px] text-[#7c94ab] border-t border-white/10 pt-1.5">
-                        하단 [앞면 등록]으로 발급받은 ID 카드를 수납하세요.
-                      </div>
-                    </div>
-                  `}
-              </div>
-
-              <div onclick="toggleIdCardPull()" class="diary-leather-pocket w-full h-[116px] rounded-b-xl relative z-20 cursor-pointer flex flex-col justify-between p-3">
-                <div class="diary-pocket-stitch w-full h-full rounded-b-lg flex flex-col justify-between px-3 py-2">
-                  <div class="flex justify-between items-center font-mono-tech text-[9px] ${isWhite ? 'text-slate-600' : 'text-[#7c94ab]'}">
-                    <span>• ISOC-POCKET</span>
-                    <span>• ID / PASS</span>
-                  </div>
-                  <div class="text-center font-mono-tech text-[9.5px] ${isWhite ? 'text-slate-700 font-bold' : 'text-[#88c0d0]'}">
-                    ${isCardPulledOut ? '▼ 카드 클릭 시 포켓에 수납' : '▲ 카드 클릭 시 포켓에서 인출'}
-                  </div>
-                </div>
+          <div class="relative flex-1 flex flex-col justify-end pt-4 overflow-hidden">
+            <div class="flex items-center justify-between font-mono-tech text-[10px] mb-1.5 z-10">
+              <span class="${isWhite ? 'text-slate-600 font-bold' : 'text-[#8fa4b8]'}">ID CARD LEATHER SLOT</span>
+              <div class="flex items-center gap-1.5">
+                <label class="px-2 py-0.5 rounded bg-[#182c40] hover:bg-[#223d59] text-[#88c0d0] cursor-pointer">
+                  + 앞면
+                  <input type="file" accept="image/*" class="hidden" onchange="handleIdCardUpload(event, 'front', false)" />
+                </label>
+                <label class="px-2 py-0.5 rounded bg-[#182c40] hover:bg-[#223d59] text-[#ebcb8b] cursor-pointer">
+                  + 뒷면
+                  <input type="file" accept="image/*" class="hidden" onchange="handleIdCardUpload(event, 'back', false)" />
+                </label>
+                ${activeCardImg ? `
+                  <button type="button" onclick="flipIdCardInSlot(event)" class="px-2 py-0.5 rounded bg-[#132233] text-white cursor-pointer" title="앞·뒷면 뒤집기">↻</button>
+                  <button type="button" onclick="openDetachedCardModal(event)" class="px-2 py-0.5 rounded bg-[#132233] text-[#88c0d0] cursor-pointer" title="크게 보기">⤢</button>
+                ` : ''}
               </div>
             </div>
 
-            <div class="w-full pt-2.5 flex flex-wrap items-center justify-between gap-1.5 font-mono-tech text-[10px] z-30">
-              <div class="flex items-center gap-1.5">
-                <label class="px-2.5 py-1.5 rounded-lg bg-[#182c40] hover:bg-[#223d59] border border-[#3d6080] text-white cursor-pointer">
-                  <i class="fa-solid fa-id-card mr-1 text-[#88c0d0]"></i>앞면 등록
-                  <input type="file" accept="image/*" class="hidden" onchange="handleIdCardUpload(event, 'front', false)" />
-                </label>
-                <label class="px-2.5 py-1.5 rounded-lg bg-[#14202e] hover:bg-[#1e3045] border border-[#365270] text-[#c5d3e0] cursor-pointer">
-                  <i class="fa-solid fa-rotate mr-1 text-[#ebcb8b]"></i>뒷면 등록
-                  <input type="file" accept="image/*" class="hidden" onchange="handleIdCardUpload(event, 'back', false)" />
-                </label>
+            <div class="relative h-64 sm:h-72 flex items-end justify-center">
+              <div onclick="toggleIdCardPull()" role="button" tabindex="0"
+                class="id-card-slide ${isPort ? 'portrait-card w-[176px] h-[268px]' : 'w-[285px] sm:w-[310px] aspect-[1.588/1]'} ${pulledCls} rounded-xl border border-[#4c79a6]/80 bg-[#09111a] shadow-2xl overflow-hidden cursor-pointer relative z-20 flex items-center justify-center">
+                ${activeCardImg
+                  ? `<img src="${activeCardImg}" alt="ISOC ID Card" class="w-full h-full object-cover" />`
+                  : `
+                    <div class="p-4 text-center space-y-1.5 font-mono-tech">
+                      <div class="text-[10px] text-[#88c0d0] font-bold">ISOC // CREDENTIAL SLOT</div>
+                      <div class="text-xs text-white font-black">${escapeHTML(p.callsign)}</div>
+                      <div class="text-[10px] text-[#7c94ab]">${escapeHTML(p.serial)}</div>
+                      <div class="text-[9.5px] text-[#ebcb8b] pt-1">상단 [+ 앞면 / + 뒷면]으로 ID 카드를 꽂으세요</div>
+                    </div>
+                  `
+                }
               </div>
-              <div class="flex items-center gap-1">
-                <button type="button" onclick="flipIdCardInSlot(event)" class="px-2 py-1.5 rounded-lg bg-[#1d2c3d] hover:bg-[#283d54] text-[#88c0d0] cursor-pointer" title="앞·뒷면 전환">
-                  ↻ 전환
-                </button>
-                <button type="button" onclick="openDetachedCardModal(event)" class="px-2 py-1.5 rounded-lg bg-[#2b2419] hover:bg-[#3d3324] text-[#ebcb8b] cursor-pointer" title="슬롯에서 분리하여 확대 열람">
-                  ⤢ 확대
-                </button>
+
+              <div class="diary-leather-pocket absolute bottom-0 left-0 right-0 h-32 sm:h-36 rounded-b-xl z-30 pointer-events-none flex items-end justify-center pb-3">
+                <div class="diary-pocket-stitch w-[92%] h-[82%] rounded-b-lg flex items-end justify-between px-3 pb-1.5 font-mono-tech text-[9px] ${isWhite ? 'text-slate-600' : 'text-[#7c94ab]'}">
+                  <span>ISOC // FIELD CREDENTIAL</span>
+                  <span>${isCardPulledOut ? '▼ 클릭하여 넣기' : '▲ 클릭하여 꺼내기'}</span>
+                </div>
               </div>
             </div>
           </div>
@@ -2479,7 +2462,8 @@
         { code: 'CIPHER / MIRAGE', bureau: 'SCIB', desc: '암호·변수 분석가 및 심리·위장 공작원.' },
         { code: 'VESPERA / LYNX', bureau: 'EDB', desc: '회색지대 협상가 및 사각지대 정찰 저격수.' },
         { code: 'REVENANT [WANTED]', bureau: 'EX-EDB', desc: '계급장을 떼어낸 변절 수배자.' },
-        { code: 'SCALPEL', bureau: 'UDSB', desc: '비정규직접타격국 정밀 타격수.' }
+        { code: 'SCALPEL', bureau: 'UDSB', desc: '비정규직접타격국 정밀 타격수.' },
+        { code: 'KESTREL [파견복귀]', bureau: 'UDSB', desc: '구 프로이센계 18기수 선임 올라운더. 엄격한 규율과 침묵.' }
       ];
 
       return `
@@ -2575,56 +2559,79 @@
       `;
     }
 
-    function renderJournalPageHTML(entries, pageNum) {
+    function renderJournalPageHTML(entries, pageNum, subIndex = 1, totalSubPages = 1) {
       const paper = getPaperSurfaceStyle();
+      const pageBadge = totalSubPages > 1 ? ` (${subIndex}/${totalSubPages})` : '';
       const listHtml = entries.length === 0
         ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#635846]')} text-xs italic">일치하는 작전 일지가 없습니다.</div>`
         : entries.map(e => renderEntryCardHTML(e, paper.isDark, paper.isIvory)).join('');
       return `
-        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
-          <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-3">
-            <span class="font-bold">[ SEITE ${String(pageNum).padStart(2, '0')} · FELDLOG ]</span>
-            <button type="button" onclick="openIngestModal('journal')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 로그 자동요약</button>
+        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-3">
+              <span class="font-bold">[ SEITE ${String(pageNum).padStart(2, '0')} · FELDLOG${pageBadge} ]</span>
+              <button type="button" onclick="openIngestModal('journal')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 로그 자동요약</button>
+            </div>
+            <div class="space-y-3">${listHtml}</div>
           </div>
-          <div class="space-y-3">${listHtml}</div>
+          <div class="pt-3 mt-3 border-t border-dashed ${paper.isDark ? 'border-[#334155] text-[#64748b]' : 'border-[#8c7d62]/50 text-[#6e624c]'} flex justify-between text-[10px]">
+            <span>FELDLOG // PAGE ${subIndex} OF ${totalSubPages}</span>
+            <span>- ${pageNum} -</span>
+          </div>
         </div>
       `;
     }
 
-    function renderMemoPageHTML(memos) {
+    function renderMemoPageHTML(memos, pageNum = 4, subIndex = 1, totalSubPages = 1) {
       const paper = getPaperSurfaceStyle();
+      const pageBadge = totalSubPages > 1 ? ` (${subIndex}/${totalSubPages})` : '';
       const listHtml = memos.length === 0
         ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#635846]')} text-xs italic">기록된 전술 메모가 없습니다.</div>`
         : memos.map(e => renderEntryCardHTML(e, paper.isDark, paper.isIvory)).join('');
       return `
-        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
-          <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-3">
-            <span class="font-bold">[ SEITE 04 · TACTICAL MEMO ]</span>
-            <button type="button" onclick="openIngestModal('memo')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 메모 기입</button>
+        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-3">
+              <span class="font-bold">[ SEITE ${String(pageNum).padStart(2, '0')} · TACTICAL MEMO${pageBadge} ]</span>
+              <button type="button" onclick="openIngestModal('memo')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 메모 기입</button>
+            </div>
+            <div class="space-y-3">${listHtml}</div>
           </div>
-          <div class="space-y-3">${listHtml}</div>
+          <div class="pt-3 mt-3 border-t border-dashed ${paper.isDark ? 'border-[#334155] text-[#64748b]' : 'border-[#8c7d62]/50 text-[#6e624c]'} flex justify-between text-[10px]">
+            <span>MEMO // PAGE ${subIndex} OF ${totalSubPages}</span>
+            <span>- ${pageNum} -</span>
+          </div>
         </div>
       `;
     }
 
-    function renderExcerptPageHTML(excerpts) {
+    function renderExcerptPageHTML(excerpts, pageNum = 5, subIndex = 1, totalSubPages = 1) {
       const paper = getPaperSurfaceStyle();
+      const pageBadge = totalSubPages > 1 ? ` (${subIndex}/${totalSubPages})` : '';
       const listHtml = excerpts.length === 0
         ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#635846]')} text-xs italic">발췌된 명대사/별지가 없습니다.<br/>상단 <b>[+ 장문 발췌 스튜디오]</b>로 채팅 로그를 통째로 발췌해 보세요.</div>`
         : excerpts.map(e => renderEntryCardHTML(e, paper.isDark, paper.isIvory)).join('');
       return `
-        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
-          <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-2.5">
-            <span class="font-bold">[ 03. EXCERPT &amp; ZETTEL · 발췌기 ]</span>
-            <div class="flex items-center gap-1.5">
-              <button type="button" onclick="openExcerptStudioEmpty()" class="text-[10px] px-2.5 py-1 rounded bg-[#182635] text-[#ebcb8b] font-bold cursor-pointer">+ 장문 발췌 스튜디오</button>
-              <button type="button" onclick="openIngestModal('excerpt')" class="text-[10px] px-2 py-1 rounded bg-[#5a221b] text-[#f5ece6] font-bold cursor-pointer">+ 로그 붙여넣기</button>
+        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px] flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-2.5">
+              <span class="font-bold">[ SEITE ${String(pageNum).padStart(2, '0')} · EXCERPT${pageBadge} ]</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openExcerptStudioEmpty()" class="text-[10px] px-2.5 py-1 rounded bg-[#182635] text-[#ebcb8b] font-bold cursor-pointer">+ 장문 발췌 스튜디오</button>
+                <button type="button" onclick="openIngestModal('excerpt')" class="text-[10px] px-2 py-1 rounded bg-[#5a221b] text-[#f5ece6] font-bold cursor-pointer">+ 로그 붙여넣기</button>
+              </div>
             </div>
+            ${subIndex === 1 ? `
+              <div class="text-[10.5px] ${paper.isDark ? 'text-[#cbd5e1]' : (paper.isIvory ? 'text-[#475569]' : 'text-[#59503f]')} mb-3 leading-relaxed">
+                AI 채팅의 지문과 대사를 한 페이지 분량으로 보존합니다. 분량이 늘어나면 자동으로 다음 페이지가 추가됩니다.
+              </div>
+            ` : ''}
+            <div class="space-y-3.5">${listHtml}</div>
           </div>
-          <div class="text-[10.5px] ${paper.isDark ? 'text-[#cbd5e1]' : (paper.isIvory ? 'text-[#475569]' : 'text-[#59503f]')} mb-3 leading-relaxed">
-            AI 채팅의 지문과 대사를 자르지 않고 한 페이지 분량으로 보존합니다. 각 카드의 <b>[카드화]</b>를 누르면 ISOC 기밀 발췌 PNG 이미지로 저장할 수 있습니다.
+          <div class="pt-3 mt-3 border-t border-dashed ${paper.isDark ? 'border-[#334155] text-[#64748b]' : 'border-[#8c7d62]/50 text-[#6e624c]'} flex justify-between text-[10px]">
+            <span>EXCERPT // PAGE ${subIndex} OF ${totalSubPages}</span>
+            <span>- ${pageNum} -</span>
           </div>
-          <div class="space-y-3.5">${listHtml}</div>
         </div>
       `;
     }
@@ -3052,7 +3059,7 @@
     }
 
     /* =========================================================================
-       SPREAD BUILDER & NAVIGATION
+       SPREAD BUILDER & NAVIGATION (AUTO-PAGINATING PAGES)
     ========================================================================= */
     function filterEntries(list) {
       const q = searchQuery.trim().toLowerCase();
@@ -3064,12 +3071,96 @@
       );
     }
 
+    function paginateEntryList(list, maxWeightPerPage = 440) {
+      if (!list || list.length === 0) return [[]];
+      const pages = [];
+      let currentPage = [];
+      let currentWeight = 0;
+
+      list.forEach(entry => {
+        const strippedBody = String(entry.body || '').replace(/<[^>]*>/g, '');
+        const lineBreaks = (strippedBody.match(/\n/g) || []).length;
+        const photoWeight = entry.photo ? 240 : 0;
+        const quoteWeight = entry.quote ? 65 : 0;
+        const itemWeight = 95 + strippedBody.length + lineBreaks * 26 + photoWeight + quoteWeight;
+
+        if (currentPage.length > 0 && currentWeight + itemWeight > maxWeightPerPage) {
+          pages.push(currentPage);
+          currentPage = [entry];
+          currentWeight = itemWeight;
+        } else {
+          currentPage.push(entry);
+          currentWeight += itemWeight;
+        }
+      });
+
+      if (currentPage.length > 0) {
+        pages.push(currentPage);
+      }
+      return pages;
+    }
+
     function buildSpreads() {
       const journals = filterEntries(state.entries.filter(e => e.section === 'journal'));
       const memos = filterEntries(state.entries.filter(e => e.section === 'memo'));
       const excerpts = filterEntries(state.entries.filter(e => e.section === 'excerpt'));
 
-      spreads = [
+      const journalChunks = paginateEntryList(journals, 440);
+      const memoChunks = paginateEntryList(memos, 440);
+      const excerptChunks = paginateEntryList(excerpts, 520);
+
+      let pageCounter = 3;
+      const orderedPages = [];
+
+      const journalStartIdx = orderedPages.length;
+      journalChunks.forEach((chunk, idx) => {
+        orderedPages.push({
+          tabIndex: 2,
+          subtitle: `작전일지 (FELDLOG · ${idx + 1}/${journalChunks.length}쪽)`,
+          html: renderJournalPageHTML(chunk, pageCounter++, idx + 1, journalChunks.length)
+        });
+      });
+
+      const memoStartIdx = orderedPages.length;
+      memoChunks.forEach((chunk, idx) => {
+        orderedPages.push({
+          tabIndex: 2,
+          subtitle: `전술 메모 (MEMO · ${idx + 1}/${memoChunks.length}쪽)`,
+          html: renderMemoPageHTML(chunk, pageCounter++, idx + 1, memoChunks.length)
+        });
+      });
+
+      const excerptStartIdx = orderedPages.length;
+      excerptChunks.forEach((chunk, idx) => {
+        orderedPages.push({
+          tabIndex: 3,
+          subtitle: `장문 발췌기 (EXCERPT · ${idx + 1}/${excerptChunks.length}쪽)`,
+          html: renderExcerptPageHTML(chunk, pageCounter++, idx + 1, excerptChunks.length)
+        });
+      });
+
+      const oocStartIdx = orderedPages.length;
+      orderedPages.push({
+        tabIndex: 4,
+        subtitle: 'OOC 별지 보관함 (ZETTEL)',
+        html: renderOocArchivePageHTML()
+      });
+
+      const evalStartIdx = orderedPages.length;
+      orderedPages.push({
+        tabIndex: 5,
+        subtitle: '!평가 · ISOB 실전 인사평가',
+        html: renderEvaluationArchivePageHTML()
+      });
+
+      const backInsideIdx = orderedPages.length;
+      orderedPages.push({
+        tabIndex: 6,
+        subtitle: '뒷표지 안쪽면 (ENDNOTE)',
+        html: renderBackInsideCoverHTML()
+      });
+
+      const nextSpreads = [
         {
           tabIndex: 0,
           subtitle: '앞표지 안쪽 · 커스텀 여백 & ID 카드 포켓',
@@ -3081,32 +3172,36 @@
           subtitle: '상시 점검 수칙 & 사령부 요원 색인',
           leftHTML: renderDossierPageHTML(),
           rightHTML: renderRosterPageHTML()
-        },
-        {
-          tabIndex: 2,
-          subtitle: '작전일지 (FELDLOG) & 전술 메모',
-          leftHTML: renderJournalPageHTML(journals, 3),
-          rightHTML: renderMemoPageHTML(memos)
-        },
-        {
-          tabIndex: 3,
-          subtitle: '장문 발췌기 (ZETTEL) & OOC 별지',
-          leftHTML: renderExcerptPageHTML(excerpts),
-          rightHTML: renderOocArchivePageHTML()
-        },
-        {
-          tabIndex: 4,
-          subtitle: 'OOC 별지 보관함 & !평가 감찰기록',
-          leftHTML: renderOocArchivePageHTML(),
-          rightHTML: renderEvaluationArchivePageHTML()
-        },
-        {
-          tabIndex: 5,
-          subtitle: '!평가 감찰기록 & 뒷표지 안쪽면',
-          leftHTML: renderEvaluationArchivePageHTML(),
-          rightHTML: renderBackInsideCoverHTML()
         }
       ];
+
+      for (let i = 0; i < orderedPages.length; i += 2) {
+        const leftP = orderedPages[i];
+        const rightP = orderedPages[i + 1] || {
+          tabIndex: 6,
+          subtitle: '뒷표지 안쪽면 (ENDNOTE)',
+          html: renderBackInsideCoverHTML()
+        };
+        nextSpreads.push({
+          tabIndex: leftP.tabIndex,
+          subtitle: leftP.subtitle === rightP.subtitle ? leftP.subtitle : `${leftP.subtitle} & ${rightP.subtitle}`,
+          leftHTML: leftP.html,
+          rightHTML: rightP.html
+        });
+      }
+
+      spreads = nextSpreads;
+
+      const toSpreadIdx = (orderedIdx) => 2 + Math.floor(orderedIdx / 2);
+      tabSpreadMap = {
+        0: 0,
+        1: 1,
+        2: toSpreadIdx(journalStartIdx),
+        3: toSpreadIdx(excerptStartIdx),
+        4: toSpreadIdx(oocStartIdx),
+        5: toSpreadIdx(evalStartIdx),
+        6: toSpreadIdx(backInsideIdx)
+      };
 
       if (currentSpreadIndex >= spreads.length) {
         currentSpreadIndex = Math.max(0, spreads.length - 1);
@@ -3207,10 +3302,13 @@
       }
     }
 
-    function jumpToSpread(idx) {
+    function jumpToSpread(tabOrSpreadIdx) {
       if (!isNotebookOpen) openNotebook();
       buildSpreads();
-      currentSpreadIndex = Math.min(Math.max(0, idx), spreads.length - 1);
+      const mappedSpread = Object.prototype.hasOwnProperty.call(tabSpreadMap, tabOrSpreadIdx)
+        ? tabSpreadMap[tabOrSpreadIdx]
+        : tabOrSpreadIdx;
+      currentSpreadIndex = Math.min(Math.max(0, mappedSpread), spreads.length - 1);
       currentMobilePageIndex = currentSpreadIndex * 2;
       renderNotebook(true);
     }
@@ -3454,12 +3552,10 @@
 
       const detectedTs = extractTimestampFromText(plain) || new Date().toISOString().slice(0, 10);
 
-      // Extract quoted dialogue
       const quoteMatches = plain.match(/["“]([^"”\n]{4,180})["”]/g) || [];
       const bracketQuotes = plain.match(/「([^」\n]{4,180})」/g) || [];
       const allQuotes = [...quoteMatches, ...bracketQuotes].slice(0, 3);
 
-      // If destination is Excerpt, keep full clean narrative & unwrapped HTML intact
       if (targetSec === 'excerpt') {
         if (!document.getElementById('ingestHeaderOut').value.trim()) {
           const callMatch = plain.match(/ASSIGNED\s*CALLSIGN\s*[:：]\s*([A-Z0-9가-힣\s()/-]+?)(?=\s*(?:—|DIRECT|ISSUED|$))/i);
@@ -3472,7 +3568,6 @@
         return;
       }
 
-      // Case A: ISOC Official Commissioning Order
       if (/COMMISSIONING\s*ORDER|ASSIGNED\s*CALLSIGN/i.test(plain)) {
         const serialM = plain.match(/SERIAL\s*ID\s*[:：]\s*([^\n]+?)(?=\s*(?:RANK|$))/i);
         const rankM = plain.match(/RANK\s*(?:&|&amp;)?\s*ROLE\s*[:：]\s*([^\n]+?)(?=\s*(?:ASSIGNED|$))/i);
@@ -3497,7 +3592,6 @@
         return;
       }
 
-      // Case B: ISOC Chronicle / !요약 HTML Dossier
       const hasPhases = /■\s*Phase\s*\d/i.test(plain) || /현재\s*위치\s*[:：]/.test(plain);
       if (hasPhases) {
         const locM = plain.match(/현재\s*위치\s*[:：]\s*([^\n]+?)(?=\s*(?:신분\s*상태|당면\s*일정|\[01|$))/);
@@ -3534,7 +3628,6 @@
         return;
       }
 
-      // Case C: General RP Chat Log
       const cleanLines = plain
         .split('\n')
         .map(l => l.replace(/^\*+|\*+$/g, '').trim())
@@ -3946,7 +4039,6 @@
       const ctx = canvas.getContext('2d');
       ctx.scale(scale, scale);
 
-      // Background & Tactical Grid
       ctx.fillStyle = palette.bg;
       ctx.fillRect(0, 0, W, H);
 
@@ -3959,7 +4051,6 @@
         ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(W, gy); ctx.stroke();
       }
 
-      // Outer Frame + Top Accent Bar + 4 Corner Crosshair Brackets
       ctx.strokeStyle = palette.border;
       ctx.lineWidth = 2;
       ctx.strokeRect(14, 14, W - 28, H - 28);
@@ -3970,16 +4061,11 @@
       const bLen = 16;
       ctx.strokeStyle = palette.ember;
       ctx.lineWidth = 2.5;
-      // Top-Left
       ctx.beginPath(); ctx.moveTo(14, 14 + bLen); ctx.lineTo(14, 14); ctx.lineTo(14 + bLen, 14); ctx.stroke();
-      // Top-Right
       ctx.beginPath(); ctx.moveTo(W - 14 - bLen, 14); ctx.lineTo(W - 14, 14); ctx.lineTo(W - 14, 14 + bLen); ctx.stroke();
-      // Bottom-Left
       ctx.beginPath(); ctx.moveTo(14, H - 14 - bLen); ctx.lineTo(14, H - 14); ctx.lineTo(14 + bLen, H - 14); ctx.stroke();
-      // Bottom-Right
       ctx.beginPath(); ctx.moveTo(W - 14 - bLen, H - 14); ctx.lineTo(W - 14, H - 14); ctx.lineTo(W - 14, H - 14 - bLen); ctx.stroke();
 
-      // Header & ISOC Emblem
       drawMiniIsocEmblemOnCanvas(ctx, W - pad - 20, 66, 18, palette.accent, palette.ember);
 
       ctx.fillStyle = palette.sub;
@@ -3997,7 +4083,6 @@
       ctx.lineTo(W - pad, 106);
       ctx.stroke();
 
-      // Body Blocks
       let curY = 140;
       renderPlan.forEach(item => {
         if (item.type === 'spacer') {
@@ -4040,7 +4125,6 @@
         curY += 8;
       });
 
-      // Footer
       ctx.strokeStyle = palette.border;
       ctx.lineWidth = 1;
       ctx.beginPath();
