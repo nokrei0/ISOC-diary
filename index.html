@@ -2831,7 +2831,7 @@
         }
       } else {
         const newId = 'ooc_' + Date.now();
-        state.oocZettels.unshift({
+        state.oocZettels.push({
           id: newId,
           title,
           prompt,
@@ -3146,11 +3146,46 @@
       return pages;
     }
 
+    function getChronologicalTimestamp(item) {
+      if (!item) return 0;
+      if (item.id) {
+        const idNumMatch = String(item.id).match(/_(\d{10,})$/);
+        if (idNumMatch) return Number(idNumMatch[1]);
+        if (String(item.id).startsWith('ent_sample_')) {
+          const sampleOrder = {
+            ent_sample_1: 100,
+            ent_sample_2: 200,
+            ent_sample_diary_1: 300,
+            ent_sample_3: 400
+          };
+          if (sampleOrder[item.id]) return sampleOrder[item.id];
+        }
+      }
+      const headerStr = String(item.header || item.title || '');
+      const dateMatch = headerStr.match(/(20\d{2})[-./](\d{1,2})[-./](\d{1,2})(?:[^\d]+(\d{1,2}):(\d{2}))?/);
+      if (dateMatch) {
+        const y = Number(dateMatch[1]);
+        const m = Number(dateMatch[2]) - 1;
+        const d = Number(dateMatch[3]);
+        const hh = dateMatch[4] ? Number(dateMatch[4]) : 0;
+        const mm = dateMatch[5] ? Number(dateMatch[5]) : 0;
+        return new Date(y, m, d, hh, mm).getTime();
+      }
+      return 0;
+    }
+
+    function sortChronologically(list) {
+      return list
+        .map((item, idx) => ({ item, idx, ts: getChronologicalTimestamp(item) }))
+        .sort((a, b) => (a.ts !== b.ts ? a.ts - b.ts : a.idx - b.idx))
+        .map(x => x.item);
+    }
+
     function buildSpreads() {
-      const journals = filterEntries(state.entries.filter(e => e.section === 'journal'));
-      const memos = filterEntries(state.entries.filter(e => e.section === 'memo'));
-      const diaries = filterEntries(state.entries.filter(e => e.section === 'diary'));
-      const excerpts = filterEntries(state.entries.filter(e => e.section === 'excerpt'));
+      const journals = sortChronologically(filterEntries(state.entries.filter(e => e.section === 'journal')));
+      const memos = sortChronologically(filterEntries(state.entries.filter(e => e.section === 'memo')));
+      const diaries = sortChronologically(filterEntries(state.entries.filter(e => e.section === 'diary')));
+      const excerpts = sortChronologically(filterEntries(state.entries.filter(e => e.section === 'excerpt')));
 
       const journalChunks = paginateEntryList(journals, 440);
       const memoChunks = paginateEntryList(memos, 440);
