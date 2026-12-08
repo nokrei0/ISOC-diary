@@ -288,6 +288,11 @@
           <span>로그·HTML 자동요약</span>
         </button>
 
+        <button type="button" onclick="openDirectDiaryModal()" class="px-2.5 py-1.5 rounded-lg bg-[#1c2e1b] hover:bg-[#264025] border border-[#476e45] text-xs font-mono-tech text-[#c2e8b5] font-bold transition flex items-center gap-1.5 cursor-pointer">
+          <i class="fa-solid fa-pen-nib"></i>
+          <span>+ 일기 쓰기</span>
+        </button>
+
         <button type="button" onclick="exportBackupJSON()" class="px-2.5 py-1.5 rounded-lg bg-[#132620] hover:bg-[#1b362d] border border-[#366353] text-xs font-mono-tech text-[#a3d9c5] transition flex items-center gap-1.5 cursor-pointer" title="개인 단말기 로컬 JSON 파일 백업">
           <i class="fa-solid fa-download"></i>
           <span>백업</span>
@@ -597,31 +602,34 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 bg-[#0c141f] border border-[#243647] rounded-xl px-3 py-2">
         <div class="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0 font-mono-tech text-[11px] sm:text-xs">
           <button type="button" onclick="jumpToSpread(0)" data-tab="0" class="tab-btn px-2.5 py-1.5 rounded-lg bg-[#1d3247] text-white font-bold whitespace-nowrap cursor-pointer">
-            00. 표지안쪽 · ID슬롯
+00. 표지안쪽 · ID슬롯
           </button>
           <button type="button" onclick="jumpToSpread(1)" data-tab="1" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
-            01. 수칙 · 인사기록부
+01. 수칙 · 인사기록부
           </button>
           <button type="button" onclick="jumpToSpread(2)" data-tab="2" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
-            02. 작전일지 · 메모
+02. 작전일지 · 메모
           </button>
-          <button type="button" onclick="jumpToSpread(3)" data-tab="3" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#ebcb8b] hover:text-white whitespace-nowrap cursor-pointer">
-            03. 발췌기 (ZETTEL)
+          <button type="button" onclick="jumpToSpread(3)" data-tab="3" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#a3be8c] hover:text-white whitespace-nowrap cursor-pointer">
+03. 개인 일기장
           </button>
-          <button type="button" onclick="jumpToSpread(4)" data-tab="4" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#88c0d0] hover:text-white whitespace-nowrap cursor-pointer">
-            04. OOC 별지
+          <button type="button" onclick="jumpToSpread(4)" data-tab="4" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#ebcb8b] hover:text-white whitespace-nowrap cursor-pointer">
+04. 발췌기 (ZETTEL)
           </button>
-          <button type="button" onclick="jumpToSpread(5)" data-tab="5" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#f87171] hover:text-white whitespace-nowrap cursor-pointer">
-            05. !평가 · 감찰
+          <button type="button" onclick="jumpToSpread(5)" data-tab="5" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#88c0d0] hover:text-white whitespace-nowrap cursor-pointer">
+05. OOC 별지
           </button>
-          <button type="button" onclick="jumpToBackInside()" data-tab="6" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
-            06. 뒷표지 안쪽
+          <button type="button" onclick="jumpToSpread(6)" data-tab="6" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#f87171] hover:text-white whitespace-nowrap cursor-pointer">
+06. !평가 · 감찰
+          </button>
+          <button type="button" onclick="jumpToBackInside()" data-tab="7" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
+07. 뒷표지 안쪽
           </button>
         </div>
 
         <div class="relative w-full md:w-56">
           <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] text-[#6d849c]"></i>
-          <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="일지 · 발췌 · 평가 검색..."
+          <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="일지 · 일기 · 발췌 검색..."
                  class="w-full bg-[#070c12] border border-[#24374a] focus:border-[#88c0d0] rounded-lg pl-7 pr-2.5 py-1.5 text-xs font-mono-tech text-white placeholder-[#596e82] outline-none" />
         </div>
       </div>
@@ -680,7 +688,7 @@
         </button>
 
         <div class="text-center">
-          <span id="pageIndicator" class="text-[#88c0d0] font-bold">SPREAD 1 / 6</span>
+          <span id="pageIndicator" class="text-[#88c0d0] font-bold">SPREAD 1 / 7</span>
           <span class="hidden sm:inline text-[#7c94ab] ml-2" id="pageSubtitle">앞표지 안쪽 · ID 카드 포켓</span>
         </div>
 
@@ -734,7 +742,7 @@
               </button>
             </div>
           </div>
-          <textarea id="ingestRawInput" rows="4" placeholder="대화창에서 복사한 일반 텍스트나 !노트, !요약, !무전, !사건, 임관 명령서 HTML 코드를 그대로 붙여넣으세요..."
+          <textarea id="ingestRawInput" rows="4" placeholder="대화창에서 복사한 일반 텍스트나 !노트, !요약, !일기, !무전, !사건, 임관 명령서 HTML 코드를 그대로 붙여넣으세요..."
             class="w-full bg-[#060a0f] border border-[#1d2c3c] rounded-lg p-2.5 text-xs text-[#d8e1ea] placeholder-[#556c82] outline-none leading-relaxed"></textarea>
         </div>
 
@@ -744,7 +752,8 @@
             <select id="ingestTargetSection" class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-2.5 py-2 text-white outline-none">
               <option value="journal">02. 작전일지 (FELDLOG)</option>
               <option value="memo">02. 전술메모 (MEMO)</option>
-              <option value="excerpt">03. 발췌기 · 별지 (장문 보존)</option>
+              <option value="diary">03. 개인 일기장 (DIARY)</option>
+              <option value="excerpt">04. 발췌기 · 별지 (장문 보존)</option>
             </select>
           </div>
           <div>
@@ -1067,7 +1076,7 @@
         </div>
 
         <div>
-          <label class="block text-[10.5px] text-[#8fa4b8] mb-1">콜사인의 의미 (외국어·한자어·서사 기록)</label>
+          <label class="block text-[10px] text-[#8fa4b8] mb-1">콜사인의 의미 (외국어·한자어·서사 기록)</label>
           <textarea id="csMeaningInput" rows="4" required placeholder="콜사인이 지닌 발음, 한자어 풀이, 부여 당시의 서사를 기록하세요..."
             class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
         </div>
@@ -1303,6 +1312,15 @@
           photo: ''
         },
         {
+          id: 'ent_sample_diary_1',
+          section: 'diary',
+          header: '2026-04-02 (목) · 해무 짙음 / 고요함',
+          body: '야간 경계 교대를 마치고 숙소로 돌아오니 식어가는 홍차 잔만 책상 위에 남아 있었다. 공식 작전 보고서에는 적을 수 없는 사소한 안도감과, 오늘 무사히 귀환한 동료들의 얼굴을 조용히 떠올려 본다.\n\n내일도 각자의 좌표에서 무사히 살아남기를.',
+          quote: '오늘 밤의 정적이 부디 내일 아침까지 이어지기를.',
+          inkColor: 'default',
+          photo: ''
+        },
+        {
           id: 'ent_sample_3',
           section: 'excerpt',
           header: '01 // 회색지대의 새벽 (장면 발췌 샘플)',
@@ -1343,7 +1361,7 @@
     let currentMobilePageIndex = 0;
     let searchQuery = '';
     let spreads = [];
-    let tabSpreadMap = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 5 };
+    let tabSpreadMap = { 0: 0, 1: 1, 2: 2, 3: 3, 4: 4, 5: 5, 6: 6, 7: 6 };
     let isCardPulledOut = false;
     let isCardFlipped = false;
     let detachedCardSide = 'front';
@@ -2278,7 +2296,7 @@
     }
 
     /* =========================================================================
-       NOTEBOOK INNER PAGES (01. DOSSIER & ROSTER, 02. JOURNAL & MEMO, 03. EXCERPT)
+       NOTEBOOK INNER PAGES (01. DOSSIER & ROSTER, 02. JOURNAL & MEMO, 03. DIARY, 04. EXCERPT)
     ========================================================================= */
     function openCallsignRecordModal() {
       const rec = state.callsignRecord || {};
@@ -2605,7 +2623,35 @@
       `;
     }
 
-    function renderExcerptPageHTML(excerpts, pageNum = 5, subIndex = 1, totalSubPages = 1) {
+    function renderDiaryPageHTML(diaries, pageNum = 5, subIndex = 1, totalSubPages = 1) {
+      const paper = getPaperSurfaceStyle();
+      const pageBadge = totalSubPages > 1 ? ` (${subIndex}/${totalSubPages})` : '';
+      const listHtml = diaries.length === 0
+        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#635846]')} text-xs italic">기록된 개인 일기가 없습니다.<br/>우측 상단 <b>[+ 오늘의 일기 쓰기]</b>를 눌러 사적인 일상을 남겨보세요.</div>`
+        : diaries.map(e => renderEntryCardHTML(e, paper.isDark, paper.isIvory)).join('');
+      return `
+        <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-2.5">
+              <span class="font-bold">[ SEITE ${String(pageNum).padStart(2, '0')} · PRIVATE DIARY${pageBadge} ]</span>
+              <button type="button" onclick="openDirectDiaryModal()" class="text-[10px] px-2.5 py-0.5 rounded bg-[#2c3e26] hover:bg-[#3a5233] text-[#d9f2b4] font-bold cursor-pointer">+ 오늘의 일기 쓰기</button>
+            </div>
+            ${subIndex === 1 ? `
+              <div class="text-[10.5px] ${paper.isDark ? 'text-[#cbd5e1]' : (paper.isIvory ? 'text-[#475569]' : 'text-[#59503f]')} mb-3 leading-relaxed">
+                공식 작전 보고서에는 남기지 않는 개인의 감정과 하루의 단상을 기록하는 비공개 일기장입니다.
+              </div>
+            ` : ''}
+            <div class="space-y-3">${listHtml}</div>
+          </div>
+          <div class="pt-3 mt-3 border-t border-dashed ${paper.isDark ? 'border-[#334155] text-[#64748b]' : 'border-[#8c7d62]/50 text-[#6e624c]'} flex justify-between text-[10px]">
+            <span>PRIVATE DIARY // PAGE ${subIndex} OF ${totalSubPages}</span>
+            <span>- ${pageNum} -</span>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderExcerptPageHTML(excerpts, pageNum = 6, subIndex = 1, totalSubPages = 1) {
       const paper = getPaperSurfaceStyle();
       const pageBadge = totalSubPages > 1 ? ` (${subIndex}/${totalSubPages})` : '';
       const listHtml = excerpts.length === 0
@@ -2708,7 +2754,7 @@
         <div class="w-full h-full dark-terminal-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#25394f] pb-2.5 mb-3">
             <div>
-              <span class="font-bold text-[#88c0d0]">[ 04. OOC ZETTEL ARCHIVE · 별지 보관함 ]</span>
+              <span class="font-bold text-[#88c0d0]">[ 05. OOC ZETTEL ARCHIVE · 별지 보관함 ]</span>
               <p class="text-[10px] text-[#7c94ab] mt-0.5">별지 카드를 클릭하면 지시문과 HTML·마크다운 결과물이 펼쳐집니다.</p>
             </div>
             <button type="button" onclick="openNewOocZettelModal()" class="px-3 py-1.5 rounded-lg bg-[#88c0d0] hover:bg-[#9fd2e0] text-[10.5px] font-extrabold text-[#071019] cursor-pointer">
@@ -2798,7 +2844,7 @@
       persistState(true);
       closeOocZettelModal();
       if (!isNotebookOpen) openNotebook();
-      jumpToSpread(4);
+      jumpToSpread(5);
     }
 
     function deleteOocZettel(e, id) {
@@ -2893,7 +2939,7 @@
         <div class="w-full h-full dark-terminal-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px]">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#3b1d25] pb-2.5 mb-3">
             <div>
-              <span class="font-bold text-[#f87171]">[ 05. !평가 ARCHIVE · ISOB 실전 인사평가 ]</span>
+              <span class="font-bold text-[#f87171]">[ 06. !평가 ARCHIVE · ISOB 실전 인사평가 ]</span>
               <p class="text-[10px] text-[#9fb2c4] mt-0.5">최종 평가 갱신: <b class="text-white">${lastDateStr}</b> · 24시간 경과 또는 기록 4건 누적 시 감찰 쪽지 발부</p>
             </div>
             <button type="button" onclick="openNewEvalModal()" class="px-3 py-1.5 rounded-lg bg-[#f87171] hover:bg-[#fca5a5] text-[10.5px] font-extrabold text-[#0b0608] cursor-pointer">
@@ -3045,7 +3091,7 @@
       checkIsobEvalOverdue();
       closeEvalModal();
       if (!isNotebookOpen) openNotebook();
-      jumpToSpread(5);
+      jumpToSpread(6);
     }
 
     function deleteEvalRecord(e, id) {
@@ -3059,7 +3105,7 @@
     }
 
     /* =========================================================================
-       SPREAD BUILDER & NAVIGATION (AUTO-PAGINATING PAGES)
+       SPREAD BUILDER & NAVIGATION (CHRONOLOGICAL & AUTO-PAGINATING PAGES)
     ========================================================================= */
     function filterEntries(list) {
       const q = searchQuery.trim().toLowerCase();
@@ -3101,12 +3147,14 @@
     }
 
     function buildSpreads() {
-      const journals = filterEntries(state.entries.filter(e => e.section === 'journal')).slice().reverse();
-      const memos = filterEntries(state.entries.filter(e => e.section === 'memo')).slice().reverse();
-      const excerpts = filterEntries(state.entries.filter(e => e.section === 'excerpt')).slice().reverse();
+      const journals = filterEntries(state.entries.filter(e => e.section === 'journal'));
+      const memos = filterEntries(state.entries.filter(e => e.section === 'memo'));
+      const diaries = filterEntries(state.entries.filter(e => e.section === 'diary'));
+      const excerpts = filterEntries(state.entries.filter(e => e.section === 'excerpt'));
 
       const journalChunks = paginateEntryList(journals, 440);
       const memoChunks = paginateEntryList(memos, 440);
+      const diaryChunks = paginateEntryList(diaries, 450);
       const excerptChunks = paginateEntryList(excerpts, 520);
 
       let pageCounter = 3;
@@ -3132,10 +3180,20 @@
       });
       const memoEndIdx = orderedPages.length - 1;
 
+      const diaryStartIdx = orderedPages.length;
+      diaryChunks.forEach((chunk, idx) => {
+        orderedPages.push({
+          tabIndex: 3,
+          subtitle: `개인 일기장 (DIARY · ${idx + 1}/${diaryChunks.length}쪽)`,
+          html: renderDiaryPageHTML(chunk, pageCounter++, idx + 1, diaryChunks.length)
+        });
+      });
+      const diaryEndIdx = orderedPages.length - 1;
+
       const excerptStartIdx = orderedPages.length;
       excerptChunks.forEach((chunk, idx) => {
         orderedPages.push({
-          tabIndex: 3,
+          tabIndex: 4,
           subtitle: `장문 발췌기 (EXCERPT · ${idx + 1}/${excerptChunks.length}쪽)`,
           html: renderExcerptPageHTML(chunk, pageCounter++, idx + 1, excerptChunks.length)
         });
@@ -3144,21 +3202,21 @@
 
       const oocStartIdx = orderedPages.length;
       orderedPages.push({
-        tabIndex: 4,
+        tabIndex: 5,
         subtitle: 'OOC 별지 보관함 (ZETTEL)',
         html: renderOocArchivePageHTML()
       });
 
       const evalStartIdx = orderedPages.length;
       orderedPages.push({
-        tabIndex: 5,
+        tabIndex: 6,
         subtitle: '!평가 · ISOB 실전 인사평가',
         html: renderEvaluationArchivePageHTML()
       });
 
       const backInsideIdx = orderedPages.length;
       orderedPages.push({
-        tabIndex: 6,
+        tabIndex: 7,
         subtitle: '뒷표지 안쪽면 (ENDNOTE)',
         html: renderBackInsideCoverHTML()
       });
@@ -3181,7 +3239,7 @@
       for (let i = 0; i < orderedPages.length; i += 2) {
         const leftP = orderedPages[i];
         const rightP = orderedPages[i + 1] || {
-          tabIndex: 6,
+          tabIndex: 7,
           subtitle: '뒷표지 안쪽면 (ENDNOTE)',
           html: renderBackInsideCoverHTML()
         };
@@ -3200,14 +3258,17 @@
         0: 0,
         1: 1,
         2: toSpreadIdx(journalStartIdx),
-        3: toSpreadIdx(excerptStartIdx),
-        4: toSpreadIdx(oocStartIdx),
-        5: toSpreadIdx(evalStartIdx),
-        6: toSpreadIdx(backInsideIdx),
+        3: toSpreadIdx(diaryStartIdx),
+        4: toSpreadIdx(excerptStartIdx),
+        5: toSpreadIdx(oocStartIdx),
+        6: toSpreadIdx(evalStartIdx),
+        7: toSpreadIdx(backInsideIdx),
         journalLatest: toSpreadIdx(journalEndIdx),
         journalLatestOrdered: journalEndIdx,
         memoLatest: toSpreadIdx(memoEndIdx),
         memoLatestOrdered: memoEndIdx,
+        diaryLatest: toSpreadIdx(diaryEndIdx),
+        diaryLatestOrdered: diaryEndIdx,
         excerptLatest: toSpreadIdx(excerptEndIdx),
         excerptLatestOrdered: excerptEndIdx
       };
@@ -3257,7 +3318,7 @@
         subtitle.textContent = spread.subtitle;
         prevBtn.disabled = currentMobilePageIndex === 0;
         nextBtn.disabled = currentMobilePageIndex >= totalPages - 1;
-        highlightActiveTab(isRightHalf && spreadIdx === spreads.length - 1 ? 6 : spread.tabIndex);
+        highlightActiveTab(isRightHalf && spreadIdx === spreads.length - 1 ? 7 : spread.tabIndex);
       }
 
       if (animate) {
@@ -3328,7 +3389,7 @@
       currentSpreadIndex = spreads.length - 1;
       currentMobilePageIndex = spreads.length * 2 - 1;
       renderNotebook(true);
-      highlightActiveTab(6);
+      highlightActiveTab(7);
     }
 
     function handleSearch(val) {
@@ -3356,6 +3417,15 @@
       document.getElementById('ingestPhotoLabel').textContent = '사진 선택';
       document.getElementById('ingestClearPhotoBtn').classList.add('hidden');
       document.getElementById('ingestModal').classList.remove('hidden');
+    }
+
+    function openDirectDiaryModal() {
+      const now = new Date();
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')} (${days[now.getDay()]}) · 날씨 / 기분`;
+      openIngestModal('diary');
+      document.getElementById('ingestModalTitle').textContent = '개인 일기장 (DIARY) 기록 작성';
+      document.getElementById('ingestHeaderOut').value = dateStr;
     }
 
     function openEditEntryModal(id) {
@@ -3684,7 +3754,7 @@
           state.entries[idx] = { ...state.entries[idx], section, inkColor, header, body, quote, photo: currentIngestPhotoData };
         }
       } else {
-        state.entries.unshift({
+        state.entries.push({
           id: 'ent_' + Date.now(),
           section,
           inkColor,
@@ -3699,8 +3769,12 @@
       closeIngestModal();
       if (!isNotebookOpen) openNotebook();
       buildSpreads();
-      const targetKey = section === 'excerpt' ? 'excerptLatest' : (section === 'memo' ? 'memoLatest' : 'journalLatest');
-      const orderedKey = section === 'excerpt' ? 'excerptLatestOrdered' : (section === 'memo' ? 'memoLatestOrdered' : 'journalLatestOrdered');
+      const targetKey = section === 'excerpt'
+        ? 'excerptLatest'
+        : (section === 'diary' ? 'diaryLatest' : (section === 'memo' ? 'memoLatest' : 'journalLatest'));
+      const orderedKey = section === 'excerpt'
+        ? 'excerptLatestOrdered'
+        : (section === 'diary' ? 'diaryLatestOrdered' : (section === 'memo' ? 'memoLatestOrdered' : 'journalLatestOrdered'));
       currentSpreadIndex = Math.min(Math.max(0, tabSpreadMap[targetKey] || 2), spreads.length - 1);
       currentMobilePageIndex = 4 + (tabSpreadMap[orderedKey] || 0);
       renderNotebook(true);
@@ -3857,7 +3931,7 @@
         showToast('저장할 발췌 본문을 입력해 주세요.');
         return;
       }
-      state.entries.unshift({
+      state.entries.push({
         id: 'ent_' + Date.now(),
         section: 'excerpt',
         inkColor: 'fountain',
@@ -3870,7 +3944,7 @@
       closeExcerptStudio();
       if (!isNotebookOpen) openNotebook();
       buildSpreads();
-      currentSpreadIndex = Math.min(Math.max(0, tabSpreadMap.excerptLatest || 3), spreads.length - 1);
+      currentSpreadIndex = Math.min(Math.max(0, tabSpreadMap.excerptLatest || 4), spreads.length - 1);
       currentMobilePageIndex = 4 + (tabSpreadMap.excerptLatestOrdered || 0);
       renderNotebook(true);
     }
@@ -4271,14 +4345,16 @@
     }
 
     // Boot
-    loadState();
-    applyCoverThemeToUI();
-    setupInteractions();
-    if (!state.initialized) {
-      openSetupWizard();
-    } else {
-      showClosedCover();
-    }
+    window.onload = function () {
+      loadState();
+      applyCoverThemeToUI();
+      setupInteractions();
+      if (!state.initialized) {
+        openSetupWizard();
+      } else {
+        showClosedCover();
+      }
+    };
   </script>
 </body>
 </html>
