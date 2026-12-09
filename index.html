@@ -1718,7 +1718,7 @@
         return escapeHTML(decodeHtmlEntities(unwrapped)).replace(/\n/g, '<br />');
       }
 
-      // If the HTML includes <style>, <!DOCTYPE>, or rich card classes, isolate it inside an auto-resizing sandboxed iframe
+      // If the HTML includes <style>, <!DOCTYPE>, or rich card classes, isolate it inside an auto-resizing sandboxed Blob iframe
       // so its global CSS (*, body, button, h2, etc.) NEVER leaks out and breaks the ISOC notebook UI.
       if (isRichCardDocument(unwrapped)) {
         const frameId = 'rich_frame_' + Math.random().toString(36).slice(2, 10);
@@ -1726,18 +1726,21 @@
           <style>
             html, body {
               margin: 0 !important;
-              padding: 6px !important;
+              padding: 4px !important;
               width: 100% !important;
               min-width: 100% !important;
+              min-height: 0 !important;
+              height: auto !important;
+              display: block !important;
               background: transparent !important;
               overflow-x: hidden !important;
               box-sizing: border-box !important;
             }
-            .saved, .trainer {
+            .saved, .trainer, .tc-box, main {
               width: 100% !important;
               max-width: 100% !important;
-              margin-left: auto !important;
-              margin-right: auto !important;
+              margin: 0 auto !important;
+              box-sizing: border-box !important;
             }
             .photo img {
               object-fit: cover !important;
@@ -1746,12 +1749,13 @@
           </style>
           <script>
             function notifyHeight() {
+              var mainEl = document.querySelector('.saved, .trainer, main') || document.body;
               var h = Math.max(
-                document.body ? document.body.scrollHeight : 0,
-                document.documentElement ? document.documentElement.scrollHeight : 0
+                mainEl ? mainEl.scrollHeight : 0,
+                document.body ? document.body.scrollHeight : 0
               );
               if (h > 40) {
-                window.parent.postMessage({ type: 'ISOC_IFRAME_RESIZE', frameId: '${frameId}', height: h + 16 }, '*');
+                window.parent.postMessage({ type: 'ISOC_IFRAME_RESIZE', frameId: '${frameId}', height: h + 20 }, '*');
               }
             }
             function setupInteractiveFallback() {
@@ -1760,7 +1764,7 @@
                 if (btn.dataset.isocBound) return;
                 btn.dataset.isocBound = '1';
                 btn.style.cursor = 'pointer';
-                btn.addEventListener('click', function (ev) {
+                btn.addEventListener('click', function () {
                   var card = btn.closest('.pkmn, .pokemon, .mon, .slot, .card, li, article, section') || btn.parentElement;
                   if (!card) return;
                   var panels = Array.from(card.querySelectorAll('[data-panel], [data-tab-panel], .panel, .desc, .detail, .info-box, .memo, .battle-info, .collapse, [hidden]'));
@@ -1827,11 +1831,10 @@
           fullDoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"></head><body>${fullDoc}${resizeHelperScript}</body></html>`;
         }
 
-        const escapedSrcdoc = fullDoc
-          .replace(/&/g, '&amp;')
-          .replace(/"/g, '&quot;');
+        const blob = new Blob([fullDoc], { type: 'text/html;charset=utf-8' });
+        const blobUrl = URL.createObjectURL(blob);
 
-        return `<div class="scoped-html-card" style="display:block;width:100%;min-width:100%;"><iframe id="${frameId}" class="scoped-html-iframe" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;min-width:100%;height:580px;" srcdoc="${escapedSrcdoc}"></iframe></div>`;
+        return `<div class="scoped-html-card" style="display:block;width:100%;min-width:100%;"><iframe id="${frameId}" class="scoped-html-iframe" sandbox="allow-scripts allow-same-origin" style="display:block;width:100%;min-width:100%;height:620px;border:0;" src="${blobUrl}"></iframe></div>`;
       }
 
       const doc = new DOMParser().parseFromString(unwrapped, 'text/html');
