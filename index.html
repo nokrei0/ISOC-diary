@@ -238,6 +238,12 @@
       color: #5e5443;
     }
 
+    .drop-active {
+      border-color: #88c0d0 !important;
+      box-shadow: 0 0 0 2px rgba(136, 192, 208, 0.45) !important;
+      background-color: #0b1929 !important;
+    }
+
     .page-scroll::-webkit-scrollbar {
       width: 5px;
     }
@@ -285,7 +291,7 @@
 
         <button type="button" onclick="openIngestModal('journal')" class="px-2.5 py-1.5 rounded-lg bg-[#1d354d] hover:bg-[#274766] border border-[#4c79a6] text-xs font-mono-tech text-white font-bold transition flex items-center gap-1.5 cursor-pointer">
           <i class="fa-solid fa-wand-magic-sparkles text-[#88c0d0]"></i>
-          <span>로그·HTML 자동요약</span>
+          <span>로그·HTML 열기/요약</span>
         </button>
 
         <button type="button" onclick="openDirectDiaryModal()" class="px-2.5 py-1.5 rounded-lg bg-[#1c2e1b] hover:bg-[#264025] border border-[#476e45] text-xs font-mono-tech text-[#c2e8b5] font-bold transition flex items-center gap-1.5 cursor-pointer">
@@ -310,9 +316,7 @@
   <!-- Main Workspace -->
   <main class="flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4 sm:py-6">
 
-    <!-- =====================================================================
-         VIEW 0: INITIAL CUSTOMIZATION WIZARD
-    ====================================================================== -->
+    <!-- VIEW 0: INITIAL CUSTOMIZATION WIZARD -->
     <section id="setupWizardView" class="hidden w-full max-w-3xl bg-[#0c141f] border border-[#2c4257] rounded-2xl p-5 sm:p-8 shadow-2xl space-y-6 my-auto">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#223447] pb-4">
         <div>
@@ -483,9 +487,7 @@
       </div>
     </section>
 
-    <!-- =====================================================================
-         VIEW 1: CLOSED LEATHER COVER (FRONT & BACK OUTER COVER FLIP)
-    ====================================================================== -->
+    <!-- VIEW 1: CLOSED LEATHER COVER -->
     <section id="closedCoverView" class="w-full max-w-[390px] sm:max-w-[420px] my-auto transition-all duration-300">
       <div class="flex items-center justify-between mb-2.5 px-1 font-mono-tech text-[10.5px] text-[#7c94ab]">
         <span id="closedCoverSideLabel">OUTER COVER // FRONT (앞표지)</span>
@@ -593,37 +595,35 @@
       </p>
     </section>
 
-    <!-- =====================================================================
-         VIEW 2: OPEN NOTEBOOK SPREAD
-    ====================================================================== -->
+    <!-- VIEW 2: OPEN NOTEBOOK SPREAD -->
     <section id="openNotebookView" class="hidden w-full max-w-6xl flex-col gap-3">
 
       <!-- Chapter Tabs & Search Bar -->
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 bg-[#0c141f] border border-[#243647] rounded-xl px-3 py-2">
         <div class="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0 font-mono-tech text-[11px] sm:text-xs">
           <button type="button" onclick="jumpToSpread(0)" data-tab="0" class="tab-btn px-2.5 py-1.5 rounded-lg bg-[#1d3247] text-white font-bold whitespace-nowrap cursor-pointer">
-00. 표지안쪽 · ID슬롯
+            00. 표지안쪽 · ID슬롯
           </button>
           <button type="button" onclick="jumpToSpread(1)" data-tab="1" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
-01. 수칙 · 인사기록부
+            01. 수칙 · 인사기록부
           </button>
           <button type="button" onclick="jumpToSpread(2)" data-tab="2" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
-02. 작전일지 · 메모
+            02. 작전일지 · 메모
           </button>
           <button type="button" onclick="jumpToSpread(3)" data-tab="3" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#a3be8c] hover:text-white whitespace-nowrap cursor-pointer">
-03. 개인 일기장
+            03. 개인 일기장
           </button>
           <button type="button" onclick="jumpToSpread(4)" data-tab="4" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#ebcb8b] hover:text-white whitespace-nowrap cursor-pointer">
-04. 발췌기 (ZETTEL)
+            04. 발췌기 (ZETTEL)
           </button>
           <button type="button" onclick="jumpToSpread(5)" data-tab="5" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#88c0d0] hover:text-white whitespace-nowrap cursor-pointer">
-05. OOC 별지
+            05. OOC 별지
           </button>
           <button type="button" onclick="jumpToSpread(6)" data-tab="6" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#f87171] hover:text-white whitespace-nowrap cursor-pointer">
-06. !평가 · 감찰
+            06. !평가 · 감찰
           </button>
           <button type="button" onclick="jumpToBackInside()" data-tab="7" class="tab-btn px-2.5 py-1.5 rounded-lg text-[#9fb2c4] hover:text-white whitespace-nowrap cursor-pointer">
-07. 뒷표지 안쪽
+            07. 뒷표지 안쪽
           </button>
         </div>
 
@@ -710,14 +710,14 @@
   </footer>
 
   <!-- =====================================================================
-       MODAL 1: LOG / HTML AUTO-SUMMARIZER & DIRECT ENTRY
+       MODAL 1: LOG / HTML FILE & AUTO-SUMMARIZER
   ====================================================================== -->
   <div id="ingestModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="w-full max-w-2xl bg-[#0c141f] border border-[#355270] rounded-2xl shadow-2xl overflow-hidden font-mono-tech my-auto">
       <div class="px-4 py-3 bg-[#080e16] border-b border-[#223447] flex items-center justify-between">
         <div class="flex items-center gap-2">
           <i class="fa-solid fa-wand-magic-sparkles text-[#88c0d0]"></i>
-          <h2 id="ingestModalTitle" class="text-xs sm:text-sm font-bold text-white tracking-wider">로그 · HTML 자동 요약 및 기록 기입</h2>
+          <h2 id="ingestModalTitle" class="text-xs sm:text-sm font-bold text-white tracking-wider">로그 · HTML 파일 열기 및 자동 요약</h2>
         </div>
         <button type="button" onclick="closeIngestModal()" class="text-[#8fa4b8] hover:text-white cursor-pointer p-1">
           <i class="fa-solid fa-xmark"></i>
@@ -727,22 +727,26 @@
       <div class="p-4 space-y-3 text-xs max-h-[82vh] overflow-y-auto page-scroll">
         <input type="hidden" id="ingestEditId" />
 
-        <div class="bg-[#091018] border border-[#24374a] rounded-xl p-3 space-y-2">
+        <div id="ingestDropZone" class="bg-[#091018] border border-[#24374a] rounded-xl p-3 space-y-2 transition">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[11px] font-bold text-[#88c0d0]">1단계: 케이브덕 로그 또는 HTML 소스 붙여넣기</span>
+            <span class="text-[11px] font-bold text-[#88c0d0]">1단계: HTML 파일 불러오기 · 드래그&amp;드롭 · 붙여넣기</span>
             <div class="flex items-center gap-1.5 flex-wrap">
+              <label class="px-2.5 py-1 rounded bg-[#18314a] hover:bg-[#234566] border border-[#4c79a6] text-[10.5px] font-bold text-[#88c0d0] cursor-pointer">
+                <i class="fa-solid fa-file-code mr-1"></i>HTML 파일 불러오기
+                <input type="file" accept=".html,.htm,.txt,.md,text/html,text/plain" class="hidden" onchange="handleHtmlFileLoad(event, 'ingest')" />
+              </label>
               <button type="button" onclick="pasteFromClipboardToIngest()" class="px-2.5 py-1 rounded bg-[#152436] hover:bg-[#1f344d] border border-[#365573] text-[10.5px] text-[#c5d3e0] cursor-pointer">
                 <i class="fa-regular fa-paste mr-1"></i>붙여넣기
               </button>
               <button type="button" onclick="stripHtmlToCleanNote()" class="px-2.5 py-1 rounded bg-[#2b2419] hover:bg-[#3d3324] border border-[#6e5a38] text-[10.5px] font-bold text-[#ebcb8b] cursor-pointer">
-                <i class="fa-solid fa-broom mr-1"></i>HTML 벗기기 (원문 그대로)
+                <i class="fa-solid fa-broom mr-1"></i>HTML 벗기기 (원문)
               </button>
               <button type="button" onclick="runAutoSummarize()" class="px-3 py-1 rounded bg-[#88c0d0] hover:bg-[#9fd2e0] text-[10.5px] font-extrabold text-[#071019] cursor-pointer">
                 ⚡ 핵심 사건·대사 요약
               </button>
             </div>
           </div>
-          <textarea id="ingestRawInput" rows="4" placeholder="대화창에서 복사한 일반 텍스트나 !노트, !요약, !일기, !무전, !사건, 임관 명령서 HTML 코드를 그대로 붙여넣으세요..."
+          <textarea id="ingestRawInput" rows="4" placeholder="여기에 .html / .txt 파일을 끌어다 놓거나(드래그&드롭), 위 [HTML 파일 불러오기] 버튼으로 여세요. 직접 텍스트나 코드를 붙여넣어도 됩니다..."
             class="w-full bg-[#060a0f] border border-[#1d2c3c] rounded-lg p-2.5 text-xs text-[#d8e1ea] placeholder-[#556c82] outline-none leading-relaxed"></textarea>
         </div>
 
@@ -811,7 +815,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 2: AI CHAT EXCERPT STUDIO (장문 발췌기 & ISOC 도시에 PNG 저장)
+       MODAL 2: AI CHAT EXCERPT STUDIO
   ====================================================================== -->
   <div id="excerptStudioModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="w-full max-w-4xl bg-[#0c141f] border border-[#355270] rounded-2xl shadow-2xl overflow-hidden font-mono-tech my-auto">
@@ -829,7 +833,7 @@
         <!-- Left Input -->
         <div class="lg:col-span-6 space-y-3 text-xs">
           <div>
-            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">장면 제목 / 에피소드 (본문 붙여넣기 시 날짜·제목 자동 감지)</label>
+            <label class="block text-[10.5px] text-[#8fa4b8] mb-1">장면 제목 / 에피소드 (본문·파일 열기 시 자동 감지)</label>
             <input type="text" id="exStudioTitle" oninput="renderExcerptStudioPreview()" placeholder="예: 2024.11.15 // 내무보안감찰국 임관 및 콜사인 수여"
               class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-white font-bold outline-none" />
           </div>
@@ -839,14 +843,20 @@
               class="w-full bg-[#091018] border border-[#26394d] rounded-lg px-3 py-2 text-[#88c0d0] outline-none" />
           </div>
           <div>
-            <div class="flex items-center justify-between mb-1">
-              <label class="text-[10px] text-[#8fa4b8]">발췌 본문 (지문·대사·HTML 도시에 코드 원문 지원)</label>
-              <button type="button" onclick="pasteToExcerptStudio()" class="text-[10px] px-2.5 py-0.5 rounded bg-[#182c40] text-[#88c0d0] cursor-pointer">
-                <i class="fa-regular fa-paste mr-1"></i>붙여넣기
-              </button>
+            <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+              <label class="text-[10px] text-[#8fa4b8]">발췌 본문 (HTML 파일 열기 · 드래그&amp;드롭 · 붙여넣기)</label>
+              <div class="flex items-center gap-1">
+                <label class="text-[10px] px-2 py-0.5 rounded bg-[#2b2419] hover:bg-[#3d3324] border border-[#6e5a38] text-[#ebcb8b] font-bold cursor-pointer">
+                  <i class="fa-solid fa-file-code mr-1"></i>HTML 파일 열기
+                  <input type="file" accept=".html,.htm,.txt,.md,text/html,text/plain" class="hidden" onchange="handleHtmlFileLoad(event, 'excerpt')" />
+                </label>
+                <button type="button" onclick="pasteToExcerptStudio()" class="text-[10px] px-2.5 py-0.5 rounded bg-[#182c40] text-[#88c0d0] cursor-pointer">
+                  <i class="fa-regular fa-paste mr-1"></i>붙여넣기
+                </button>
+              </div>
             </div>
-            <textarea id="exStudioBody" rows="9" oninput="handleExcerptStudioBodyInput()" placeholder="AI 채팅 로그의 서사와 대사, 또는 ```html ... ``` 명령서 코드를 그대로 붙여넣으세요. 날짜와 HTML 박스가 자동 반영됩니다."
-              class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
+            <textarea id="exStudioBody" rows="9" oninput="handleExcerptStudioBodyInput()" placeholder="AI 채팅 로그의 서사와 대사, 또는 .html 파일을 여기에 끌어다 놓거나 붙여넣으세요. 날짜와 HTML 박스가 자동 반영됩니다."
+              class="w-full bg-[#091018] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed transition"></textarea>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <div>
@@ -925,14 +935,20 @@
         </div>
 
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="text-[10px] text-[#ebcb8b] font-bold">OOC 출력 결과물 붙여넣기 칸 (HTML 코드 및 마크다운 원문 지원)</label>
-            <button type="button" onclick="pasteToOocField('oocZettelOutput')" class="px-2 py-0.5 rounded bg-[#2b2419] text-[10px] text-[#ebcb8b] cursor-pointer">
-              결과물 붙여넣기
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <label class="text-[10px] text-[#ebcb8b] font-bold">OOC 출력 결과물 (HTML 파일 열기 · 드래그&amp;드롭 · 붙여넣기)</label>
+            <div class="flex items-center gap-1">
+              <label class="px-2 py-0.5 rounded bg-[#18314a] text-[10px] text-[#88c0d0] font-bold cursor-pointer">
+                <i class="fa-solid fa-file-code mr-1"></i>HTML 파일 불러오기
+                <input type="file" accept=".html,.htm,.txt,.md,text/html,text/plain" class="hidden" onchange="handleHtmlFileLoad(event, 'ooc')" />
+              </label>
+              <button type="button" onclick="pasteToOocField('oocZettelOutput')" class="px-2 py-0.5 rounded bg-[#2b2419] text-[10px] text-[#ebcb8b] cursor-pointer">
+                결과물 붙여넣기
+              </button>
+            </div>
           </div>
-          <textarea id="oocZettelOutput" rows="8" required placeholder="AI가 출력한 결과물이나 HTML 태그를 그대로 붙여넣으세요..."
-            class="w-full bg-[#070c12] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
+          <textarea id="oocZettelOutput" rows="8" required placeholder="AI가 출력한 결과물이나 .html 파일을 여기에 끌어다 놓거나 붙여넣으세요..."
+            class="w-full bg-[#070c12] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed transition"></textarea>
         </div>
 
         <div class="pt-3 border-t border-[#223447] flex justify-end gap-2">
@@ -979,14 +995,20 @@
         </div>
 
         <div>
-          <div class="flex items-center justify-between mb-1">
-            <label class="text-[10px] text-[#f87171] font-bold">!평가 HTML 코드 또는 출력 원문 붙여넣기</label>
-            <button type="button" onclick="pasteToEvalHtml()" class="px-2.5 py-0.5 rounded bg-[#29151b] border border-[#6e3240] text-[10px] text-[#fca5a5] cursor-pointer">
-              <i class="fa-regular fa-paste mr-1"></i>클립보드 붙여넣기
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
+            <label class="text-[10px] text-[#f87171] font-bold">!평가 HTML 파일 열기 · 드래그&amp;드롭 · 붙여넣기</label>
+            <div class="flex items-center gap-1">
+              <label class="px-2.5 py-0.5 rounded bg-[#18314a] border border-[#4c79a6] text-[10px] text-[#88c0d0] font-bold cursor-pointer">
+                <i class="fa-solid fa-file-code mr-1"></i>HTML 파일 불러오기
+                <input type="file" accept=".html,.htm,.txt,.md,text/html,text/plain" class="hidden" onchange="handleHtmlFileLoad(event, 'eval')" />
+              </label>
+              <button type="button" onclick="pasteToEvalHtml()" class="px-2.5 py-0.5 rounded bg-[#29151b] border border-[#6e3240] text-[10px] text-[#fca5a5] cursor-pointer">
+                <i class="fa-regular fa-paste mr-1"></i>클립보드 붙여넣기
+              </button>
+            </div>
           </div>
-          <textarea id="evalHtmlInput" rows="9" required oninput="autoParseEvalMetaFromHtml(this.value)" placeholder="채팅창에서 출력된 !평가 HTML 코드를 그대로 붙여넣으세요..."
-            class="w-full bg-[#070c12] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed"></textarea>
+          <textarea id="evalHtmlInput" rows="9" required oninput="autoParseEvalMetaFromHtml(this.value)" placeholder="저장된 !평가 .html 파일을 여기에 끌어다 놓거나 붙여넣으세요..."
+            class="w-full bg-[#070c12] border border-[#26394d] rounded-lg p-2.5 text-white outline-none leading-relaxed transition"></textarea>
         </div>
 
         <div class="pt-3 border-t border-[#223447] flex justify-end gap-2">
@@ -1025,7 +1047,7 @@
   </div>
 
   <!-- =====================================================================
-       MODAL 5: CALLSIGN COMMISSIONING RECORD MODAL (임관·콜사인 수여 기록)
+       MODAL 5: CALLSIGN COMMISSIONING RECORD MODAL
   ====================================================================== -->
   <div id="callsignRecordModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
     <div class="w-full max-w-2xl bg-[#0c141f] border border-[#ebcb8b]/60 rounded-2xl shadow-2xl overflow-hidden font-mono-tech my-auto">
@@ -1042,13 +1064,19 @@
       <form onsubmit="saveCallsignRecordForm(event)" class="p-4 space-y-3 text-xs max-h-[84vh] overflow-y-auto page-scroll">
         <div class="bg-[#091018] border border-[#2c3e52] rounded-xl p-3 space-y-2">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-[10.5px] font-bold text-[#ebcb8b]">⚡ 임관 명령서 HTML 붙여넣기 (자동 인식)</span>
-            <button type="button" onclick="pasteToCallsignOrderRaw()" class="px-2.5 py-1 rounded bg-[#241f14] border border-[#5e5032] text-[10px] text-[#ebcb8b] cursor-pointer">
-              <i class="fa-regular fa-paste mr-1"></i>임관 명령서 붙여넣기
-            </button>
+            <span class="text-[10.5px] font-bold text-[#ebcb8b]">⚡ 임관 명령서 HTML 파일 열기 / 붙여넣기</span>
+            <div class="flex items-center gap-1">
+              <label class="px-2.5 py-1 rounded bg-[#18314a] border border-[#4c79a6] text-[10px] text-[#88c0d0] font-bold cursor-pointer">
+                <i class="fa-solid fa-file-code mr-1"></i>HTML 파일 열기
+                <input type="file" accept=".html,.htm,.txt,.md,text/html,text/plain" class="hidden" onchange="handleHtmlFileLoad(event, 'callsign')" />
+              </label>
+              <button type="button" onclick="pasteToCallsignOrderRaw()" class="px-2.5 py-1 rounded bg-[#241f14] border border-[#5e5032] text-[10px] text-[#ebcb8b] cursor-pointer">
+                <i class="fa-regular fa-paste mr-1"></i>임관 명령서 붙여넣기
+              </button>
+            </div>
           </div>
           <textarea id="csOrderRawInput" rows="3" oninput="autoParseCallsignOrderHtml(this.value)"
-            placeholder="[ISOC OFFICIAL COMMISSIONING ORDER] HTML 코드나 임관 대사를 붙여넣으면 콜사인·군번·수여일·의미가 자동 채워집니다..."
+            placeholder="[ISOC OFFICIAL COMMISSIONING ORDER] HTML 파일이나 임관 대사를 넣으면 콜사인·군번·수여일·의미가 자동 채워집니다..."
             class="w-full bg-[#060a0f] border border-[#1d2c3c] rounded-lg p-2 text-[11px] text-[#d8e1ea] placeholder-[#556c82] outline-none leading-relaxed"></textarea>
         </div>
 
@@ -1566,6 +1594,93 @@
       persistState(false);
     }
 
+    /* =========================================================================
+       HTML FILE DIRECT LOADER & DRAG-AND-DROP HANDLERS
+    ========================================================================= */
+    function processLoadedHtmlText(text, targetMode, fileName = '') {
+      const cleanText = String(text || '').trim();
+      if (!cleanText) {
+        showToast('선택한 파일의 내용이 비어 있습니다.');
+        return;
+      }
+
+      if (targetMode === 'ingest') {
+        document.getElementById('ingestRawInput').value = cleanText;
+        const plainCheck = decodeHtmlEntities(cleanText.replace(/<[^>]*>/g, ' '));
+        if (/PERSONAL\s*FIELD\s*CIPHER\s*NOTE/i.test(plainCheck)) {
+          stripHtmlToCleanNote();
+        } else {
+          runAutoSummarize();
+        }
+        showToast(`HTML 파일(${fileName || '문서'})을 불러와 자동 파싱했습니다.`);
+      } else if (targetMode === 'excerpt') {
+        document.getElementById('exStudioBody').value = cleanText;
+        handleExcerptStudioBodyInput();
+        showToast(`HTML 파일(${fileName || '문서'})을 발췌 스튜디오에 열었습니다.`);
+      } else if (targetMode === 'ooc') {
+        document.getElementById('oocZettelOutput').value = cleanText;
+        const titleEl = document.getElementById('oocZettelTitle');
+        if (titleEl && !titleEl.value.trim()) {
+          const baseName = fileName.replace(/\.(html|htm|txt|md)$/i, '').replace(/[_-]+/g, ' ').trim();
+          titleEl.value = baseName || 'OOC 별지 아카이브';
+        }
+        showToast(`HTML 파일(${fileName || '문서'})을 OOC 별지 결과란에 불러왔습니다.`);
+      } else if (targetMode === 'eval') {
+        document.getElementById('evalHtmlInput').value = cleanText;
+        autoParseEvalMetaFromHtml(cleanText);
+        showToast(`!평가 HTML 파일(${fileName || '문서'})을 불러왔습니다.`);
+      } else if (targetMode === 'callsign') {
+        document.getElementById('csOrderRawInput').value = cleanText;
+        autoParseCallsignOrderHtml(cleanText);
+        showToast(`임관 명령서 HTML 파일(${fileName || '문서'})을 불러왔습니다.`);
+      }
+    }
+
+    function handleHtmlFileLoad(event, targetMode) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        processLoadedHtmlText(e.target.result, targetMode, file.name);
+      };
+      reader.readAsText(file, 'UTF-8');
+      event.target.value = '';
+    }
+
+    function bindHtmlFileDropZone(elementId, targetMode, highlightId = '') {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      const targetEl = highlightId ? (document.getElementById(highlightId) || el) : el;
+
+      ['dragenter', 'dragover'].forEach(evtName => {
+        el.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          targetEl.classList.add('drop-active');
+        });
+      });
+
+      ['dragleave', 'drop'].forEach(evtName => {
+        el.addEventListener(evtName, (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          targetEl.classList.remove('drop-active');
+        });
+      });
+
+      el.addEventListener('drop', (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files.length > 0) {
+          const file = files[0];
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            processLoadedHtmlText(ev.target.result, targetMode, file.name);
+          };
+          reader.readAsText(file, 'UTF-8');
+        }
+      });
+    }
+
     function pickRandomStickyAgent(forceChange = false) {
       if (!STICKY_NOTE_AGENTS.length) return;
       if (activeStickyAgentIdx < 0 || forceChange) {
@@ -2045,7 +2160,7 @@
     }
 
     /* =========================================================================
-       INSIDE FRONT COVER (CUSTOM ZONE + ID CARD POCKET) & BACK INSIDE COVER
+       INSIDE FRONT COVER & BACK INSIDE COVER
     ========================================================================= */
     function setCustomZoneMode(mode) {
       state.profile.customZoneMode = mode;
@@ -2296,7 +2411,7 @@
     }
 
     /* =========================================================================
-       NOTEBOOK INNER PAGES (01. DOSSIER & ROSTER, 02. JOURNAL & MEMO, 03. DIARY, 04. EXCERPT)
+       NOTEBOOK INNER PAGES
     ========================================================================= */
     function openCallsignRecordModal() {
       const rec = state.callsignRecord || {};
@@ -2588,7 +2703,7 @@
           <div>
             <div class="flex items-center justify-between border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-3">
               <span class="font-bold">[ SEITE ${String(pageNum).padStart(2, '0')} · FELDLOG${pageBadge} ]</span>
-              <button type="button" onclick="openIngestModal('journal')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 로그 자동요약</button>
+              <button type="button" onclick="openIngestModal('journal')" class="text-[10px] px-2 py-0.5 rounded bg-[#182635] text-[#88c0d0] font-bold cursor-pointer">+ 로그·HTML 열기</button>
             </div>
             <div class="space-y-3">${listHtml}</div>
           </div>
@@ -2655,7 +2770,7 @@
       const paper = getPaperSurfaceStyle();
       const pageBadge = totalSubPages > 1 ? ` (${subIndex}/${totalSubPages})` : '';
       const listHtml = excerpts.length === 0
-        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#635846]')} text-xs italic">발췌된 명대사/별지가 없습니다.<br/>상단 <b>[+ 장문 발췌 스튜디오]</b>로 채팅 로그를 통째로 발췌해 보세요.</div>`
+        ? `<div class="py-12 text-center ${paper.isDark ? 'text-[#94a3b8]' : (paper.isIvory ? 'text-[#64748b]' : 'text-[#635846]')} text-xs italic">발췌된 명대사/별지가 없습니다.<br/>상단 <b>[+ 장문 발췌 스튜디오]</b>로 채팅 로그나 HTML 파일을 열어보세요.</div>`
         : excerpts.map(e => renderEntryCardHTML(e, paper.isDark, paper.isIvory)).join('');
       return `
         <div style="${paper.style}" class="w-full h-full field-paper p-5 sm:p-6 overflow-y-auto page-scroll font-mono-tech text-[12px] flex flex-col justify-between">
@@ -2663,13 +2778,13 @@
             <div class="flex flex-wrap items-center justify-between gap-1.5 border-b border-dashed ${paper.isDark ? 'border-[#475569]' : (paper.isIvory ? 'border-[#94a3b8]' : 'border-[#6b5d3f]')} pb-2 mb-2.5">
               <span class="font-bold">[ SEITE ${String(pageNum).padStart(2, '0')} · EXCERPT${pageBadge} ]</span>
               <div class="flex items-center gap-1.5">
-                <button type="button" onclick="openExcerptStudioEmpty()" class="text-[10px] px-2.5 py-1 rounded bg-[#182635] text-[#ebcb8b] font-bold cursor-pointer">+ 장문 발췌 스튜디오</button>
-                <button type="button" onclick="openIngestModal('excerpt')" class="text-[10px] px-2 py-1 rounded bg-[#5a221b] text-[#f5ece6] font-bold cursor-pointer">+ 로그 붙여넣기</button>
+                <button type="button" onclick="openExcerptStudioEmpty()" class="text-[10px] px-2.5 py-1 rounded bg-[#182635] text-[#ebcb8b] font-bold cursor-pointer">+ 발췌 스튜디오</button>
+                <button type="button" onclick="openIngestModal('excerpt')" class="text-[10px] px-2 py-1 rounded bg-[#5a221b] text-[#f5ece6] font-bold cursor-pointer">+ HTML 파일 열기</button>
               </div>
             </div>
             ${subIndex === 1 ? `
               <div class="text-[10.5px] ${paper.isDark ? 'text-[#cbd5e1]' : (paper.isIvory ? 'text-[#475569]' : 'text-[#59503f]')} mb-3 leading-relaxed">
-                AI 채팅의 지문과 대사를 한 페이지 분량으로 보존합니다. 분량이 늘어나면 자동으로 다음 페이지가 추가됩니다.
+                AI 채팅의 지문과 대사, HTML 파일을 원문 그대로 보존합니다. 분량이 늘어나면 자동으로 다음 페이지가 추가됩니다.
               </div>
             ` : ''}
             <div class="space-y-3.5">${listHtml}</div>
@@ -3440,7 +3555,7 @@
        LOG / HTML INTELLIGENT SUMMARIZER & ENTRY CRUD
     ========================================================================= */
     function openIngestModal(defaultSection = 'journal') {
-      document.getElementById('ingestModalTitle').textContent = '로그 · HTML 자동 요약 및 기록 기입';
+      document.getElementById('ingestModalTitle').textContent = '로그 · HTML 파일 열기 및 자동 요약';
       document.getElementById('ingestEditId').value = '';
       document.getElementById('ingestTargetSection').value = defaultSection;
       document.getElementById('ingestInkColor').value = 'default';
@@ -3925,7 +4040,7 @@
     function renderExcerptStudioPreview() {
       const title = document.getElementById('exStudioTitle').value.trim() || 'ISOC // CLASSIFIED SCENE';
       const sub = document.getElementById('exStudioSub').value.trim() || `${state.profile.callsign} // ISOC ARCHIVE`;
-      const rawBody = document.getElementById('exStudioBody').value.trim() || '발췌할 대화나 지문, HTML 명령서를 왼쪽 입력란에 붙여넣어 주세요.';
+      const rawBody = document.getElementById('exStudioBody').value.trim() || '발췌할 대화나 지문, HTML 파일을 왼쪽 입력란에 열거나 붙여넣어 주세요.';
       const unwrappedBody = unwrapCodeFences(rawBody);
       const theme = document.getElementById('exStudioTheme').value;
       const font = document.getElementById('exStudioFont').value;
@@ -4362,6 +4477,12 @@
           }
         }, { passive: true });
       }
+
+      bindHtmlFileDropZone('ingestDropZone', 'ingest', 'ingestDropZone');
+      bindHtmlFileDropZone('exStudioBody', 'excerpt', 'exStudioBody');
+      bindHtmlFileDropZone('oocZettelOutput', 'ooc', 'oocZettelOutput');
+      bindHtmlFileDropZone('evalHtmlInput', 'eval', 'evalHtmlInput');
+      bindHtmlFileDropZone('csOrderRawInput', 'callsign', 'csOrderRawInput');
 
       document.addEventListener('keydown', (e) => {
         if (!isNotebookOpen) return;
