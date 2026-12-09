@@ -255,6 +255,47 @@
       border-radius: 3px;
     }
 
+    /* Rich HTML Containment: Prevents broken horizontal scroll & clipped boxes */
+    .rich-html-safe {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+    .rich-html-safe * {
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    .rich-html-safe table {
+      display: block;
+      width: 100% !important;
+      overflow-x: auto;
+      border-collapse: collapse;
+    }
+    .rich-html-safe img, .rich-html-safe svg {
+      height: auto !important;
+    }
+
+    /* Scoped Trainer Card & Custom HTML Dossier Container */
+    .scoped-html-card {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: auto;
+      border-radius: 12px;
+    }
+    .scoped-html-card .saved {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      display: grid;
+      gap: 16px;
+    }
+    .scoped-html-card .trainer {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+
     @keyframes pageFlipAnim {
       0% { opacity: 0.45; transform: scale(0.992); }
       100% { opacity: 1; transform: scale(1); }
@@ -293,6 +334,12 @@
           <i class="fa-solid fa-wand-magic-sparkles text-[#88c0d0]"></i>
           <span>로그·HTML 열기/요약</span>
         </button>
+
+        <label class="px-2.5 py-1.5 rounded-lg bg-[#241f14] hover:bg-[#362e1d] border border-[#7c6946] text-xs font-mono-tech text-[#ebcb8b] font-bold transition flex items-center gap-1.5 cursor-pointer" title="HTML 파일을 수첩 칸 제한 없이 한눈에 바로 열람">
+          <i class="fa-solid fa-eye"></i>
+          <span>HTML 한눈에 보기</span>
+          <input type="file" accept=".html,.htm,.txt,.md,text/html,text/plain" class="hidden" onchange="openQuickHtmlViewerFromFile(event)" />
+        </label>
 
         <button type="button" onclick="openDirectDiaryModal()" class="px-2.5 py-1.5 rounded-lg bg-[#1c2e1b] hover:bg-[#264025] border border-[#476e45] text-xs font-mono-tech text-[#c2e8b5] font-bold transition flex items-center gap-1.5 cursor-pointer">
           <i class="fa-solid fa-pen-nib"></i>
@@ -670,13 +717,13 @@
         <div id="notebookSpreadContainer" class="relative grid grid-cols-1 lg:grid-cols-2 rounded-xl overflow-hidden border border-[#3d546b] shadow-inner touch-pan-y">
 
           <!-- Left Page Slot -->
-          <div id="leftPageSlot" class="min-h-[70vh] lg:h-[675px] relative overflow-hidden"></div>
+          <div id="leftPageSlot" class="min-h-[72vh] lg:h-[710px] relative overflow-hidden"></div>
 
           <!-- Center Spine Shadow (Desktop) -->
           <div class="hidden lg:block spine-gutter absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-8 z-20 pointer-events-none"></div>
 
           <!-- Right Page Slot -->
-          <div id="rightPageSlot" class="hidden lg:block min-h-[70vh] lg:h-[675px] relative overflow-hidden border-t lg:border-t-0 lg:border-l border-[#3d546b]"></div>
+          <div id="rightPageSlot" class="hidden lg:block min-h-[72vh] lg:h-[710px] relative overflow-hidden border-t lg:border-t-0 lg:border-l border-[#3d546b]"></div>
         </div>
       </div>
 
@@ -1147,6 +1194,38 @@
     </div>
   </div>
 
+  <!-- =====================================================================
+       MODAL 6: FULL-SCREEN WIDE READER (깨짐 없는 한눈에 보기 뷰어)
+  ====================================================================== -->
+  <div id="wideReaderModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5">
+    <div class="w-full max-w-5xl max-h-[92vh] bg-[#0a111a] border border-[#4c79a6] rounded-2xl shadow-2xl flex flex-col overflow-hidden font-mono-tech">
+      <div class="px-4 py-3 bg-[#070c12] border-b border-[#24374a] flex items-center justify-between gap-2 shrink-0">
+        <div class="min-w-0">
+          <div id="wideReaderBadge" class="text-[10px] text-[#88c0d0] font-bold tracking-wider">FULL DOSSIER VIEWER // 한눈에 보기</div>
+          <h3 id="wideReaderTitle" class="text-xs sm:text-sm font-bold text-white truncate mt-0.5">제목</h3>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+          <button type="button" id="wideReaderSaveOocBtn" onclick="saveWideReaderAsOoc()" class="hidden px-2.5 py-1.5 rounded-lg bg-[#18314a] hover:bg-[#234566] border border-[#4c79a6] text-[11px] text-[#88c0d0] font-bold cursor-pointer">
+            + OOC 별지로 저장
+          </button>
+          <button type="button" onclick="copyWideReaderRaw()" class="px-2.5 py-1.5 rounded-lg bg-[#162638] hover:bg-[#203752] border border-[#355270] text-[11px] text-[#ebcb8b] cursor-pointer">
+            <i class="fa-regular fa-copy mr-1"></i>원문 복사
+          </button>
+          <button type="button" onclick="closeWideReaderModal()" class="px-3 py-1.5 rounded-lg bg-[#29171c] hover:bg-[#3d2129] text-xs text-white font-bold cursor-pointer">
+            ✕ 닫기
+          </button>
+        </div>
+      </div>
+
+      <div id="wideReaderPromptBox" class="hidden px-4 py-2.5 bg-[#080e16] border-b border-[#1d2e40] text-[11px] text-[#9fb2c4] shrink-0">
+        <span class="text-[#88c0d0] font-bold mr-1.5">[OOC 지시문]</span>
+        <span id="wideReaderPromptText" class="whitespace-pre-wrap"></span>
+      </div>
+
+      <div id="wideReaderBody" class="p-4 sm:p-6 overflow-y-auto page-scroll text-xs sm:text-[13.5px] text-[#e2e8f0] leading-relaxed rich-html-safe flex-1"></div>
+    </div>
+  </div>
+
   <script>
     const STORAGE_KEY = 'isoc_personal_field_notebook_v3';
 
@@ -1398,6 +1477,8 @@
     let isobStickyDismissedThisSession = false;
     let activeStickyAgentIdx = -1;
     let currentIngestPhotoData = '';
+    let currentQuickViewerRaw = '';
+    let currentQuickViewerFileName = '';
 
     function isDesktopView() {
       return window.innerWidth >= 1024;
@@ -1459,7 +1540,19 @@
         return escapeHTML(decodeHtmlEntities(unwrapped)).replace(/\n/g, '<br />');
       }
       const doc = new DOMParser().parseFromString(unwrapped, 'text/html');
-      doc.querySelectorAll('script, iframe, object, embed, link, meta, style').forEach(el => el.remove());
+
+      // Extract & scope embedded <style> rules so rich cards (e.g. TRAINER CARD) keep their exact visual design
+      const styleBlocks = [];
+      doc.querySelectorAll('style').forEach(st => {
+        let cssText = st.textContent || '';
+        // Scope global body/saved rules safely inside .scoped-html-card
+        cssText = cssText.replace(/\bbody\s*\{/gi, '.scoped-html-card {');
+        cssText = cssText.replace(/\.saved\s*\{/gi, '.scoped-html-card .saved {');
+        styleBlocks.push(`<style>${cssText}</style>`);
+        st.remove();
+      });
+
+      doc.querySelectorAll('script, iframe, object, embed, link, meta').forEach(el => el.remove());
       doc.querySelectorAll('*').forEach(el => {
         Array.from(el.attributes).forEach(attr => {
           const name = attr.name.toLowerCase();
@@ -1473,13 +1566,17 @@
           }
         }
       });
+
+      if (styleBlocks.length > 0) {
+        return `${styleBlocks.join('\n')}<div class="scoped-html-card">${doc.body.innerHTML}</div>`;
+      }
       return doc.body.innerHTML;
     }
 
     function formatRichArchiveBody(raw, darkMode = false) {
       if (!raw) return '';
       const unwrapped = unwrapCodeFences(raw);
-      if (/<(div|table|section|article|blockquote|ul|ol|h[1-6]|p)\b/i.test(unwrapped)) {
+      if (/<(div|table|section|article|blockquote|ul|ol|h[1-6]|p|main|style)\b/i.test(unwrapped)) {
         return renderSafeRichHTML(unwrapped, !darkMode);
       }
       const lines = String(unwrapped).split('\n');
@@ -1597,6 +1694,24 @@
     /* =========================================================================
        HTML FILE DIRECT LOADER & DRAG-AND-DROP HANDLERS
     ========================================================================= */
+    function detectCustomCardTitle(rawHtml, fallbackName = '') {
+      try {
+        const doc = new DOMParser().parseFromString(unwrapCodeFences(rawHtml), 'text/html');
+        const label = doc.querySelector('.tc-label');
+        const labelEnd = doc.querySelector('.tc-label-end');
+        const h2 = doc.querySelector('.trainer h2');
+        if (label && (labelEnd || h2)) {
+          const who = (labelEnd && labelEnd.textContent.trim()) || (h2 && h2.textContent.trim()) || '';
+          return `${label.textContent.trim()} // ${who}`;
+        }
+        const titleTag = doc.querySelector('title');
+        if (titleTag && titleTag.textContent.trim()) {
+          return titleTag.textContent.trim();
+        }
+      } catch (e) {}
+      return fallbackName.replace(/\.(html|htm|txt|md)$/i, '').replace(/[_-]+/g, ' ').trim();
+    }
+
     function processLoadedHtmlText(text, targetMode, fileName = '') {
       const cleanText = String(text || '').trim();
       if (!cleanText) {
@@ -1604,7 +1719,23 @@
         return;
       }
 
+      const isRichCardDoc = /<style\b/i.test(cleanText) || /class=["'][^"']*\btrainer\b/i.test(cleanText);
+
+      if (targetMode === 'quickView') {
+        openQuickHtmlViewerWithContent(cleanText, fileName);
+        return;
+      }
+
       if (targetMode === 'ingest') {
+        if (isRichCardDoc) {
+          const cardTitle = detectCustomCardTitle(cleanText, fileName) || 'OOC 카드 아카이브';
+          closeIngestModal();
+          openNewOocZettelModal();
+          document.getElementById('oocZettelTitle').value = cardTitle;
+          document.getElementById('oocZettelOutput').value = cleanText;
+          showToast(`카드형 HTML(${cardTitle})을 감지하여 OOC 별지 양식으로 전환했습니다.`);
+          return;
+        }
         document.getElementById('ingestRawInput').value = cleanText;
         const plainCheck = decodeHtmlEntities(cleanText.replace(/<[^>]*>/g, ' '));
         if (/PERSONAL\s*FIELD\s*CIPHER\s*NOTE/i.test(plainCheck)) {
@@ -1613,6 +1744,7 @@
           runAutoSummarize();
         }
         showToast(`HTML 파일(${fileName || '문서'})을 불러와 자동 파싱했습니다.`);
+        openQuickHtmlViewerWithContent(cleanText, fileName);
       } else if (targetMode === 'excerpt') {
         document.getElementById('exStudioBody').value = cleanText;
         handleExcerptStudioBodyInput();
@@ -1621,8 +1753,7 @@
         document.getElementById('oocZettelOutput').value = cleanText;
         const titleEl = document.getElementById('oocZettelTitle');
         if (titleEl && !titleEl.value.trim()) {
-          const baseName = fileName.replace(/\.(html|htm|txt|md)$/i, '').replace(/[_-]+/g, ' ').trim();
-          titleEl.value = baseName || 'OOC 별지 아카이브';
+          titleEl.value = detectCustomCardTitle(cleanText, fileName) || 'OOC 별지 아카이브';
         }
         showToast(`HTML 파일(${fileName || '문서'})을 OOC 별지 결과란에 불러왔습니다.`);
       } else if (targetMode === 'eval') {
@@ -1634,6 +1765,50 @@
         autoParseCallsignOrderHtml(cleanText);
         showToast(`임관 명령서 HTML 파일(${fileName || '문서'})을 불러왔습니다.`);
       }
+    }
+
+    function openQuickHtmlViewerFromFile(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        openQuickHtmlViewerWithContent(e.target.result, file.name);
+      };
+      reader.readAsText(file, 'UTF-8');
+      event.target.value = '';
+    }
+
+    function openQuickHtmlViewerWithContent(rawText, fileName = 'HTML DOCUMENT') {
+      currentQuickViewerRaw = unwrapCodeFences(rawText);
+      currentQuickViewerFileName = fileName || 'HTML DOCUMENT';
+      const detectedTitle = detectCustomCardTitle(currentQuickViewerRaw, currentQuickViewerFileName) || currentQuickViewerFileName;
+      openWideReaderModal({
+        badge: `HTML FILE VIEWER // ${currentQuickViewerFileName}`,
+        title: detectedTitle,
+        prompt: '',
+        htmlContent: formatRichArchiveBody(currentQuickViewerRaw, true),
+        rawText: currentQuickViewerRaw,
+        allowSaveAsOoc: true
+      });
+    }
+
+    function saveWideReaderAsOoc() {
+      if (!currentWideReaderRawText) return;
+      const title = document.getElementById('wideReaderTitle').textContent.trim() || 'OOC 별지 아카이브';
+      if (!Array.isArray(state.oocZettels)) state.oocZettels = [];
+      const newId = 'ooc_' + Date.now();
+      state.oocZettels.push({
+        id: newId,
+        title,
+        prompt: '',
+        output: currentWideReaderRawText,
+        createdAt: new Date().toISOString().slice(0, 10)
+      });
+      expandedOocIds.add(newId);
+      persistState(true);
+      closeWideReaderModal();
+      if (!isNotebookOpen) openNotebook();
+      jumpToSpread(5);
     }
 
     function handleHtmlFileLoad(event, targetMode) {
@@ -2682,9 +2857,9 @@
               <img src="${entry.photo}" alt="Attached Record Photo" class="w-full max-h-48 object-contain block mx-auto" />
             </div>
           ` : ''}
-          <div class="${bodyCls} text-[12.5px] leading-[1.75] whitespace-pre-line">${formatRichArchiveBody(entry.body, darkMode)}</div>
+          <div class="${bodyCls} text-[12.5px] leading-[1.75] rich-html-safe">${formatRichArchiveBody(entry.body, darkMode)}</div>
           ${entry.quote ? `
-            <div class="mt-2 pt-1.5 border-t border-dashed ${darkMode ? 'border-white/15 text-[#ebcb8b]' : (ivoryMode ? 'border-[#94a3b8]/70 ink-crimson' : 'border-[#7a6d54]/60 ink-crimson')} font-hand text-[12px] italic">
+            <div class="mt-2 pt-1.5 border-t border-dashed ${darkMode ? 'border-white/15 text-[#ebcb8b]' : (ivoryMode ? 'border-[#94a3b8]/70 ink-crimson' : 'border-[#7a6d54]/60 ink-crimson')} font-hand text-[12px] italic rich-html-safe">
               ${renderSafeRichHTML(entry.quote, !darkMode)}
             </div>
           ` : ''}
@@ -2798,8 +2973,69 @@
     }
 
     /* =========================================================================
-       OOC ZETTEL ARCHIVE
+       OOC ZETTEL ARCHIVE (NO BROKEN INNER SCROLL + WIDE READER VIEW)
     ========================================================================= */
+    let currentWideReaderRawText = '';
+
+    function openWideReaderModal({ badge = 'ARCHIVE VIEWER', title = '', prompt = '', htmlContent = '', rawText = '' }) {
+      currentWideReaderRawText = rawText || htmlContent || '';
+      document.getElementById('wideReaderBadge').textContent = badge;
+      document.getElementById('wideReaderTitle').textContent = title;
+
+      const promptBox = document.getElementById('wideReaderPromptBox');
+      const promptText = document.getElementById('wideReaderPromptText');
+      if (prompt && prompt.trim()) {
+        promptText.textContent = prompt.trim();
+        promptBox.classList.remove('hidden');
+      } else {
+        promptBox.classList.add('hidden');
+      }
+
+      document.getElementById('wideReaderBody').innerHTML = htmlContent;
+      document.getElementById('wideReaderModal').classList.remove('hidden');
+    }
+
+    function closeWideReaderModal() {
+      document.getElementById('wideReaderModal').classList.add('hidden');
+    }
+
+    function copyWideReaderRaw() {
+      if (!currentWideReaderRawText) return;
+      const ta = document.createElement('textarea');
+      ta.value = currentWideReaderRawText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('원문 내용이 클립보드에 복사되었습니다.');
+    }
+
+    function openWideOocViewer(e, id) {
+      if (e) e.stopPropagation();
+      const z = (state.oocZettels || []).find(item => item.id === id);
+      if (!z) return;
+      openWideReaderModal({
+        badge: 'OOC ZETTEL ARCHIVE // 전체 화면 열람',
+        title: z.title,
+        prompt: z.prompt || '',
+        htmlContent: formatRichArchiveBody(z.output, true),
+        rawText: z.output
+      });
+    }
+
+    function openWideEvalViewer(e, id) {
+      if (e) e.stopPropagation();
+      const ev = (state.evaluations || []).find(item => item.id === id);
+      if (!ev) return;
+      openWideReaderModal({
+        badge: `ISOB EVALUATION // ${ev.badge || '실전 인사평가'}`,
+        title: ev.title,
+        prompt: '',
+        htmlContent: renderSafeRichHTML(ev.html, false),
+        rawText: ev.html
+      });
+    }
+
     function renderOocArchivePageHTML() {
       const q = searchQuery.trim().toLowerCase();
       const list = (state.oocZettels || []).filter(z =>
@@ -2824,6 +3060,9 @@
                   <span class="font-bold text-xs text-white break-words">${escapeHTML(z.title)}</span>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" onclick="openWideOocViewer(event, '${z.id}')" title="넓은 화면으로 한눈에 보기" class="px-2 py-1 rounded bg-[#1d3852] hover:bg-[#294d70] text-[10px] text-[#ebcb8b] font-bold cursor-pointer">
+                    ⤢ 한눈에
+                  </button>
                   <button type="button" onclick="openEditOocZettelModal(event, '${z.id}')" title="수정" class="px-2 py-1 rounded bg-[#162536] hover:bg-[#223952] text-[10px] text-[#88c0d0] cursor-pointer">
                     <i class="fa-solid fa-pen"></i>
                   </button>
@@ -2844,18 +3083,23 @@
                           <i class="fa-regular fa-copy mr-1"></i>지시문 복사
                         </button>
                       </div>
-                      <div class="text-[11px] text-[#9fb2c4] whitespace-pre-wrap leading-relaxed max-h-28 overflow-y-auto page-scroll">${escapeHTML(z.prompt)}</div>
+                      <div class="text-[11px] text-[#9fb2c4] whitespace-pre-wrap leading-relaxed">${escapeHTML(z.prompt)}</div>
                     </div>
                   ` : ''}
 
                   <div class="bg-[#09111a] border border-[#2a4157] rounded-lg p-3 space-y-1.5">
                     <div class="flex items-center justify-between border-b border-[#1d2e40] pb-1.5 mb-2">
                       <span class="text-[10px] font-bold text-[#ebcb8b]">OUTPUT ARCHIVE // 응답 결과물</span>
-                      <button type="button" onclick="copyOocOutput('${z.id}')" class="px-2 py-0.5 rounded bg-[#2b2419] hover:bg-[#3d3324] text-[10px] text-[#ebcb8b] cursor-pointer">
-                        <i class="fa-regular fa-copy mr-1"></i>결과 복사
-                      </button>
+                      <div class="flex items-center gap-1.5">
+                        <button type="button" onclick="openWideOocViewer(event, '${z.id}')" class="px-2 py-0.5 rounded bg-[#182c40] hover:bg-[#223d59] text-[10px] text-[#88c0d0] cursor-pointer">
+                          ⤢ 크게 보기
+                        </button>
+                        <button type="button" onclick="copyOocOutput('${z.id}')" class="px-2 py-0.5 rounded bg-[#2b2419] hover:bg-[#3d3324] text-[10px] text-[#ebcb8b] cursor-pointer">
+                          <i class="fa-regular fa-copy mr-1"></i>결과 복사
+                        </button>
+                      </div>
                     </div>
-                    <div class="text-[12px] text-[#d8e1ea] leading-relaxed overflow-x-auto">
+                    <div class="text-[12px] text-[#d8e1ea] leading-relaxed rich-html-safe">
                       ${formatRichArchiveBody(z.output, true)}
                     </div>
                   </div>
@@ -2870,7 +3114,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#25394f] pb-2.5 mb-3">
             <div>
               <span class="font-bold text-[#88c0d0]">[ 05. OOC ZETTEL ARCHIVE · 별지 보관함 ]</span>
-              <p class="text-[10px] text-[#7c94ab] mt-0.5">별지 카드를 클릭하면 지시문과 HTML·마크다운 결과물이 펼쳐집니다.</p>
+              <p class="text-[10px] text-[#7c94ab] mt-0.5">카드를 누르거나 <b>[⤢ 한눈에]</b>로 전체 내용을 시원하게 열람하세요.</p>
             </div>
             <button type="button" onclick="openNewOocZettelModal()" class="px-3 py-1.5 rounded-lg bg-[#88c0d0] hover:bg-[#9fd2e0] text-[10.5px] font-extrabold text-[#071019] cursor-pointer">
               + 새 OOC 별지 추가
@@ -3031,6 +3275,9 @@
                   <div class="font-bold text-xs text-white leading-snug break-words">${escapeHTML(ev.title)}</div>
                 </div>
                 <div class="flex items-center gap-1.5 shrink-0 pt-0.5">
+                  <button type="button" onclick="openWideEvalViewer(event, '${ev.id}')" title="넓은 화면으로 한눈에 보기" class="px-2 py-1 rounded bg-[#2b1218] hover:bg-[#3d1922] text-[10px] text-[#fca5a5] font-bold cursor-pointer">
+                    ⤢ 한눈에
+                  </button>
                   <button type="button" onclick="openEditEvalModal(event, '${ev.id}')" title="수정" class="px-2 py-1 rounded bg-[#162536] hover:bg-[#223952] text-[10px] text-[#88c0d0] cursor-pointer">
                     <i class="fa-solid fa-pen"></i>
                   </button>
@@ -3042,7 +3289,7 @@
               </div>
 
               ${isOpen ? `
-                <div class="p-3 border-t border-[#1e2d3d] bg-[#070b11] overflow-x-auto">
+                <div class="p-3 border-t border-[#1e2d3d] bg-[#070b11] rich-html-safe">
                   ${renderSafeRichHTML(ev.html, false)}
                 </div>
               ` : ''}
@@ -4483,20 +4730,16 @@
       bindHtmlFileDropZone('oocZettelOutput', 'ooc', 'oocZettelOutput');
       bindHtmlFileDropZone('evalHtmlInput', 'eval', 'evalHtmlInput');
       bindHtmlFileDropZone('csOrderRawInput', 'callsign', 'csOrderRawInput');
+      bindHtmlFileDropZone('closedCoverView', 'quickView', 'closedFrontCoverBox');
 
       document.addEventListener('keydown', (e) => {
         if (!isNotebookOpen) return;
-        const modalsOpen = ['ingestModal', 'excerptStudioModal', 'oocZettelModal', 'evalModal', 'callsignRecordModal', 'detachedCardModal', 'confirmModal']
+        const modalsOpen = ['ingestModal', 'excerptStudioModal', 'oocZettelModal', 'evalModal', 'callsignRecordModal', 'detachedCardModal', 'confirmModal', 'wideReaderModal']
           .some(id => !document.getElementById(id).classList.contains('hidden'));
         if (modalsOpen) return;
-        if (document.activeElement && ['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
-
+        if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
         if (e.key === 'ArrowLeft') prevSpread();
         if (e.key === 'ArrowRight') nextSpread();
-      });
-
-      window.addEventListener('resize', () => {
-        if (isNotebookOpen) renderNotebook(false);
       });
     }
 
