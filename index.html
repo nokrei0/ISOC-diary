@@ -752,7 +752,7 @@
 
   <!-- Footer -->
   <footer class="w-full border-t border-[#1c2b3a] bg-[#080d14] py-2 px-4 text-center font-mono-tech text-[10.5px] text-[#667d94]">
-    <span>GITHUB PAGES READY · LOCAL STORAGE AUTO-SYNC · </span>
+    <span>GITHUB PAGES READY · INDEXED-DB LARGE STORAGE · </span>
     <span id="lastSavedLabel">동기화 완료</span>
     <span class="mx-2">|</span>
     <button type="button" onclick="resetNotebookToDefaults()" class="underline hover:text-[#e06c75] cursor-pointer">초기 샘플 데이터로 복원</button>
@@ -1230,45 +1230,219 @@
 
   <script>
     const STORAGE_KEY = 'isoc_personal_field_notebook_v3';
+    const IDB_NAME = 'ISOC_FIELD_NOTEBOOK_DB';
+    const IDB_STORE = 'notebook_state';
+    const IDB_RECORD_KEY = 'primary_state';
+
+    function openNotebookDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB not supported'));
+          return;
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function (e) {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = function (e) {
+          resolve(e.target.result);
+        };
+        req.onerror = function (e) {
+          reject(e.target.error || new Error('IndexedDB open error'));
+        };
+      });
+    }
+
+    async function idbGetState() {
+      const db = await openNotebookDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readonly');
+        const store = tx.objectStore(IDB_STORE);
+        const req = store.get(IDB_RECORD_KEY);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbSetState(data) {
+      const db = await openNotebookDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        const store = tx.objectStore(IDB_STORE);
+        const req = store.put(data, IDB_RECORD_KEY);
+        req.onsuccess = () => resolve(true);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    function optimizeImageDataUrl(dataUrl, maxDim = 1400, quality = 0.86) {
+      return new Promise((resolve) => {
+        if (!dataUrl || !dataUrl.startsWith('data:image/')) {
+          resolve(dataUrl);
+          return;
+        }
+        // Keep PNGs that may hold embedded ISOC tEXt metadata intact if reasonably sized
+        if (dataUrl.startsWith('data:image/png') && dataUrl.length < 1800000) {
+          resolve(dataUrl);
+          return;
+        }
+        const img = new Image();
+        img.onload = function () {
+          let w = img.width;
+          let h = img.height;
+          if (w <= maxDim && h <= maxDim && dataUrl.length < 900000) {
+            resolve(dataUrl);
+            return;
+          }
+          if (w > h && w > maxDim) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else if (h >= w && h > maxDim) {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL('image/webp', quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
 
     const PALETTE_COLORS = {
-      ice: { primary: '#88c0d0', core: '#ebcb8b', bg: '#09111a' },
-      olive: { primary: '#8fa876', core: '#e0b86b', bg: '#0c120c' },
-      crimson: { primary: '#e06c75', core: '#f2c97d', bg: '#12080b' },
-      titanium: { primary: '#b8c2cc', core: '#ffffff', bg: '#0e1114' },
-      gold: { primary: '#d9b873', core: '#88c0d0', bg: '#120f0a' }
+      ice: { primary: '#88c0d0', core: '#ebcb8b', bg: '#0c1824' },
+      olive: { primary: '#8fa876', core: '#d9b873', bg: '#131c11' },
+      crimson: { primary: '#e06c75', core: '#ebcb8b', bg: '#211014' },
+      titanium: { primary: '#cbd5e1', core: '#f8fafc', bg: '#161b22' },
+      gold: { primary: '#d9b873', core: '#ffffff', bg: '#1f1910' }
     };
 
     const BAND_STYLES = {
       black: 'linear-gradient(90deg, #070a0e 0%, #1f2936 40%, #0d1219 75%, #06080b 100%)',
-      ice: 'linear-gradient(90deg, #4f8596 0%, #99d1e0 45%, #6aa4b5 80%, #437382 100%)',
-      olive: 'linear-gradient(90deg, #3e4f30 0%, #7a9463 45%, #556b42 80%, #36452a 100%)',
-      crimson: 'linear-gradient(90deg, #6e272e 0%, #c4545e 45%, #8f353d 80%, #5e2026 100%)',
-      gold: 'linear-gradient(90deg, #876d38 0%, #e3c481 45%, #b39350 80%, #755e2f 100%)',
-      white: 'linear-gradient(90deg, #cbd5e1 0%, #ffffff 45%, #e2e8f0 80%, #94a3b8 100%)'
+      ice: 'linear-gradient(90deg, #4b7987 0%, #9ad1e0 42%, #6396a6 75%, #3d6470 100%)',
+      olive: 'linear-gradient(90deg, #3a472e 0%, #768c60 42%, #4e5e3e 75%, #2d3823 100%)',
+      crimson: 'linear-gradient(90deg, #63232a 0%, #c4525e 42%, #853039 75%, #4d191f 100%)',
+      gold: 'linear-gradient(90deg, #755e2c 0%, #e3c278 42%, #9e8140 75%, #59461e 100%)',
+      white: 'linear-gradient(90deg, #cbd5e1 0%, #ffffff 45%, #e2e8f0 75%, #94a3b8 100%)'
     };
 
     const PAPER_THEMES = {
       cream: {
+        name: '미색지 (야전 방수지)',
         isDark: false,
         isIvory: false,
-        style: 'background-color:#d9cfb4;background-image:linear-gradient(rgba(107,93,63,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(107,93,63,0.09) 1px,transparent 1px),radial-gradient(circle at 85% 15%,rgba(133,106,66,0.14) 0%,transparent 45%);background-size:22px 22px,22px 22px,100% 100%;color:#1f1b15;box-shadow:inset 0 0 32px rgba(74,59,36,0.36);'
+        style: 'background-color:#d9cfb4;background-image:linear-gradient(rgba(107,93,63,0.09) 1px,transparent 1px),linear-gradient(90deg,rgba(107,93,63,0.09) 1px,transparent 1px),radial-gradient(circle at 85% 15%,rgba(133,106,66,0.14) 0%,transparent 45%),radial-gradient(circle at 12% 88%,rgba(122,96,58,0.18) 0%,transparent 40%);background-size:22px 22px,22px 22px,100% 100%,100% 100%;color:#1f1b15;box-shadow:inset 0 0 32px rgba(74,59,36,0.36);'
       },
       ivory: {
+        name: '백지 (아크틱 기밀지)',
         isDark: false,
         isIvory: true,
-        style: 'background-color:#f3f5f8;background-image:linear-gradient(rgba(100,116,139,0.10) 1px,transparent 1px),linear-gradient(90deg,rgba(100,116,139,0.10) 1px,transparent 1px);background-size:22px 22px,22px 22px;color:#111827;box-shadow:inset 0 0 24px rgba(15,23,42,0.09);'
+        style: 'background-color:#f3f5f8;background-image:linear-gradient(rgba(100,116,139,0.10) 1px,transparent 1px),linear-gradient(90deg,rgba(100,116,139,0.10) 1px,transparent 1px);background-size:22px 22px,22px 22px;color:#0f172a;box-shadow:inset 0 0 24px rgba(148,163,184,0.32);'
       },
       slate: {
+        name: '전술지 (차콜 다크)',
         isDark: true,
         isIvory: false,
-        style: 'background-color:#1c2530;background-image:linear-gradient(rgba(136,192,208,0.06) 1px,transparent 1px),linear-gradient(90deg,rgba(136,192,208,0.06) 1px,transparent 1px);background-size:22px 22px,22px 22px;color:#e2e8f0;box-shadow:inset 0 0 32px rgba(0,0,0,0.65);'
+        style: 'background-color:#1c2530;background-image:linear-gradient(rgba(136,192,208,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(136,192,208,0.07) 1px,transparent 1px);background-size:22px 22px,22px 22px;color:#e2e8f0;box-shadow:inset 0 0 28px rgba(0,0,0,0.65);'
       }
     };
 
     function getPaperSurfaceStyle() {
       const key = (state && state.profile && state.profile.paperTheme) || 'cream';
       return PAPER_THEMES[key] || PAPER_THEMES.cream;
+    }
+
+    async function persistState(showNotice = true) {
+      state.lastUpdated = new Date().toISOString();
+      try {
+        await idbSetState(state);
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (lsErr) {}
+        updateLastSavedLabel();
+        if (showNotice) showToast('대용량 저장소(IndexedDB)에 자동 저장되었습니다.');
+      } catch (e) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          updateLastSavedLabel();
+          if (showNotice) showToast('개인 작전수첩 데이터가 자동 저장되었습니다.');
+        } catch (fallbackErr) {
+          showToast('저장소 오류가 발생했습니다. 상단 [백업]으로 JSON을 저장해 주세요.');
+        }
+      }
+    }
+
+    function updateLastSavedLabel() {
+      const el = document.getElementById('lastSavedLabel');
+      if (!el || !state) return;
+      const dt = new Date(state.lastUpdated);
+      const sizeBytes = new Blob([JSON.stringify(state)]).size;
+      const sizeLabel = sizeBytes > 1024 * 1024
+        ? `${(sizeBytes / (1024 * 1024)).toFixed(1)}MB`
+        : `${Math.max(1, Math.round(sizeBytes / 1024))}KB`;
+      el.textContent = `마지막 저장: ${dt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })} (${sizeLabel})`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function normalizeLoadedState(parsed) {
+      if (!parsed.profile.paperTheme) parsed.profile.paperTheme = 'cream';
+      if (!parsed.callsignRecord) {
+        parsed.callsignRecord = { callsign: '', commissionedDate: '', serialAndDept: '', grantor: '', meaning: '' };
+      }
+      if (!Array.isArray(parsed.oocZettels)) parsed.oocZettels = [];
+      if (!Array.isArray(parsed.evaluations)) parsed.evaluations = JSON.parse(JSON.stringify(DEFAULT_STATE.evaluations));
+      if (!parsed.evalTracker) {
+        parsed.evalTracker = {
+          lastEvalTimestamp: new Date(Date.now() - 36 * 3600 * 1000).toISOString(),
+          entriesCountAtLastEval: 0
+        };
+      }
+      return parsed;
+    }
+
+    async function loadState() {
+      try {
+        const idbData = await idbGetState();
+        if (idbData && idbData.profile && Array.isArray(idbData.entries)) {
+          state = normalizeLoadedState(idbData);
+          updateLastSavedLabel();
+          return;
+        }
+      } catch (e) {
+        console.warn('IndexedDB read fallback to localStorage', e);
+      }
+
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.profile && Array.isArray(parsed.entries)) {
+            state = normalizeLoadedState(parsed);
+            await persistState(false);
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('Load failed, using defaults', e);
+      }
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      state.initialized = false;
+      await persistState(false);
     }
 
     const BUREAU_INFO = {
@@ -1742,64 +1916,6 @@
           <polygon points="120,113 127,120 120,127 113,120" fill="${p.core}"/>
         </svg>
       `;
-    }
-
-    function persistState(showNotice = true) {
-      state.lastUpdated = new Date().toISOString();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        updateLastSavedLabel();
-        if (showNotice) showToast('개인 작전수첩 데이터가 자동 저장되었습니다.');
-      } catch (e) {
-        showToast('로컬 저장소 용량 한도로 저장에 실패했습니다.');
-      }
-    }
-
-    function updateLastSavedLabel() {
-      const el = document.getElementById('lastSavedLabel');
-      if (!el || !state) return;
-      const dt = new Date(state.lastUpdated);
-      el.textContent = `마지막 저장: ${dt.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit' })}`;
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toastBanner');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && parsed.profile && Array.isArray(parsed.entries)) {
-            if (!parsed.profile.paperTheme) parsed.profile.paperTheme = 'cream';
-            if (!parsed.callsignRecord) {
-              parsed.callsignRecord = { callsign: '', commissionedDate: '', serialAndDept: '', grantor: '', meaning: '' };
-            }
-            if (!Array.isArray(parsed.oocZettels)) parsed.oocZettels = [];
-            if (!Array.isArray(parsed.evaluations)) parsed.evaluations = JSON.parse(JSON.stringify(DEFAULT_STATE.evaluations));
-            if (!parsed.evalTracker) {
-              parsed.evalTracker = {
-                lastEvalTimestamp: new Date(Date.now() - 36 * 3600 * 1000).toISOString(),
-                entriesCountAtLastEval: 0
-              };
-            }
-            state = parsed;
-            updateLastSavedLabel();
-            return;
-          }
-        }
-      } catch (e) {
-        console.warn('Load failed, using defaults', e);
-      }
-      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      state.initialized = false;
-      persistState(false);
     }
 
     /* =========================================================================
@@ -2450,12 +2566,13 @@
       if (!file) return;
       const reader = new FileReader();
       reader.onload = async function (e) {
-        const dataUrl = e.target.result;
+        const rawDataUrl = e.target.result;
+        const dataUrl = await optimizeImageDataUrl(rawDataUrl, 1400, 0.9);
         if (side === 'front') state.profile.idCardFront = dataUrl;
         else state.profile.idCardBack = dataUrl;
 
-        await extractIdCardMetadata(dataUrl, side, file.name, isFromWizard);
-        persistState(true);
+        await extractIdCardMetadata(rawDataUrl, side, file.name, isFromWizard);
+        await persistState(true);
         if (!isFromWizard && isNotebookOpen) renderNotebook(false);
       };
       reader.readAsDataURL(file);
@@ -2485,10 +2602,10 @@
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
-        state.profile.customZonePhoto = e.target.result;
+      reader.onload = async function (e) {
+        state.profile.customZonePhoto = await optimizeImageDataUrl(e.target.result, 1200, 0.86);
         state.profile.customZoneMode = 'photo';
-        persistState(true);
+        await persistState(true);
         renderNotebook(false);
       };
       reader.readAsDataURL(file);
@@ -3983,8 +4100,8 @@
       const file = event.target.files && event.target.files[0];
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = function (e) {
-        currentIngestPhotoData = e.target.result;
+      reader.onload = async function (e) {
+        currentIngestPhotoData = await optimizeImageDataUrl(e.target.result, 1280, 0.85);
         document.getElementById('ingestPhotoLabel').textContent = file.name.slice(0, 12);
         document.getElementById('ingestClearPhotoBtn').classList.remove('hidden');
       };
@@ -4531,8 +4648,8 @@
     }
 
     // Boot
-    window.onload = function () {
-      loadState();
+    window.onload = async function () {
+      await loadState();
       applyCoverThemeToUI();
       setupInteractions();
       if (!state.initialized) {
