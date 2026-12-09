@@ -284,6 +284,23 @@
       overflow-x: auto;
       border-radius: 12px;
     }
+    .scoped-html-card img {
+      height: revert !important;
+      max-width: none !important;
+    }
+    .scoped-html-card .photo img {
+      width: 100% !important;
+      height: 100% !important;
+      object-fit: cover !important;
+      object-position: center top !important;
+    }
+    .scoped-html-card .pkm-sprite {
+      width: auto !important;
+      height: auto !important;
+      max-width: 72px !important;
+      max-height: 72px !important;
+      object-fit: contain !important;
+    }
     .scoped-html-card .saved {
       width: 100% !important;
       max-width: 100% !important;
@@ -793,7 +810,7 @@
               </button>
             </div>
           </div>
-          <textarea id="ingestRawInput" rows="4" placeholder="여기에 .html / .txt 파일을 끌어다 놓거나(드래그&드롭), 위 [HTML 파일 불러오기] 버튼으로 여세요. 직접 텍스트나 코드를 붙여넣어도 됩니다..."
+          <textarea id="ingestRawInput" rows="4" oninput="handleIngestRawInputChange(this.value)" placeholder="여기에 .html / .txt 파일을 끌어다 놓거나(드래그&드롭), 위 [HTML 파일 불러오기] 버튼으로 여세요. 직접 텍스트나 코드를 붙여넣어도 됩니다..."
             class="w-full bg-[#060a0f] border border-[#1d2c3c] rounded-lg p-2.5 text-xs text-[#d8e1ea] placeholder-[#556c82] outline-none leading-relaxed"></textarea>
         </div>
 
@@ -1567,10 +1584,13 @@
         }
       });
 
-      if (styleBlocks.length > 0) {
-        return `${styleBlocks.join('\n')}<div class="scoped-html-card">${doc.body.innerHTML}</div>`;
+      const bodyHtml = doc.body ? doc.body.innerHTML.trim() : '';
+      const finalInner = bodyHtml || unwrapped;
+
+      if (styleBlocks.length > 0 || /class=["'][^"']*\b(trainer|saved|tc-box)\b/i.test(finalInner)) {
+        return `${styleBlocks.join('\n')}<div class="scoped-html-card">${finalInner}</div>`;
       }
-      return doc.body.innerHTML;
+      return finalInner;
     }
 
     function formatRichArchiveBody(raw, darkMode = false) {
@@ -1700,16 +1720,33 @@
         const label = doc.querySelector('.tc-label');
         const labelEnd = doc.querySelector('.tc-label-end');
         const h2 = doc.querySelector('.trainer h2');
-        if (label && (labelEnd || h2)) {
-          const who = (labelEnd && labelEnd.textContent.trim()) || (h2 && h2.textContent.trim()) || '';
-          return `${label.textContent.trim()} // ${who}`;
+        if (label && h2) {
+          return `${label.textContent.trim()} // ${h2.textContent.trim()}`;
+        }
+        if (labelEnd && h2) {
+          return `${labelEnd.textContent.trim()} // ${h2.textContent.trim()}`;
+        }
+        if (h2 && h2.textContent.trim()) {
+          return h2.textContent.trim();
         }
         const titleTag = doc.querySelector('title');
         if (titleTag && titleTag.textContent.trim()) {
           return titleTag.textContent.trim();
         }
       } catch (e) {}
-      return fallbackName.replace(/\.(html|htm|txt|md)$/i, '').replace(/[_-]+/g, ' ').trim();
+      return fallbackName.replace(/\.[^.]+$/, '') || 'CUSTOM HTML ARCHIVE';
+    }
+
+    function isRichCardDocument(rawText) {
+      const clean = unwrapCodeFences(rawText);
+      return /<style\b/i.test(clean) || /<!DOCTYPE\s+html/i.test(clean) || /class=["'][^"']*\b(trainer|saved|tc-box)\b/i.test(clean);
+    }
+
+    function handleIngestRawInputChange(val) {
+      if (!val || !val.trim()) return;
+      if (isRichCardDocument(val)) {
+        processLoadedHtmlText(val, 'ingest', 'Pasted Card HTML');
+      }
     }
 
     function processLoadedHtmlText(text, targetMode, fileName = '') {
@@ -1719,7 +1756,7 @@
         return;
       }
 
-      const isRichCardDoc = /<style\b/i.test(cleanText) || /class=["'][^"']*\btrainer\b/i.test(cleanText);
+      const isRichCardDoc = isRichCardDocument(cleanText);
 
       if (targetMode === 'quickView') {
         openQuickHtmlViewerWithContent(cleanText, fileName);
@@ -2977,10 +3014,15 @@
     ========================================================================= */
     let currentWideReaderRawText = '';
 
-    function openWideReaderModal({ badge = 'ARCHIVE VIEWER', title = '', prompt = '', htmlContent = '', rawText = '' }) {
+    function openWideReaderModal({ badge = 'ARCHIVE VIEWER', title = '', prompt = '', htmlContent = '', rawText = '', allowSaveAsOoc = false }) {
       currentWideReaderRawText = rawText || htmlContent || '';
       document.getElementById('wideReaderBadge').textContent = badge;
       document.getElementById('wideReaderTitle').textContent = title;
+
+      const saveOocBtn = document.getElementById('wideReaderSaveOocBtn');
+      if (saveOocBtn) {
+        saveOocBtn.classList.toggle('hidden', !allowSaveAsOoc);
+      }
 
       const promptBox = document.getElementById('wideReaderPromptBox');
       const promptText = document.getElementById('wideReaderPromptText');
@@ -3870,6 +3912,10 @@
         if (navigator.clipboard && navigator.clipboard.readText) {
           const text = await navigator.clipboard.readText();
           if (text) {
+            if (isRichCardDocument(text)) {
+              processLoadedHtmlText(text, 'ingest', 'Clipboard Card HTML');
+              return;
+            }
             document.getElementById('ingestRawInput').value = text;
             runAutoSummarize();
             return;
@@ -3877,356 +3923,6 @@
         }
       } catch (e) {}
       document.getElementById('ingestRawInput').focus();
-      showToast('입력란에 Ctrl+V 로 붙여넣은 뒤 [핵심 사건·대사 요약]을 눌러주세요.');
-    }
-
-    function extractTimestampFromText(plain) {
-      const tsMatch = plain.match(/CURRENT\s*TIMESTAMP\s*[:：]\s*(20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?:\s*\/\/\s*\d{1,2}:\d{2}|\s+\d{1,2}:\d{2})?)/i)
-        || plain.match(/평가\s*일시\s*[:：]\s*(20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?:\s+\d{1,2}:\d{2})?)/i)
-        || plain.match(/DIRECTIVE\s*#(\d{2})-(\d{2})(\d{2})/i)
-        || plain.match(/(20\d{2}[-./]\d{1,2}[-./]\d{1,2}(?:\s*\/\/\s*\d{1,2}:\d{2}|\s+\d{1,2}:\d{2})?)/);
-      if (!tsMatch) return '';
-      if (tsMatch[3] && !tsMatch[1].startsWith('20')) {
-        return `20${tsMatch[1]}.${tsMatch[2]}.${tsMatch[3]}`;
-      }
-      return tsMatch[1].trim();
-    }
-
-    function parsePersonalCipherNote(rawHtml) {
-      const unwrapped = unwrapCodeFences(rawHtml);
-      const doc = new DOMParser().parseFromString(unwrapped, 'text/html');
-      const fullPlain = decodeHtmlEntities(doc.body.textContent || unwrapped).replace(/\s+/g, ' ').trim();
-
-      let headerTitle = '';
-      let datePart = '';
-      let statusLine = '';
-      let quoteLine = '';
-      const bodyLines = [];
-
-      const topRow = doc.body.querySelector('div > div:first-child');
-      if (topRow) {
-        const spans = topRow.querySelectorAll('span');
-        if (spans.length >= 2) {
-          headerTitle = spans[0].textContent.trim();
-          datePart = spans[1].textContent.trim();
-        }
-      }
-
-      const statusMatch = fullPlain.match(/(\[SERIAL\][\s\S]*?)(?=\s*I\.\s)/i);
-      if (statusMatch) {
-        statusLine = statusMatch[1].replace(/\s+/g, ' ').trim();
-      }
-
-      doc.body.querySelectorAll('div, li').forEach(el => {
-        if (el.querySelector('div, ul, li')) return;
-        const clone = el.cloneNode(true);
-        clone.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
-        const txt = decodeHtmlEntities(clone.textContent || '').trim();
-        if (!txt) return;
-        if (headerTitle && txt.includes(headerTitle)) return;
-        if (datePart && txt === datePart) return;
-        if (txt.startsWith('[SERIAL]')) return;
-
-        if (el.tagName.toLowerCase() === 'li') {
-          bodyLines.push(`• ${txt.replace(/\s+/g, ' ')}`);
-        } else if (/^["“].*["”]/.test(txt)) {
-          quoteLine = txt.replace(/\n+/g, ' ').trim();
-        } else {
-          const cleanedBlock = txt
-            .split('\n')
-            .map(l => l.trim())
-            .filter(Boolean)
-            .join('\n');
-          if (/^(I+|II|III)\.\s/.test(cleanedBlock)) {
-            bodyLines.push(`\n[${cleanedBlock}]`);
-          } else {
-            bodyLines.push(cleanedBlock);
-          }
-        }
-      });
-
-      const finalHeader = datePart
-        ? `${datePart.split('|')[0].trim()} // ${headerTitle || 'PERSONAL FIELD CIPHER NOTE'}`
-        : (headerTitle || `${new Date().toISOString().slice(0, 10)} // PERSONAL FIELD CIPHER NOTE`);
-
-      const assembledBody = [
-        statusLine ? `• ${statusLine}` : '',
-        ...bodyLines
-      ].filter(Boolean).join('\n').replace(/\n{3,}/g, '\n\n').trim();
-
-      return { header: finalHeader, body: assembledBody, quote: quoteLine };
-    }
-
-    function stripHtmlToCleanNote() {
-      const rawInput = document.getElementById('ingestRawInput').value.trim();
-      if (!rawInput) {
-        showToast('먼저 HTML 코드나 로그를 붙여넣어 주세요.');
-        return;
-      }
-
-      const unwrapped = unwrapCodeFences(rawInput);
-      const doc = new DOMParser().parseFromString(unwrapped, 'text/html');
-      const plain = decodeHtmlEntities(doc.body.textContent || unwrapped).replace(/\s+/g, ' ').trim();
-
-      if (/PERSONAL\s*FIELD\s*CIPHER\s*NOTE/i.test(plain)) {
-        const parsed = parsePersonalCipherNote(unwrapped);
-        if (!document.getElementById('ingestHeaderOut').value.trim()) {
-          document.getElementById('ingestHeaderOut').value = parsed.header;
-        }
-        document.getElementById('ingestSummaryOut').value = parsed.body;
-        if (parsed.quote) document.getElementById('ingestQuoteOut').value = parsed.quote;
-        showToast('!노트 HTML 박스를 벗겨내고 수첩 전용 텍스트로 변환했습니다.');
-        return;
-      }
-
-      doc.body.querySelectorAll('br').forEach(br => br.replaceWith('\n'));
-      doc.body.querySelectorAll('p, div, li, tr, h1, h2, h3, h4').forEach(el => {
-        if (!el.querySelector('p, div, li, tr')) {
-          el.appendChild(document.createTextNode('\n'));
-        }
-      });
-
-      const lines = decodeHtmlEntities(doc.body.textContent || unwrapped)
-        .split('\n')
-        .map(l => l.replace(/[ \t]+/g, ' ').trim())
-        .filter(Boolean);
-
-      const detectedTs = extractTimestampFromText(plain) || new Date().toISOString().slice(0, 10);
-      if (!document.getElementById('ingestHeaderOut').value.trim()) {
-        const firstHead = (lines[0] || 'FIELD LOG').slice(0, 42);
-        document.getElementById('ingestHeaderOut').value = `${detectedTs} // ${firstHead}`;
-      }
-      document.getElementById('ingestSummaryOut').value = lines.join('\n');
-      showToast('HTML 태그를 모두 제거하고 순수 텍스트만 추출했습니다.');
-    }
-
-    function runAutoSummarize() {
-      const rawInput = document.getElementById('ingestRawInput').value.trim();
-      const targetSec = document.getElementById('ingestTargetSection').value;
-      if (!rawInput) {
-        showToast('먼저 로그나 HTML 코드를 붙여넣어 주세요.');
-        return;
-      }
-
-      const unwrapped = unwrapCodeFences(rawInput);
-      const doc = new DOMParser().parseFromString(unwrapped, 'text/html');
-      const plain = decodeHtmlEntities(doc.body.textContent || unwrapped)
-        .replace(/\r\n/g, '\n')
-        .replace(/[ \t]+/g, ' ')
-        .trim();
-
-      if (/PERSONAL\s*FIELD\s*CIPHER\s*NOTE/i.test(plain) && targetSec !== 'excerpt') {
-        const parsed = parsePersonalCipherNote(unwrapped);
-        if (!document.getElementById('ingestHeaderOut').value.trim()) {
-          document.getElementById('ingestHeaderOut').value = parsed.header;
-        }
-        document.getElementById('ingestSummaryOut').value = parsed.body;
-        if (parsed.quote) document.getElementById('ingestQuoteOut').value = parsed.quote;
-        showToast('!노트(암호 수첩) 항목을 HTML 없이 깔끔하게 정리했습니다.');
-        return;
-      }
-
-      const detectedTs = extractTimestampFromText(plain) || new Date().toISOString().slice(0, 10);
-
-      const quoteMatches = plain.match(/["“]([^"”\n]{4,180})["”]/g) || [];
-      const bracketQuotes = plain.match(/「([^」\n]{4,180})」/g) || [];
-      const allQuotes = [...quoteMatches, ...bracketQuotes].slice(0, 3);
-
-      if (targetSec === 'excerpt') {
-        if (!document.getElementById('ingestHeaderOut').value.trim()) {
-          const callMatch = plain.match(/ASSIGNED\s*CALLSIGN\s*[:：]\s*([A-Z0-9가-힣\s()/-]+?)(?=\s*(?:—|DIRECT|ISSUED|$))/i);
-          const titleHint = callMatch ? `콜사인 ${callMatch[1].trim()} 임관 및 장면 발췌` : '장면 원문 발췌';
-          document.getElementById('ingestHeaderOut').value = `${detectedTs} // ${titleHint}`;
-        }
-        document.getElementById('ingestSummaryOut').value = unwrapped;
-        document.getElementById('ingestQuoteOut').value = allQuotes.join('\n');
-        showToast('발췌 탭용으로 장문 원문과 HTML 서식을 손실 없이 보존했습니다.');
-        return;
-      }
-
-      if (/COMMISSIONING\s*ORDER|ASSIGNED\s*CALLSIGN/i.test(plain)) {
-        const serialM = plain.match(/SERIAL\s*ID\s*[:：]\s*([^\n]+?)(?=\s*(?:RANK|$))/i);
-        const rankM = plain.match(/RANK\s*(?:&|&amp;)?\s*ROLE\s*[:：]\s*([^\n]+?)(?=\s*(?:ASSIGNED|$))/i);
-        const callM = plain.match(/ASSIGNED\s*CALLSIGN\s*[:：]\s*([^\n]+?)(?=\s*(?:DIRECT|ISSUED|$))/i);
-        const supM = plain.match(/DIRECT\s*SUPERVISOR\s*[:：]\s*([^\n|]+)/i);
-        const gearM = plain.match(/ISSUED\s*GEAR\s*[:：]\s*([^\n]+)/i);
-
-        const lines = [];
-        if (callM) lines.push(`• 부여 콜사인: ${callM[1].trim()}`);
-        if (serialM) lines.push(`• 정식 군번: ${serialM[1].trim()}`);
-        if (rankM) lines.push(`• 임관 계급/보직: ${rankM[1].trim()}`);
-        if (supM) lines.push(`• 직속 상관: ${supM[1].trim()}`);
-        if (gearM) lines.push(`• 지급 장비: ${gearM[1].trim()}`);
-
-        if (!document.getElementById('ingestHeaderOut').value.trim()) {
-          const shortCall = callM ? callM[1].split(/[—–-]/)[0].trim() : '정식 임관';
-          document.getElementById('ingestHeaderOut').value = `${detectedTs} // 정식 임관 및 콜사인 [${shortCall}] 부여`;
-        }
-        document.getElementById('ingestSummaryOut').value = lines.join('\n') || plain;
-        document.getElementById('ingestQuoteOut').value = allQuotes.join('\n');
-        showToast('임관 명령서 핵심 항목을 깔끔하게 추출했습니다.');
-        return;
-      }
-
-      const hasPhases = /■\s*Phase\s*\d/i.test(plain) || /현재\s*위치\s*[:：]/.test(plain);
-      if (hasPhases) {
-        const locM = plain.match(/현재\s*위치\s*[:：]\s*([^\n]+?)(?=\s*(?:신분\s*상태|당면\s*일정|\[01|$))/);
-        const statM = plain.match(/신분\s*상태\s*[:：]\s*([^\n]+?)(?=\s*(?:당면\s*일정|\[01|$))/);
-        const schedM = plain.match(/당면\s*일정\s*[:：]\s*([^\n]+?)(?=\s*(?:\[01|■|$))/);
-
-        const summaryLines = [];
-        if (locM) summaryLines.push(`• 현재 위치: ${locM[1].trim()}`);
-        if (statM) summaryLines.push(`• 신분 상태: ${statM[1].trim()}`);
-        if (schedM) summaryLines.push(`• 당면 일정: ${schedM[1].trim()}`);
-
-        const phaseRegex = /■\s*(Phase\s*\d+[^■\n]*)/gi;
-        let m;
-        const phaseHeaders = [];
-        while ((m = phaseRegex.exec(plain)) !== null) {
-          phaseHeaders.push({ title: m[1].trim(), idx: m.index + m[0].length });
-        }
-        for (let i = 0; i < phaseHeaders.length; i++) {
-          const start = phaseHeaders[i].idx;
-          const end = (i + 1 < phaseHeaders.length) ? phaseHeaders[i + 1].idx - phaseHeaders[i + 1].title.length - 3 : plain.indexOf('[02.');
-          const sliceEnd = end > start ? end : plain.length;
-          const chunk = plain.slice(start, sliceEnd).trim();
-          const firstSentence = (chunk.split(/(?<=[.다])\s+/)[0] || chunk).slice(0, 110);
-          summaryLines.push(`• [${phaseHeaders[i].title}] ${firstSentence}`);
-        }
-
-        if (!document.getElementById('ingestHeaderOut').value.trim()) {
-          const locShort = locM ? locM[1].split('—')[0].trim().slice(0, 26) : '작전 경과 요약';
-          document.getElementById('ingestHeaderOut').value = `${detectedTs} // ${locShort}`;
-        }
-        document.getElementById('ingestSummaryOut').value = summaryLines.join('\n');
-        document.getElementById('ingestQuoteOut').value = allQuotes.join('\n');
-        showToast('전황 요약 도시에의 일시·위치·Phase 흐름을 정리했습니다.');
-        return;
-      }
-
-      const cleanLines = plain
-        .split('\n')
-        .map(l => l.replace(/^\*+|\*+$/g, '').trim())
-        .filter(l => l.length >= 10 && !/^\[?ISOC/i.test(l) && !/^[A-Za-z0-9\s.,'"!?|()-]+$/.test(l));
-
-      const distilled = [];
-      for (const line of cleanLines) {
-        if (/^["“]/.test(line)) continue;
-        const sentences = line.split(/(?<=[.!?다요])\s+/).filter(s => s.trim().length >= 10);
-        for (const s of sentences) {
-          const cleanS = s.replace(/^\*+|\*+$/g, '').trim();
-          if (cleanS && !/^["“]/.test(cleanS)) {
-            distilled.push(`• ${cleanS}`);
-            if (distilled.length >= 4) break;
-          }
-        }
-        if (distilled.length >= 4) break;
-      }
-
-      if (!document.getElementById('ingestHeaderOut').value.trim()) {
-        const topic = (distilled[0] || '작전 및 교신 기록').replace(/^•\s*/, '').slice(0, 32);
-        document.getElementById('ingestHeaderOut').value = `${detectedTs} // ${topic}`;
-      }
-      document.getElementById('ingestSummaryOut').value = distilled.length > 0 ? distilled.join('\n') : plain.slice(0, 420);
-      document.getElementById('ingestQuoteOut').value = allQuotes.join('\n');
-      showToast('핵심 서사와 대사를 분리하여 깔끔하게 정리했습니다.');
-    }
-
-    function saveIngestedEntry() {
-      const editId = document.getElementById('ingestEditId').value.trim();
-      const section = document.getElementById('ingestTargetSection').value;
-      const inkColor = document.getElementById('ingestInkColor').value;
-      const header = document.getElementById('ingestHeaderOut').value.trim() || `${new Date().toISOString().slice(0, 10)} // FIELD LOG`;
-      const body = unwrapCodeFences(document.getElementById('ingestSummaryOut').value.trim());
-      const quote = document.getElementById('ingestQuoteOut').value.trim();
-
-      if (!body) {
-        showToast('저장할 본문 내용이 비어 있습니다.');
-        return;
-      }
-
-      if (editId) {
-        const idx = state.entries.findIndex(e => e.id === editId);
-        if (idx !== -1) {
-          state.entries[idx] = { ...state.entries[idx], section, inkColor, header, body, quote, photo: currentIngestPhotoData };
-        }
-      } else {
-        state.entries.push({
-          id: 'ent_' + Date.now(),
-          section,
-          inkColor,
-          header,
-          body,
-          quote,
-          photo: currentIngestPhotoData
-        });
-      }
-
-      persistState(true);
-      closeIngestModal();
-      if (!isNotebookOpen) openNotebook();
-      buildSpreads();
-      const targetKey = section === 'excerpt'
-        ? 'excerptLatest'
-        : (section === 'diary' ? 'diaryLatest' : (section === 'memo' ? 'memoLatest' : 'journalLatest'));
-      const orderedKey = section === 'excerpt'
-        ? 'excerptLatestOrdered'
-        : (section === 'diary' ? 'diaryLatestOrdered' : (section === 'memo' ? 'memoLatestOrdered' : 'journalLatestOrdered'));
-      currentSpreadIndex = Math.min(Math.max(0, tabSpreadMap[targetKey] || 2), spreads.length - 1);
-      currentMobilePageIndex = 4 + (tabSpreadMap[orderedKey] || 0);
-      renderNotebook(true);
-    }
-
-    function deleteEntry(id) {
-      openConfirmModal('이 기록을 수첩에서 삭제하시겠습니까?', () => {
-        state.entries = state.entries.filter(e => e.id !== id);
-        persistState(true);
-        renderNotebook(false);
-      });
-    }
-
-    /* =========================================================================
-       ISOC EXCERPT STUDIO
-    ========================================================================= */
-    function openExcerptStudioEmpty() {
-      document.getElementById('exStudioTitle').value = '';
-      document.getElementById('exStudioSub').value = `${state.profile.callsign} // ISOC ARCHIVE`;
-      document.getElementById('exStudioBody').value = '';
-      document.getElementById('exStudioTheme').value = 'tactical';
-      document.getElementById('exStudioFont').value = 'serif';
-      renderExcerptStudioPreview();
-      document.getElementById('excerptStudioModal').classList.remove('hidden');
-    }
-
-    function openExcerptStudioWithEntry(id) {
-      const entry = state.entries.find(e => e.id === id);
-      if (!entry) return;
-      document.getElementById('exStudioTitle').value = entry.header;
-      document.getElementById('exStudioSub').value = `${state.profile.callsign} // ISOC ARCHIVE`;
-      document.getElementById('exStudioBody').value = unwrapCodeFences(entry.body) + (entry.quote ? `\n\n${entry.quote}` : '');
-      document.getElementById('exStudioTheme').value = 'tactical';
-      document.getElementById('exStudioFont').value = 'serif';
-      autoDetectExcerptMeta(document.getElementById('exStudioBody').value);
-      renderExcerptStudioPreview();
-      document.getElementById('excerptStudioModal').classList.remove('hidden');
-    }
-
-    function closeExcerptStudio() {
-      document.getElementById('excerptStudioModal').classList.add('hidden');
-    }
-
-    async function pasteToExcerptStudio() {
-      try {
-        if (navigator.clipboard && navigator.clipboard.readText) {
-          const text = await navigator.clipboard.readText();
-          if (text) {
-            document.getElementById('exStudioBody').value = text;
-            handleExcerptStudioBodyInput();
-            return;
-          }
-        }
-      } catch (e) {}
-      document.getElementById('exStudioBody').focus();
       showToast('입력란에 Ctrl+V 로 붙여넣어 주세요.');
     }
 
