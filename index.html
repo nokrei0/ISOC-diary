@@ -1567,12 +1567,70 @@
                 document.documentElement ? document.documentElement.scrollHeight : 0
               );
               if (h > 40) {
-                window.parent.postMessage({ type: 'ISOC_IFRAME_RESIZE', frameId: '${frameId}', height: h + 12 }, '*');
+                window.parent.postMessage({ type: 'ISOC_IFRAME_RESIZE', frameId: '${frameId}', height: h + 16 }, '*');
               }
             }
-            window.addEventListener('load', notifyHeight);
+            function setupInteractiveFallback() {
+              var btns = document.querySelectorAll('button, [role="button"], .tab, .pill, .toggle-btn');
+              btns.forEach(function (btn, idx) {
+                if (btn.dataset.isocBound) return;
+                btn.dataset.isocBound = '1';
+                btn.style.cursor = 'pointer';
+                btn.addEventListener('click', function (ev) {
+                  var card = btn.closest('.pkmn, .pokemon, .mon, .slot, .card, li, article, section') || btn.parentElement;
+                  if (!card) return;
+                  var panels = Array.from(card.querySelectorAll('[data-panel], [data-tab-panel], .panel, .desc, .detail, .info-box, .memo, .battle-info, .collapse, [hidden]'));
+                  if (panels.length === 0) {
+                    var siblings = Array.from(card.children).filter(function (el) {
+                      return !el.contains(btn) && el.tagName !== 'IMG' && el.tagName !== 'SCRIPT' && el.tagName !== 'STYLE';
+                    });
+                    panels = siblings.filter(function (el) {
+                      var cs = window.getComputedStyle(el);
+                      return el.hasAttribute('hidden') || cs.display === 'none' || el.dataset.wasHidden === '1';
+                    });
+                  }
+                  var label = (btn.textContent || '').trim();
+                  var matched = panels.filter(function (p) {
+                    var key = (p.dataset.panel || p.dataset.tabPanel || p.dataset.key || p.className || p.id || '');
+                    if (label.indexOf('성격') !== -1 && /nature|pers|성격/i.test(key)) return true;
+                    if (label.indexOf('인연') !== -1 && /bond|rel|인연/i.test(key)) return true;
+                    if (label.indexOf('일상') !== -1 && /daily|life|일상/i.test(key)) return true;
+                    if (label.indexOf('배틀') !== -1 && /battle|stat|배틀/i.test(key)) return true;
+                    return false;
+                  });
+                  var target = matched[0] || panels[idx % Math.max(1, panels.length)];
+                  if (target) {
+                    var isHidden = target.hasAttribute('hidden') || window.getComputedStyle(target).display === 'none';
+                    if (isHidden) {
+                      panels.forEach(function (p) {
+                        if (p !== target && label.indexOf('배틀') === -1 && !/battle|stat|배틀/i.test(p.className || p.id || '')) {
+                          p.style.display = 'none';
+                          p.dataset.wasHidden = '1';
+                        }
+                      });
+                      target.removeAttribute('hidden');
+                      target.style.display = 'block';
+                      target.dataset.wasHidden = '1';
+                      btn.classList.add('active', 'is-open');
+                    } else {
+                      target.style.display = 'none';
+                      target.dataset.wasHidden = '1';
+                      btn.classList.remove('active', 'is-open');
+                    }
+                  }
+                  setTimeout(notifyHeight, 30);
+                });
+              });
+            }
+            window.addEventListener('load', function () {
+              setupInteractiveFallback();
+              notifyHeight();
+              if (window.MutationObserver && document.body) {
+                new MutationObserver(notifyHeight).observe(document.body, { childList: true, subtree: true, attributes: true });
+              }
+            });
             window.addEventListener('resize', notifyHeight);
-            setTimeout(notifyHeight, 80);
+            setTimeout(function () { setupInteractiveFallback(); notifyHeight(); }, 80);
             setTimeout(notifyHeight, 350);
             setTimeout(notifyHeight, 1000);
           <\/script>
